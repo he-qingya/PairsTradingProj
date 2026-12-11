@@ -1,0 +1,71 @@
+# Every strategy number from Part A of the team plan (A3, the 7 locked rules).
+# Only the Tech Lead changes this file. Everyone else reads it with
+#   from common.config import load_config
+# Status: NOT FROZEN yet. Lincoln freezes it after CP4 (Rule 7).
+
+data:
+  start_date: "2011-01-01"        # A5: first day downloaded
+  end_date: "2026-12-04"          # A5: last day downloaded (inclusive)
+  price_adjustment: auto_adjust   # Rule 6: yfinance auto_adjust=True for open and close
+  processed_dir: data/processed
+
+spread:                            # Rule 1
+  use_log_prices: true            # ln(P1) = alpha + beta * ln(P2) + spread
+  fit_method: ols                 # fitted on the formation window only
+  freeze_mean_std: true           # mean and std fixed during trading
+
+sizing:                            # Rule 2 (equal-dollar legs, kept on purpose)
+  starting_capital: 10000
+  n_slots: 10
+  leg_notional: 1000              # USD on each side of every trade
+  sizing_method: equal_dollar     # beta-weighted sizing is future work
+
+signals:                           # Rules 2 and 3
+  entry_z: 2.0                    # enter when |z| > 2
+  exit_z: 0.5                     # converged when |z| <= 0.5
+  stop_z: 3.5                     # stop-loss when |z| >= 3.5
+  max_hold_days: 20               # timeout in trading days
+  signal_at: close                # signal on day t close
+  fill_at: next_open              # trade on day t+1 open
+  close_at_window_end: close      # force-close on the last trading day at its close
+
+limits:                            # Rule 4
+  max_open_per_pair: 1
+  reentry_requires_reset_inside_z: 2.0   # |z| must come back inside 2 before re-entering
+  block_pair_after_stop: true     # rest of the window
+  max_open_per_etf: 2
+  rank_ml_by: probability
+  rank_baselines_by: abs_z
+
+label:                             # Rule 5
+  name: convergence_before_stop_or_timeout
+  converge_z: 0.5
+  stop_z: 3.5
+  horizon_days: 20
+  display_name: "Probability the spread converges before stop or timeout"
+
+costs:                             # Rule 6
+  transaction_cost_rate: 0.0005   # 0.05% of each leg's value per buy or sell
+  borrow_fee_annual: 0.01         # 1% a year on the short leg's value
+  trading_days_per_year: 252      # borrow accrues daily as annual / 252
+  stress_multipliers: [1.0, 2.0, 4.0]
+
+windows:                           # Rule 7
+  formation_months: 12
+  trading_months: 6
+  step_months: 6
+  first_formation_start: "2011-01-01"
+  last_trading_end: "2026-12-04"
+  splits:                          # by the calendar year the trading window starts
+    train: ["2012-01-01", "2020-12-31"]
+    val:   ["2021-01-01", "2023-12-31"]
+    test:  ["2024-01-01", "2026-12-04"]
+  purge_outcomes_past_cutoff: true
+  test_runs_allowed: 1
+
+pair_screening:                    # B2 Step 4 (Syahid uses these)
+  coint_pvalue_max: 0.05
+  half_life_min_days: 1
+  half_life_max_days: 60
+  min_mean_crossings: 12
+  distance_top_n: 20

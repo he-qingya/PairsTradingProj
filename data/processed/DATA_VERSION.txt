@@ -1,0 +1,31 @@
+DATA_VERSION: 1
+downloaded_utc: 2026-12-11 17:19:30
+yfinance_version: 1.8.0
+pandas_version: 2.3.3
+price_adjustment: auto_adjust=True (open and close)
+requested_range: 2011-01-01 to 2026-12-04
+actual_range: 2011-01-03 to 2026-12-04
+trading_days: 4005
+tickers: 100
+close_rows: 4005  open_rows: 4005  vix_rows: 4008
+close_nonblank_cells: 396430
+open_nonblank_cells: 396430
+windows: 30 (train=18, val=6, test=6)
+
+ETFs whose data starts after the first day (blank before then):
+  MCHI: 2011-03-31
+  USMV: 2011-10-20
+  INDA: 2012-02-03
+  IEMG: 2012-10-24
+  XLRE: 2015-10-08
+  XLC: 2018-06-19
+
+Blank days after an ETF's first price (should be 0 or tiny):
+  none
+
+sha256 (first 16 hex chars):
+  close.parquet: 3732bb9b51839310
+  open.parquet: 4faaf21b72559aac
+  vix.parquet: e621238f825d77b3
+  universe.csv: 4ccf96c0773aa9db
+  windows.csv: f4c025ed9fefe563
