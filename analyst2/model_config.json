@@ -1,0 +1,13 @@
+{
+  "target": "convergence_before_stop_or_timeout",
+  "feature_version": "proposed-v1",
+  "train_start": "2012-01-01T00:00:00Z",
+  "validation_start": "2021-01-01T00:00:00Z",
+  "test_start": "2024-01-01T00:00:00Z",
+  "seed": 42,
+  "diagnostic_threshold": 0.5,
+  "logistic_c": [0.1, 1.0, 10.0],
+  "xgboost_depths": [2, 3],
+  "xgboost_estimators": 50,
+  "column_map": {}
+}

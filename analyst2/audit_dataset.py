@@ -23,7 +23,16 @@ def audit(rows, cutoff=None):
     errors, ids, keys = [], set(), set()
     counts, groups, labels, missing = Counter(), Counter(), Counter(), Counter()
     censored = 0
+    completed = []
+    id_counts = Counter(r.get('opportunity_id') for r in rows)
+    decision_counts = Counter()
+    for row in rows:
+        try:
+            decision_counts[(row.get('pair_id'), row.get('window_id'), timestamp(row.get('decision_time')))] += 1
+        except (ValueError, TypeError, AttributeError):
+            pass
     for number, row in enumerate(rows, 2):
+        previous_errors = len(errors)
         def fail(message):
             errors.append({'row': number, 'message': message})
         absent = [k for k in REQUIRED if k not in row]
@@ -34,14 +43,14 @@ def audit(rows, cutoff=None):
             if not row[k]:
                 fail('Empty ' + k)
         identity = row['opportunity_id']
-        if identity in ids:
+        if id_counts[identity] > 1:
             fail('Duplicate opportunity_id')
         ids.add(identity)
         try:
             d, f, s, formation, entry = [timestamp(row[k]) for k in
                 ('decision_time', 'feature_available_time', 'selection_time', 'formation_end', 'entry_time')]
             key = (row['pair_id'], row['window_id'], d)
-            if key in keys:
+            if decision_counts[key] > 1:
                 fail('Duplicate pair/window/decision')
             keys.add(key)
             counts[str(d.year)] += 1
@@ -84,9 +93,18 @@ def audit(rows, cutoff=None):
             except (ValueError, TypeError):
                 missing[k] += 1
                 fail('Missing/nonfinite/nonnumeric feature: ' + k)
+        if len(errors) == previous_errors and row['outcome'] != 'censored':
+            completed.append((str(d.year), row['asset_group'], row['label']))
+    completed_breakdown = Counter(completed)
+    if not rows:
+        errors.append({'row': None, 'message': 'Empty dataset'})
     return dict(rows=len(rows), errors=errors, by_decision_year=dict(counts),
                 by_asset_group=dict(groups), class_counts=dict(labels),
                 censored=censored, invalid_features=dict(missing),
+                valid_completed=len(completed),
+                completed_class_counts=dict(Counter(x[2] for x in completed)),
+                completed_by_year_group_label=[dict(year=y, asset_group=g, label=l, count=n)
+                    for (y, g, l), n in sorted(completed_breakdown.items())],
                 warning='Counts describe supplied rows, including invalid rows. Audit is not proof of point-in-time correctness.')
 
 def main():
@@ -101,8 +119,6 @@ def main():
             parser.error('Missing columns: ' + ', '.join(sorted(absent)))
         rows = list(reader)
     result = audit(rows, args.cutoff)
-    if not rows:
-        result['errors'].append({'row': None, 'message': 'Empty dataset'})
     print(json.dumps(result, indent=2))
     raise SystemExit(bool(result['errors']))
 

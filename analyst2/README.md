@@ -1,9 +1,50 @@
 # Analyst 2 independent starter
 
 Prepared from Roles.pdf and Pairs_Trading_Project_Proposal(1).pdf, 11 December 2026.
-This is an Analyst 2 review draft. Team-dependent modelling choices below require agreement before integration. No real data, trained model or performance results are included.
+This is an Analyst 2 development scaffold. No real data, production-trained model or strategy performance results are included.
 
 ## What is ready
+
+Update: the auditor now reports valid completed counts by year/group/class and excludes all copies of duplicate opportunities. The development runner compares configurable logistic regression and XGBoost candidates, writes validation classification metrics, predictions and reloadable model bundles, and purges boundary-crossing outcomes. It refuses final-test rows. Streamlit mock pages implement the screener and news-tracker presentation with fictional inputs.
+
+### Run the scaffold
+
+Verification in the development environment: 16 tests passed; 2 integration tests skipped because XGBoost and Streamlit could not be installed from either available package-index route. Logistic training and artifact reload were exercised. XGBoost execution and Streamlit page rendering still need verification in an environment with those dependencies. All Python files passed compilation. Run the full suite after installation and require zero skips before treating both integrations as verified.
+
+From the `analyst2` directory on branch `analyst2-data-audit`:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python demo_training.py --output demo_results
+streamlit run dashboard.py
+```
+
+The demo output directory must be new. It contains synthetic classification results only. These cannot be used as project findings. Generated model artifacts are not committed. Only load joblib files you trust, since loading them can execute code.
+
+For a future real CSV export using the agreed schema:
+
+```bash
+python model_pipeline.py development_opportunities.csv --output development_results
+```
+
+This runner deliberately does not produce a winning trading threshold or a final-test score. The 0.5 setting is a classification diagnostic only. Use the shared backtester through the callback contract in `portfolio_evaluation.py` for validation threshold comparisons. The callback must supply portfolio Sharpe after costs and executed-trade counts; no substitute ledger is implemented here.
+
+### What changes when teammates finish?
+
+| Area | Expected integration change |
+|---|---|
+| Column names | Edit `column_map` in model_config.json: upstream name → canonical name. Do not map outcome fields into features. |
+| Feature construction | Implement calculations from shared price/spread outputs; current code consumes already-calculated features. Confirm proposed lookbacks and feature version. |
+| Labels | Map the shared lifecycle to the agreed target. If profitability replaces convergence, both label validation and probability language require code changes. |
+| Splits and model settings | Update model_config.json before validation/final-test freeze. |
+| Portfolio evaluation | Implement a callback adapter to the Tech Lead's shared backtester. |
+| Pages | Replace mock fixtures with saved API outputs, preserve missing/stale states, and move page functions into shared navigation if needed. |
+| News | Add permitted source ingestion, LLM extraction, evidence validation and the approved action policy; the current page is a mock, not an LLM implementation. |
+
+The audit rules, training-only preprocessing, chronological purging, model serialization, classification metrics and most page layout should be reusable if the agreed contract stays compatible. Exact zero-change integration cannot be guaranteed. Requirements specify compatibility ranges; freeze the complete environment with the Tech Lead before final experiments. The model report records key library versions and the input hash.
+
+Current missing-value policy is strict: the audit rejects missing/nonfinite features. The imputer is inside the fitted pipeline to preserve training-only preprocessing, but is not permission to silently accept incomplete rows. Change that policy only after an explicit team decision.
 
 - A proposed modelling-data contract and feature dictionary below.
 - A runnable, standard-library CSV auditor in audit_dataset.py.
