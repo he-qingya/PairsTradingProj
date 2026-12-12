@@ -1,0 +1,11 @@
+feature,mean_absolute_shap
+days_since_window_start,0.22455998
+spread_std,0.16548832
+corr_60d,0.16382638
+half_life,0.1481822
+spy_return_20d,0.06923838
+z_change_5d,0.049310006
+corr_stability_60d,0.03964884
+z,0.027064128
+vix,0.020986728
+same_group,0.0010286188

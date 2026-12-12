@@ -232,3 +232,42 @@ number of trades did about as well (+0.66% on average). Trading less helped; the
 proven edge. We kept the result and say so plainly rather than retuning to make the model look better.
 **Rejected:** dropping the minimum (4-trade winner), raising it after the fact, and retraining with more thresholds
 on the same validation years (more searching on the same data would only make the validation number less honest).
+
+## 12 Dec 2026 · Phase V · Qingya's Codex: frozen final test fell below cash
+
+**Tried:** after Lincoln's “config frozen, go,” verified the frozen config, model, threshold and features, then ran
+the six 2024–4 Dec 2026 test windows once through the shared backtester. Compared the frozen ML filter with cash,
+distance, cointegration and unfiltered ML pairs at 1×, 2× and 4× costs. Scored 398 ML opportunities without fitting
+the model or changing its threshold. Saved all trades, equity, metrics and a manifest before making charts.
+
+**Chose:** report the frozen 1× filtered return of **−1.68%**, Sharpe **−0.506**, drawdown **−2.97%** and 31 trades
+as a failed final test. Cash returned **0%** and cointegration-only **+1.55%**. The same ML pairs unfiltered returned
+**−7.43%**, but made 167 trades; the smaller filtered loss does not prove the scores added value.
+
+**Why:** validation was used to choose the model, so only the untouched test can check whether that choice held up.
+The final result must stay visible even when it conflicts with the earlier +0.70% validation return.
+
+**Rejected:** retraining, threshold changes, extra selection rules or a second test campaign after seeing the loss.
+Higher costs made the filtered return worse: **−2.45% at 2×** and **−4.00% at 4×**.
+
+**Surprise:** the test ROC-AUC was **0.511**, close to chance. A SHAP sample still shows which features influenced
+the frozen model, especially days since window start, spread standard deviation, 60-day correlation and half-life,
+but that influence was not a demonstrated trading edge. The figures are in `results/phase5/`.
+
+## 12 Dec 2026 · Phase V · Qingya's Codex: random filters outperformed the frozen model
+
+**Tried:** used the Phase IV ratio of 30 eligible random signals to 27 executed model trades to set 34 eligible
+signals for the 31-trade test model. Gave all test ML opportunities fixed-seed random scores and ran the same shared
+backtester 200 times at 1× costs. The count rule was fixed before inspecting random-run returns.
+
+**Chose:** save all 200 runs and report their **30.67 average executed trades**, **−0.80% mean return** and
+**−0.263 mean Sharpe**. **143 of 200 runs (71.5%)** beat the model's −1.68% return.
+
+**Why:** the model took far fewer trades than the unfiltered strategy; matching trade counts helps test whether
+its ranking, rather than mere trade reduction, added value.
+
+**Rejected:** treating the filter's smaller loss than unfiltered ML pairs as success, or choosing a more flattering
+random seed. These 200 runs are a diagnostic, not a formal significance test.
+
+**Surprise:** the test-period random-filter average exceeded the frozen model by 0.88 percentage points, unlike
+the near tie on validation. The final presentation should say the evidence does not support model ranking skill.

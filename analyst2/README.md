@@ -1,5 +1,18 @@
 # Analyst 2 trade filter
 
+## Phase V final test (12 Dec 2026)
+
+Lincoln froze the config and Phase IV artifacts before the one final test
+campaign. It has been completed and saved under `results/phase5/`. Read
+`results/phase5/FINAL_TEST_REPORT.md` and `handoff/PHASE_5.md` for the
+protocol and results. The frozen filter returned −1.68% at 1× costs on the
+2024–4 Dec 2026 test years, below cash and cointegration, and below the
+count-matched random-filter average. `python -m analyst2.phase5` is a
+one-shot command and refuses to run again while those results exist.
+`python -m pytest` includes the Analyst 2 suite and passed 68 tests after
+the campaign. The dashboard's screener reads the saved, historical snapshot;
+it is not a live price feed.
+
 ## Phase IV integration (12 Dec 2026)
 
 From the repository root, run `python -m analyst2.phase4` to regenerate the
@@ -13,15 +26,15 @@ live in `model_config.json`. The locked trading rules come from
 
 Run `python -m pytest` for the repository suite and
 `python -m pytest analyst2/tests` for the Analyst 2 suite. The current root
-`pytest.ini` lists only `common/tests` and `analyst1/tests`.
+`pytest.ini` includes `analyst2/tests`.
 
 Run `python -m analyst2.random_filter` for the 200 fixed-seed validation-only
 random-score comparisons. This reads the saved Phase IV model result but does
 not fit or alter the model or its threshold.
 
-The real outputs are listed in `handoff/PHASE_4.md`. The old independent
-starter below remains as a historical record of the scaffold; its mock
-dashboard and synthetic CSV runner do not represent the Phase IV results.
+The Phase IV outputs are listed in `handoff/PHASE_4.md`. The old independent
+starter below remains as a historical record of the scaffold; its synthetic
+CSV runner does not represent the Phase IV or V results.
 
 ## Earlier independent scaffold
 
