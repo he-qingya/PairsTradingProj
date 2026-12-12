@@ -1,0 +1,101 @@
+ticker,group,name
+SPY,broad,SPDR S&P 500
+IVV,broad,iShares Core S&P 500
+VOO,broad,Vanguard S&P 500
+VTI,broad,Vanguard Total Stock Market
+QQQ,broad,Invesco QQQ (Nasdaq-100)
+DIA,broad,SPDR Dow Jones Industrial Average
+IWM,broad,iShares Russell 2000
+IJR,broad,iShares Core S&P Small-Cap
+MDY,broad,SPDR S&P MidCap 400
+IJH,broad,iShares Core S&P Mid-Cap
+IWF,broad,iShares Russell 1000 Growth
+IWD,broad,iShares Russell 1000 Value
+VUG,broad,Vanguard Growth
+VTV,broad,Vanguard Value
+RSP,broad,Invesco S&P 500 Equal Weight
+USMV,broad,iShares MSCI USA Min Vol
+XLB,sector,Materials Select Sector SPDR
+XLE,sector,Energy Select Sector SPDR
+XLF,sector,Financial Select Sector SPDR
+XLI,sector,Industrial Select Sector SPDR
+XLK,sector,Technology Select Sector SPDR
+XLP,sector,Consumer Staples Select Sector SPDR
+XLU,sector,Utilities Select Sector SPDR
+XLV,sector,Health Care Select Sector SPDR
+XLY,sector,Consumer Discretionary Select Sector SPDR
+XLRE,sector,Real Estate Select Sector SPDR
+XLC,sector,Communication Services Select Sector SPDR
+VGT,sector,Vanguard Information Technology
+VHT,sector,Vanguard Health Care
+VFH,sector,Vanguard Financials
+VDE,sector,Vanguard Energy
+VNQ,sector,Vanguard Real Estate
+IYR,sector,iShares US Real Estate
+XOP,sector,SPDR S&P Oil & Gas Exploration & Production
+OIH,sector,VanEck Oil Services
+KRE,sector,SPDR S&P Regional Banking
+KBE,sector,SPDR S&P Bank
+XBI,sector,SPDR S&P Biotech
+IBB,sector,iShares Biotechnology
+SMH,sector,VanEck Semiconductor
+SOXX,sector,iShares Semiconductor
+ITB,sector,iShares US Home Construction
+XHB,sector,SPDR S&P Homebuilders
+XME,sector,SPDR S&P Metals & Mining
+GDX,sector,VanEck Gold Miners
+GDXJ,sector,VanEck Junior Gold Miners
+XRT,sector,SPDR S&P Retail
+IYT,sector,iShares US Transportation
+ITA,sector,iShares US Aerospace & Defense
+KIE,sector,SPDR S&P Insurance
+EFA,country,iShares MSCI EAFE
+VEA,country,Vanguard FTSE Developed Markets
+EEM,country,iShares MSCI Emerging Markets
+VWO,country,Vanguard FTSE Emerging Markets
+IEMG,country,iShares Core MSCI Emerging Markets
+VGK,country,Vanguard FTSE Europe
+EZU,country,iShares MSCI Eurozone
+EWJ,country,iShares MSCI Japan
+EWZ,country,iShares MSCI Brazil
+EWC,country,iShares MSCI Canada
+EWG,country,iShares MSCI Germany
+EWU,country,iShares MSCI United Kingdom
+EWA,country,iShares MSCI Australia
+EWH,country,iShares MSCI Hong Kong
+EWT,country,iShares MSCI Taiwan
+EWY,country,iShares MSCI South Korea
+EWW,country,iShares MSCI Mexico
+EWS,country,iShares MSCI Singapore
+EWL,country,iShares MSCI Switzerland
+EWQ,country,iShares MSCI France
+EWP,country,iShares MSCI Spain
+EWI,country,iShares MSCI Italy
+INDA,country,iShares MSCI India
+FXI,country,iShares China Large-Cap
+MCHI,country,iShares MSCI China
+EZA,country,iShares MSCI South Africa
+TLT,bond,iShares 20+ Year Treasury
+TLH,bond,iShares 10-20 Year Treasury
+IEF,bond,iShares 7-10 Year Treasury
+SHY,bond,iShares 1-3 Year Treasury
+AGG,bond,iShares Core US Aggregate Bond
+BND,bond,Vanguard Total Bond Market
+LQD,bond,iShares Investment Grade Corporate
+VCIT,bond,Vanguard Intermediate-Term Corporate
+VCSH,bond,Vanguard Short-Term Corporate
+HYG,bond,iShares High Yield Corporate
+JNK,bond,SPDR Bloomberg High Yield
+TIP,bond,iShares TIPS
+MUB,bond,iShares National Muni
+EMB,bond,iShares JPMorgan USD Emerging Markets Bond
+GLD,commodity,SPDR Gold Shares
+IAU,commodity,iShares Gold Trust
+SLV,commodity,iShares Silver Trust
+PPLT,commodity,abrdn Platinum
+USO,commodity,United States Oil Fund
+BNO,commodity,United States Brent Oil Fund
+UNG,commodity,United States Natural Gas Fund
+DBC,commodity,Invesco DB Commodity Index
+GSG,commodity,iShares S&P GSCI Commodity
+DBA,commodity,Invesco DB Agriculture

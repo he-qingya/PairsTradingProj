@@ -1,0 +1,25 @@
+# Analyst 1 settings (Phase II). The screening limits themselves (p < 0.05,
+# half-life 1-60, >= 12 crossings, distance top 20) live in common/config.yaml
+# under pair_screening, because they are Part A numbers.
+
+pca:
+  n_components: 5            # B2 Step 2 asks for 5 to 10; see handoff/PHASE_2.md for the sensitivity check
+  standardise_returns: true  # each ETF's daily returns rescaled to mean 0, std 1
+  standardise_loadings: true # loadings rescaled before clustering (Sarmento and Horta, 2020)
+
+clustering:
+  main_method: optics
+  optics:
+    min_samples: 3           # smallest group OPTICS will call a cluster
+    xi: 0.05                 # how steep a density drop must be to split clusters (sklearn default)
+    metric: euclidean
+  dbscan:                    # comparison only
+    min_samples: 3
+    eps_quantile: 0.5        # eps = median distance to each ETF's 3rd-nearest neighbour, per window
+  kmeans:                    # comparison only
+    n_clusters: 10
+    random_state: 42
+    n_init: 10
+
+pairs:
+  orientation: alphabetical  # etf1 is the alphabetically first ticker, so every pair is tested once

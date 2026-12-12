@@ -1,0 +1,31 @@
+window_id,split,formation_days,trading_days,n_etfs_in,n_etfs_out,etfs_out,missing_in_trading_for_eligible
+W01,train,252,125,94,6,IEMG INDA MCHI USMV XLC XLRE,0
+W02,train,252,125,95,5,IEMG INDA USMV XLC XLRE,0
+W03,train,250,124,96,4,IEMG INDA XLC XLRE,0
+W04,train,249,128,97,3,IEMG XLC XLRE,0
+W05,train,252,124,98,2,XLC XLRE,0
+W06,train,252,128,98,2,XLC XLRE,0
+W07,train,252,124,98,2,XLC XLRE,0
+W08,train,252,128,98,2,XLC XLRE,0
+W09,train,252,125,98,2,XLC XLRE,0
+W10,train,253,127,98,2,XLC XLRE,0
+W11,train,252,125,99,1,XLC,0
+W12,train,252,126,99,1,XLC,0
+W13,train,251,125,99,1,XLC,0
+W14,train,251,126,99,1,XLC,0
+W15,train,251,124,99,1,XLC,0
+W16,train,250,128,100,0,,0
+W17,train,252,125,100,0,,0
+W18,train,253,128,100,0,,0
+W19,val,253,124,100,0,,0
+W20,val,252,128,100,0,,0
+W21,val,252,124,100,0,,0
+W22,val,252,127,100,0,,0
+W23,val,251,124,100,0,,0
+W24,val,251,126,100,0,,0
+W25,test,250,124,100,0,,0
+W26,test,250,128,100,0,,0
+W27,test,252,122,100,0,,0
+W28,test,250,128,100,0,,0
+W29,test,250,123,100,0,,0
+W30,test,251,110,100,0,,0

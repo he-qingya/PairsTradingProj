@@ -1,0 +1,28 @@
+# Pinned library versions for the whole team (Python 3.11 to 3.13).
+# Install with:  python -m pip install -r requirements.txt
+# Ask the Tech Lead before adding or changing a line.
+
+# Data and maths
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==26.0.1
+PyYAML==6.0.4
+scipy==1.18.1
+statsmodels==0.15.0
+
+# Download (Tech Lead only, Phase I; everyone else loads the frozen files)
+yfinance==1.8.0
+
+# Machine learning (Phase IV onward)
+scikit-learn==1.8.0
+xgboost==3.4.1
+joblib==1.6.0
+shap==0.54.1
+
+# Charts and app
+matplotlib==3.11.2
+plotly==7.2.0
+streamlit==1.68.0
+
+# Tests
+pytest==9.2.0
