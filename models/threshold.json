@@ -1,0 +1,6 @@
+{
+  "model": "xgboost_depth3",
+  "threshold": 0.3,
+  "target": "convergence_before_stop_or_timeout",
+  "selected_on": "validation Sharpe after 1x costs"
+}

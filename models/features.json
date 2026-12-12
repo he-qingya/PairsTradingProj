@@ -1,0 +1,22 @@
+{
+  "features": [
+    "z",
+    "z_change_5d",
+    "half_life",
+    "spread_std",
+    "corr_60d",
+    "corr_stability_60d",
+    "days_since_window_start",
+    "same_group",
+    "vix",
+    "spy_return_20d"
+  ],
+  "feature_lookbacks": {
+    "z_change_sessions": 5,
+    "correlation_sessions": 60,
+    "correlation_stability_short_sessions": 20,
+    "correlation_stability_sessions": 60,
+    "spy_return_sessions": 20
+  },
+  "target": "convergence_before_stop_or_timeout"
+}

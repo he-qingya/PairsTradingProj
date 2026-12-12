@@ -1,0 +1,7 @@
+{
+  "z_change_sessions": 5,
+  "correlation_sessions": 60,
+  "correlation_stability_short_sessions": 20,
+  "correlation_stability_sessions": 60,
+  "spy_return_sessions": 20
+}

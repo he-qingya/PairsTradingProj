@@ -155,3 +155,63 @@ mean-reversion speed (half-life) and enough crossings instead.
 **Limitation to present:** our 100-ETF universe includes several funds that track the same index. That makes the
 distance baseline weaker than it would be on a universe of individual stocks, so its result here understates the
 textbook method in general.
+
+## 12 Dec 2026 · Phase IV · Qingya's Codex: build labels from the shared trade lifecycle
+
+**Tried:** generate every fresh two-sigma crossing from the frozen selected pairs in training and validation, before
+portfolio capacity or the ML filter removes any signal. Features use only formation data and price/VIX observations
+through the signal close. For correlation stability, we used the standard deviation of trailing 20-session
+correlations over the latest 60 sessions; the B3 brief specifies stability but not that inner lookback.
+
+**Chose:** `common.pair_zscore`, `signal_days`, `first_exit` and `make_opp_id` define the opportunities and labels. A
+window-end close is a zero label, because it has not converged before stop or timeout. All seven trading-rule numbers
+come from `common/config.yaml`; feature lookbacks are recorded separately in `analyst2/feature_config.json`.
+
+**Why:** the model must learn the same signal and outcome the shared backtester later evaluates, and its features
+must be knowable at the decision close.
+
+**Surprise:** 33,053 train/validation crossings appeared across all three methods, far more than the proposal's
+"several hundred" guess. Only 1,407 are from the PCA + OPTICS selected pairs used to train the filter (1,013 train,
+394 validation). There were no duplicate IDs or missing feature values. All 566 actually executed unfiltered ML trades
+in train/validation matched their generated opportunity's label, exit reason and exit date.
+
+## 12 Dec 2026 · Phase IV · Qingya's Codex: guard against a four-trade validation winner
+
+**Tried:** logistic regression at three C values and XGBoost at depths 2 and 3, then thresholds 0.3 to 0.8 on
+2021–2023 after-cost backtests. We also checked what would happen if the earlier Analyst 2 scaffold's minimum of 20
+executed validation trades were relaxed to one. No 2024+ test window was run.
+
+**Chose:** retain the pre-existing 20-trade eligibility rule and pick the highest validation Sharpe among eligible
+model/threshold combinations: XGBoost depth 3 at threshold 0.30, with 27 trades. Lincoln should review this modeling
+guard before freezing the config; it is not one of the seven strategy rules.
+
+**Why:** with the minimum relaxed, the top Sharpe came from just four trades (XGBoost depth 2 at 0.40). That is too
+fragile to use as the team's model. Even depth 3 at 0.40 had only 14 trades, below the recorded floor.
+
+**Rejected:** the four-trade model and the 14-trade threshold, despite their higher validation Sharpes. Choosing a
+threshold on a tiny handful of trades would overstate the evidence.
+
+**Surprise:** the selected filter returned +0.70% over three validation years after costs, compared with −1.00% for
+the same pairs unfiltered and 0% for cash. Its ROC-AUC was only 0.576, Brier score 0.191, and precision at the trading
+threshold 28.3%, so the classification edge is modest. The SHAP chart under `results/phase4/` ranks days since window
+start, half-life and spread standard deviation highest, but those are model associations, not causes of convergence.
+The validation gain was found during model selection and must not be presented as a final test result.
+
+## 12 Dec 2026 · Phase IV review · Qingya's Codex: random filters explain the validation gain
+
+**Tried:** following Lincoln's PR review, replace the model probability on each of the 394 validation signals with
+an independent uniform random score. Keep the top 30 scored signals per run, then replay the shared backtester with
+1× costs for 200 fixed seeds starting at 20261212. A count-only pilot chose 30 eligible signals to give roughly the
+model's 27 executed trades; no return was used to choose that count. The model, threshold and 2024+ test years were
+untouched.
+
+**Chose:** save every seed's executed trade count, return and Sharpe in `results/phase4/random_filter_runs.csv`, plus
+the summary and a small reproducibility test. Repeat the same comparison in Phase V after Lincoln freezes the config.
+
+**Why:** comparing +0.70% with the unfiltered −1.00% also compares 27 trades with 157 trades. A count-matched random
+filter checks whether the model's probability ranking adds value beyond taking fewer signals.
+
+**Surprise:** random filters averaged **27.1 executed trades**, **+0.66% return** and **+0.232 Sharpe**; **96 of 200
+(48%)** returned more than the model's +0.70%. This reproducible result differs from Lincoln's quick estimate of
+about +1.0% and 60%, but points to the same conclusion: the validation gain over the unfiltered pairs does not
+demonstrate model-specific skill. We corrected the report and handoff rather than claiming an edge.

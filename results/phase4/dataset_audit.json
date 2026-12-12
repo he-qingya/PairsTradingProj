@@ -1,0 +1,2067 @@
+{
+  "rows": 33053,
+  "duplicate_opp_ids": 0,
+  "missing_feature_rows": 0,
+  "complete_feature_rows": 33053,
+  "missing_by_feature": {
+    "z": 0,
+    "z_change_5d": 0,
+    "half_life": 0,
+    "spread_std": 0,
+    "corr_60d": 0,
+    "corr_stability_60d": 0,
+    "days_since_window_start": 0,
+    "same_group": 0,
+    "vix": 0,
+    "spy_return_20d": 0
+  },
+  "purged_boundary_outcomes": 0,
+  "class_counts": {
+    "0": 25785,
+    "1": 7268
+  },
+  "by_split_method": [
+    {
+      "split": "train",
+      "method": "coint",
+      "n": 20773
+    },
+    {
+      "split": "train",
+      "method": "distance",
+      "n": 1896
+    },
+    {
+      "split": "train",
+      "method": "ml",
+      "n": 1013
+    },
+    {
+      "split": "val",
+      "method": "coint",
+      "n": 8311
+    },
+    {
+      "split": "val",
+      "method": "distance",
+      "n": 666
+    },
+    {
+      "split": "val",
+      "method": "ml",
+      "n": 394
+    }
+  ],
+  "by_year_group_label": [
+    {
+      "year": 2012,
+      "group": "bond",
+      "label": 0,
+      "n": 114
+    },
+    {
+      "year": 2012,
+      "group": "bond",
+      "label": 1,
+      "n": 43
+    },
+    {
+      "year": 2012,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 67
+    },
+    {
+      "year": 2012,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 2
+    },
+    {
+      "year": 2012,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 2
+    },
+    {
+      "year": 2012,
+      "group": "bond + country",
+      "label": 0,
+      "n": 2
+    },
+    {
+      "year": 2012,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 186
+    },
+    {
+      "year": 2012,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 12
+    },
+    {
+      "year": 2012,
+      "group": "broad",
+      "label": 0,
+      "n": 105
+    },
+    {
+      "year": 2012,
+      "group": "broad",
+      "label": 1,
+      "n": 39
+    },
+    {
+      "year": 2012,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 11
+    },
+    {
+      "year": 2012,
+      "group": "broad + country",
+      "label": 0,
+      "n": 47
+    },
+    {
+      "year": 2012,
+      "group": "broad + country",
+      "label": 1,
+      "n": 8
+    },
+    {
+      "year": 2012,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 160
+    },
+    {
+      "year": 2012,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 27
+    },
+    {
+      "year": 2012,
+      "group": "commodity",
+      "label": 0,
+      "n": 28
+    },
+    {
+      "year": 2012,
+      "group": "commodity",
+      "label": 1,
+      "n": 14
+    },
+    {
+      "year": 2012,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 44
+    },
+    {
+      "year": 2012,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 3
+    },
+    {
+      "year": 2012,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 14
+    },
+    {
+      "year": 2012,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 4
+    },
+    {
+      "year": 2012,
+      "group": "country",
+      "label": 0,
+      "n": 514
+    },
+    {
+      "year": 2012,
+      "group": "country",
+      "label": 1,
+      "n": 55
+    },
+    {
+      "year": 2012,
+      "group": "country + sector",
+      "label": 0,
+      "n": 148
+    },
+    {
+      "year": 2012,
+      "group": "country + sector",
+      "label": 1,
+      "n": 25
+    },
+    {
+      "year": 2012,
+      "group": "sector",
+      "label": 0,
+      "n": 216
+    },
+    {
+      "year": 2012,
+      "group": "sector",
+      "label": 1,
+      "n": 36
+    },
+    {
+      "year": 2013,
+      "group": "bond",
+      "label": 0,
+      "n": 93
+    },
+    {
+      "year": 2013,
+      "group": "bond",
+      "label": 1,
+      "n": 23
+    },
+    {
+      "year": 2013,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 44
+    },
+    {
+      "year": 2013,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 23
+    },
+    {
+      "year": 2013,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 10
+    },
+    {
+      "year": 2013,
+      "group": "bond + country",
+      "label": 0,
+      "n": 40
+    },
+    {
+      "year": 2013,
+      "group": "bond + country",
+      "label": 1,
+      "n": 22
+    },
+    {
+      "year": 2013,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 203
+    },
+    {
+      "year": 2013,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 70
+    },
+    {
+      "year": 2013,
+      "group": "broad",
+      "label": 0,
+      "n": 81
+    },
+    {
+      "year": 2013,
+      "group": "broad",
+      "label": 1,
+      "n": 28
+    },
+    {
+      "year": 2013,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 4
+    },
+    {
+      "year": 2013,
+      "group": "broad + country",
+      "label": 0,
+      "n": 34
+    },
+    {
+      "year": 2013,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 95
+    },
+    {
+      "year": 2013,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 34
+    },
+    {
+      "year": 2013,
+      "group": "commodity",
+      "label": 0,
+      "n": 54
+    },
+    {
+      "year": 2013,
+      "group": "commodity",
+      "label": 1,
+      "n": 23
+    },
+    {
+      "year": 2013,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 45
+    },
+    {
+      "year": 2013,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 7
+    },
+    {
+      "year": 2013,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 78
+    },
+    {
+      "year": 2013,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 3
+    },
+    {
+      "year": 2013,
+      "group": "country",
+      "label": 0,
+      "n": 134
+    },
+    {
+      "year": 2013,
+      "group": "country",
+      "label": 1,
+      "n": 45
+    },
+    {
+      "year": 2013,
+      "group": "country + sector",
+      "label": 0,
+      "n": 118
+    },
+    {
+      "year": 2013,
+      "group": "country + sector",
+      "label": 1,
+      "n": 5
+    },
+    {
+      "year": 2013,
+      "group": "sector",
+      "label": 0,
+      "n": 120
+    },
+    {
+      "year": 2013,
+      "group": "sector",
+      "label": 1,
+      "n": 34
+    },
+    {
+      "year": 2014,
+      "group": "bond",
+      "label": 0,
+      "n": 184
+    },
+    {
+      "year": 2014,
+      "group": "bond",
+      "label": 1,
+      "n": 58
+    },
+    {
+      "year": 2014,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 381
+    },
+    {
+      "year": 2014,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 223
+    },
+    {
+      "year": 2014,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 15
+    },
+    {
+      "year": 2014,
+      "group": "bond + country",
+      "label": 0,
+      "n": 282
+    },
+    {
+      "year": 2014,
+      "group": "bond + country",
+      "label": 1,
+      "n": 72
+    },
+    {
+      "year": 2014,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 419
+    },
+    {
+      "year": 2014,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 171
+    },
+    {
+      "year": 2014,
+      "group": "broad",
+      "label": 0,
+      "n": 111
+    },
+    {
+      "year": 2014,
+      "group": "broad",
+      "label": 1,
+      "n": 37
+    },
+    {
+      "year": 2014,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 21
+    },
+    {
+      "year": 2014,
+      "group": "broad + country",
+      "label": 0,
+      "n": 23
+    },
+    {
+      "year": 2014,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 269
+    },
+    {
+      "year": 2014,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 59
+    },
+    {
+      "year": 2014,
+      "group": "commodity",
+      "label": 0,
+      "n": 70
+    },
+    {
+      "year": 2014,
+      "group": "commodity",
+      "label": 1,
+      "n": 27
+    },
+    {
+      "year": 2014,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 47
+    },
+    {
+      "year": 2014,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 98
+    },
+    {
+      "year": 2014,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 20
+    },
+    {
+      "year": 2014,
+      "group": "country",
+      "label": 0,
+      "n": 189
+    },
+    {
+      "year": 2014,
+      "group": "country",
+      "label": 1,
+      "n": 41
+    },
+    {
+      "year": 2014,
+      "group": "country + sector",
+      "label": 0,
+      "n": 142
+    },
+    {
+      "year": 2014,
+      "group": "country + sector",
+      "label": 1,
+      "n": 31
+    },
+    {
+      "year": 2014,
+      "group": "sector",
+      "label": 0,
+      "n": 174
+    },
+    {
+      "year": 2014,
+      "group": "sector",
+      "label": 1,
+      "n": 63
+    },
+    {
+      "year": 2015,
+      "group": "bond",
+      "label": 0,
+      "n": 109
+    },
+    {
+      "year": 2015,
+      "group": "bond",
+      "label": 1,
+      "n": 76
+    },
+    {
+      "year": 2015,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 366
+    },
+    {
+      "year": 2015,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 143
+    },
+    {
+      "year": 2015,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 18
+    },
+    {
+      "year": 2015,
+      "group": "bond + country",
+      "label": 0,
+      "n": 109
+    },
+    {
+      "year": 2015,
+      "group": "bond + country",
+      "label": 1,
+      "n": 51
+    },
+    {
+      "year": 2015,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 421
+    },
+    {
+      "year": 2015,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 140
+    },
+    {
+      "year": 2015,
+      "group": "broad",
+      "label": 0,
+      "n": 170
+    },
+    {
+      "year": 2015,
+      "group": "broad",
+      "label": 1,
+      "n": 63
+    },
+    {
+      "year": 2015,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 559
+    },
+    {
+      "year": 2015,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 229
+    },
+    {
+      "year": 2015,
+      "group": "commodity",
+      "label": 0,
+      "n": 39
+    },
+    {
+      "year": 2015,
+      "group": "commodity",
+      "label": 1,
+      "n": 36
+    },
+    {
+      "year": 2015,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 19
+    },
+    {
+      "year": 2015,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 22
+    },
+    {
+      "year": 2015,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 56
+    },
+    {
+      "year": 2015,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 8
+    },
+    {
+      "year": 2015,
+      "group": "country",
+      "label": 0,
+      "n": 112
+    },
+    {
+      "year": 2015,
+      "group": "country",
+      "label": 1,
+      "n": 31
+    },
+    {
+      "year": 2015,
+      "group": "country + sector",
+      "label": 0,
+      "n": 74
+    },
+    {
+      "year": 2015,
+      "group": "country + sector",
+      "label": 1,
+      "n": 63
+    },
+    {
+      "year": 2015,
+      "group": "sector",
+      "label": 0,
+      "n": 392
+    },
+    {
+      "year": 2015,
+      "group": "sector",
+      "label": 1,
+      "n": 152
+    },
+    {
+      "year": 2016,
+      "group": "bond",
+      "label": 0,
+      "n": 100
+    },
+    {
+      "year": 2016,
+      "group": "bond",
+      "label": 1,
+      "n": 43
+    },
+    {
+      "year": 2016,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 28
+    },
+    {
+      "year": 2016,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 11
+    },
+    {
+      "year": 2016,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 47
+    },
+    {
+      "year": 2016,
+      "group": "bond + commodity",
+      "label": 1,
+      "n": 17
+    },
+    {
+      "year": 2016,
+      "group": "bond + country",
+      "label": 0,
+      "n": 82
+    },
+    {
+      "year": 2016,
+      "group": "bond + country",
+      "label": 1,
+      "n": 16
+    },
+    {
+      "year": 2016,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 164
+    },
+    {
+      "year": 2016,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 49
+    },
+    {
+      "year": 2016,
+      "group": "broad",
+      "label": 0,
+      "n": 66
+    },
+    {
+      "year": 2016,
+      "group": "broad",
+      "label": 1,
+      "n": 18
+    },
+    {
+      "year": 2016,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 20
+    },
+    {
+      "year": 2016,
+      "group": "broad + commodity",
+      "label": 1,
+      "n": 8
+    },
+    {
+      "year": 2016,
+      "group": "broad + country",
+      "label": 0,
+      "n": 190
+    },
+    {
+      "year": 2016,
+      "group": "broad + country",
+      "label": 1,
+      "n": 55
+    },
+    {
+      "year": 2016,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 248
+    },
+    {
+      "year": 2016,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 49
+    },
+    {
+      "year": 2016,
+      "group": "commodity",
+      "label": 0,
+      "n": 76
+    },
+    {
+      "year": 2016,
+      "group": "commodity",
+      "label": 1,
+      "n": 8
+    },
+    {
+      "year": 2016,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 108
+    },
+    {
+      "year": 2016,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 61
+    },
+    {
+      "year": 2016,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 62
+    },
+    {
+      "year": 2016,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 10
+    },
+    {
+      "year": 2016,
+      "group": "country",
+      "label": 0,
+      "n": 297
+    },
+    {
+      "year": 2016,
+      "group": "country",
+      "label": 1,
+      "n": 78
+    },
+    {
+      "year": 2016,
+      "group": "country + sector",
+      "label": 0,
+      "n": 448
+    },
+    {
+      "year": 2016,
+      "group": "country + sector",
+      "label": 1,
+      "n": 144
+    },
+    {
+      "year": 2016,
+      "group": "sector",
+      "label": 0,
+      "n": 174
+    },
+    {
+      "year": 2016,
+      "group": "sector",
+      "label": 1,
+      "n": 34
+    },
+    {
+      "year": 2017,
+      "group": "bond",
+      "label": 0,
+      "n": 150
+    },
+    {
+      "year": 2017,
+      "group": "bond",
+      "label": 1,
+      "n": 41
+    },
+    {
+      "year": 2017,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 10
+    },
+    {
+      "year": 2017,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 37
+    },
+    {
+      "year": 2017,
+      "group": "bond + country",
+      "label": 0,
+      "n": 276
+    },
+    {
+      "year": 2017,
+      "group": "bond + country",
+      "label": 1,
+      "n": 19
+    },
+    {
+      "year": 2017,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 116
+    },
+    {
+      "year": 2017,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 11
+    },
+    {
+      "year": 2017,
+      "group": "broad",
+      "label": 0,
+      "n": 120
+    },
+    {
+      "year": 2017,
+      "group": "broad",
+      "label": 1,
+      "n": 38
+    },
+    {
+      "year": 2017,
+      "group": "broad + country",
+      "label": 0,
+      "n": 171
+    },
+    {
+      "year": 2017,
+      "group": "broad + country",
+      "label": 1,
+      "n": 9
+    },
+    {
+      "year": 2017,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 121
+    },
+    {
+      "year": 2017,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 13
+    },
+    {
+      "year": 2017,
+      "group": "commodity",
+      "label": 0,
+      "n": 98
+    },
+    {
+      "year": 2017,
+      "group": "commodity",
+      "label": 1,
+      "n": 23
+    },
+    {
+      "year": 2017,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 96
+    },
+    {
+      "year": 2017,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 118
+    },
+    {
+      "year": 2017,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 5
+    },
+    {
+      "year": 2017,
+      "group": "country",
+      "label": 0,
+      "n": 405
+    },
+    {
+      "year": 2017,
+      "group": "country",
+      "label": 1,
+      "n": 32
+    },
+    {
+      "year": 2017,
+      "group": "country + sector",
+      "label": 0,
+      "n": 528
+    },
+    {
+      "year": 2017,
+      "group": "country + sector",
+      "label": 1,
+      "n": 36
+    },
+    {
+      "year": 2017,
+      "group": "sector",
+      "label": 0,
+      "n": 277
+    },
+    {
+      "year": 2017,
+      "group": "sector",
+      "label": 1,
+      "n": 53
+    },
+    {
+      "year": 2018,
+      "group": "bond",
+      "label": 0,
+      "n": 285
+    },
+    {
+      "year": 2018,
+      "group": "bond",
+      "label": 1,
+      "n": 71
+    },
+    {
+      "year": 2018,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 112
+    },
+    {
+      "year": 2018,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 48
+    },
+    {
+      "year": 2018,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 63
+    },
+    {
+      "year": 2018,
+      "group": "bond + commodity",
+      "label": 1,
+      "n": 29
+    },
+    {
+      "year": 2018,
+      "group": "bond + country",
+      "label": 0,
+      "n": 344
+    },
+    {
+      "year": 2018,
+      "group": "bond + country",
+      "label": 1,
+      "n": 61
+    },
+    {
+      "year": 2018,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 426
+    },
+    {
+      "year": 2018,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 165
+    },
+    {
+      "year": 2018,
+      "group": "broad",
+      "label": 0,
+      "n": 128
+    },
+    {
+      "year": 2018,
+      "group": "broad",
+      "label": 1,
+      "n": 100
+    },
+    {
+      "year": 2018,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 34
+    },
+    {
+      "year": 2018,
+      "group": "broad + commodity",
+      "label": 1,
+      "n": 25
+    },
+    {
+      "year": 2018,
+      "group": "broad + country",
+      "label": 0,
+      "n": 122
+    },
+    {
+      "year": 2018,
+      "group": "broad + country",
+      "label": 1,
+      "n": 51
+    },
+    {
+      "year": 2018,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 110
+    },
+    {
+      "year": 2018,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 16
+    },
+    {
+      "year": 2018,
+      "group": "commodity",
+      "label": 0,
+      "n": 40
+    },
+    {
+      "year": 2018,
+      "group": "commodity",
+      "label": 1,
+      "n": 10
+    },
+    {
+      "year": 2018,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 33
+    },
+    {
+      "year": 2018,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 12
+    },
+    {
+      "year": 2018,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 89
+    },
+    {
+      "year": 2018,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 41
+    },
+    {
+      "year": 2018,
+      "group": "country",
+      "label": 0,
+      "n": 213
+    },
+    {
+      "year": 2018,
+      "group": "country",
+      "label": 1,
+      "n": 96
+    },
+    {
+      "year": 2018,
+      "group": "country + sector",
+      "label": 0,
+      "n": 460
+    },
+    {
+      "year": 2018,
+      "group": "country + sector",
+      "label": 1,
+      "n": 170
+    },
+    {
+      "year": 2018,
+      "group": "sector",
+      "label": 0,
+      "n": 197
+    },
+    {
+      "year": 2018,
+      "group": "sector",
+      "label": 1,
+      "n": 73
+    },
+    {
+      "year": 2019,
+      "group": "bond",
+      "label": 0,
+      "n": 61
+    },
+    {
+      "year": 2019,
+      "group": "bond",
+      "label": 1,
+      "n": 4
+    },
+    {
+      "year": 2019,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 17
+    },
+    {
+      "year": 2019,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 1
+    },
+    {
+      "year": 2019,
+      "group": "bond + country",
+      "label": 0,
+      "n": 2
+    },
+    {
+      "year": 2019,
+      "group": "bond + country",
+      "label": 1,
+      "n": 5
+    },
+    {
+      "year": 2019,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 11
+    },
+    {
+      "year": 2019,
+      "group": "broad",
+      "label": 0,
+      "n": 94
+    },
+    {
+      "year": 2019,
+      "group": "broad",
+      "label": 1,
+      "n": 39
+    },
+    {
+      "year": 2019,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 11
+    },
+    {
+      "year": 2019,
+      "group": "broad + commodity",
+      "label": 1,
+      "n": 3
+    },
+    {
+      "year": 2019,
+      "group": "broad + country",
+      "label": 0,
+      "n": 26
+    },
+    {
+      "year": 2019,
+      "group": "broad + country",
+      "label": 1,
+      "n": 16
+    },
+    {
+      "year": 2019,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 94
+    },
+    {
+      "year": 2019,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 35
+    },
+    {
+      "year": 2019,
+      "group": "commodity",
+      "label": 0,
+      "n": 18
+    },
+    {
+      "year": 2019,
+      "group": "commodity",
+      "label": 1,
+      "n": 8
+    },
+    {
+      "year": 2019,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 5
+    },
+    {
+      "year": 2019,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 2
+    },
+    {
+      "year": 2019,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 14
+    },
+    {
+      "year": 2019,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 1
+    },
+    {
+      "year": 2019,
+      "group": "country",
+      "label": 0,
+      "n": 171
+    },
+    {
+      "year": 2019,
+      "group": "country",
+      "label": 1,
+      "n": 30
+    },
+    {
+      "year": 2019,
+      "group": "country + sector",
+      "label": 0,
+      "n": 171
+    },
+    {
+      "year": 2019,
+      "group": "country + sector",
+      "label": 1,
+      "n": 48
+    },
+    {
+      "year": 2019,
+      "group": "sector",
+      "label": 0,
+      "n": 124
+    },
+    {
+      "year": 2019,
+      "group": "sector",
+      "label": 1,
+      "n": 22
+    },
+    {
+      "year": 2020,
+      "group": "bond",
+      "label": 0,
+      "n": 140
+    },
+    {
+      "year": 2020,
+      "group": "bond",
+      "label": 1,
+      "n": 39
+    },
+    {
+      "year": 2020,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 128
+    },
+    {
+      "year": 2020,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 35
+    },
+    {
+      "year": 2020,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 50
+    },
+    {
+      "year": 2020,
+      "group": "bond + commodity",
+      "label": 1,
+      "n": 6
+    },
+    {
+      "year": 2020,
+      "group": "bond + country",
+      "label": 0,
+      "n": 91
+    },
+    {
+      "year": 2020,
+      "group": "bond + country",
+      "label": 1,
+      "n": 45
+    },
+    {
+      "year": 2020,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 215
+    },
+    {
+      "year": 2020,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 47
+    },
+    {
+      "year": 2020,
+      "group": "broad",
+      "label": 0,
+      "n": 117
+    },
+    {
+      "year": 2020,
+      "group": "broad",
+      "label": 1,
+      "n": 43
+    },
+    {
+      "year": 2020,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 36
+    },
+    {
+      "year": 2020,
+      "group": "broad + commodity",
+      "label": 1,
+      "n": 26
+    },
+    {
+      "year": 2020,
+      "group": "broad + country",
+      "label": 0,
+      "n": 423
+    },
+    {
+      "year": 2020,
+      "group": "broad + country",
+      "label": 1,
+      "n": 180
+    },
+    {
+      "year": 2020,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 241
+    },
+    {
+      "year": 2020,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 63
+    },
+    {
+      "year": 2020,
+      "group": "commodity",
+      "label": 0,
+      "n": 17
+    },
+    {
+      "year": 2020,
+      "group": "commodity",
+      "label": 1,
+      "n": 9
+    },
+    {
+      "year": 2020,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 76
+    },
+    {
+      "year": 2020,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 24
+    },
+    {
+      "year": 2020,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 148
+    },
+    {
+      "year": 2020,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 39
+    },
+    {
+      "year": 2020,
+      "group": "country",
+      "label": 0,
+      "n": 256
+    },
+    {
+      "year": 2020,
+      "group": "country",
+      "label": 1,
+      "n": 79
+    },
+    {
+      "year": 2020,
+      "group": "country + sector",
+      "label": 0,
+      "n": 490
+    },
+    {
+      "year": 2020,
+      "group": "country + sector",
+      "label": 1,
+      "n": 169
+    },
+    {
+      "year": 2020,
+      "group": "sector",
+      "label": 0,
+      "n": 166
+    },
+    {
+      "year": 2020,
+      "group": "sector",
+      "label": 1,
+      "n": 32
+    },
+    {
+      "year": 2021,
+      "group": "bond",
+      "label": 0,
+      "n": 22
+    },
+    {
+      "year": 2021,
+      "group": "bond",
+      "label": 1,
+      "n": 7
+    },
+    {
+      "year": 2021,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 76
+    },
+    {
+      "year": 2021,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 12
+    },
+    {
+      "year": 2021,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 7
+    },
+    {
+      "year": 2021,
+      "group": "bond + commodity",
+      "label": 1,
+      "n": 3
+    },
+    {
+      "year": 2021,
+      "group": "bond + country",
+      "label": 0,
+      "n": 185
+    },
+    {
+      "year": 2021,
+      "group": "bond + country",
+      "label": 1,
+      "n": 16
+    },
+    {
+      "year": 2021,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 186
+    },
+    {
+      "year": 2021,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 20
+    },
+    {
+      "year": 2021,
+      "group": "broad",
+      "label": 0,
+      "n": 90
+    },
+    {
+      "year": 2021,
+      "group": "broad",
+      "label": 1,
+      "n": 48
+    },
+    {
+      "year": 2021,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 82
+    },
+    {
+      "year": 2021,
+      "group": "broad + commodity",
+      "label": 1,
+      "n": 26
+    },
+    {
+      "year": 2021,
+      "group": "broad + country",
+      "label": 0,
+      "n": 326
+    },
+    {
+      "year": 2021,
+      "group": "broad + country",
+      "label": 1,
+      "n": 60
+    },
+    {
+      "year": 2021,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 344
+    },
+    {
+      "year": 2021,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 78
+    },
+    {
+      "year": 2021,
+      "group": "commodity",
+      "label": 0,
+      "n": 24
+    },
+    {
+      "year": 2021,
+      "group": "commodity",
+      "label": 1,
+      "n": 11
+    },
+    {
+      "year": 2021,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 64
+    },
+    {
+      "year": 2021,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 13
+    },
+    {
+      "year": 2021,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 180
+    },
+    {
+      "year": 2021,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 23
+    },
+    {
+      "year": 2021,
+      "group": "country",
+      "label": 0,
+      "n": 226
+    },
+    {
+      "year": 2021,
+      "group": "country",
+      "label": 1,
+      "n": 52
+    },
+    {
+      "year": 2021,
+      "group": "country + sector",
+      "label": 0,
+      "n": 377
+    },
+    {
+      "year": 2021,
+      "group": "country + sector",
+      "label": 1,
+      "n": 81
+    },
+    {
+      "year": 2021,
+      "group": "sector",
+      "label": 0,
+      "n": 339
+    },
+    {
+      "year": 2021,
+      "group": "sector",
+      "label": 1,
+      "n": 40
+    },
+    {
+      "year": 2022,
+      "group": "bond",
+      "label": 0,
+      "n": 185
+    },
+    {
+      "year": 2022,
+      "group": "bond",
+      "label": 1,
+      "n": 53
+    },
+    {
+      "year": 2022,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 162
+    },
+    {
+      "year": 2022,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 104
+    },
+    {
+      "year": 2022,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 31
+    },
+    {
+      "year": 2022,
+      "group": "bond + commodity",
+      "label": 1,
+      "n": 1
+    },
+    {
+      "year": 2022,
+      "group": "bond + country",
+      "label": 0,
+      "n": 731
+    },
+    {
+      "year": 2022,
+      "group": "bond + country",
+      "label": 1,
+      "n": 243
+    },
+    {
+      "year": 2022,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 155
+    },
+    {
+      "year": 2022,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 57
+    },
+    {
+      "year": 2022,
+      "group": "broad",
+      "label": 0,
+      "n": 355
+    },
+    {
+      "year": 2022,
+      "group": "broad",
+      "label": 1,
+      "n": 122
+    },
+    {
+      "year": 2022,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 53
+    },
+    {
+      "year": 2022,
+      "group": "broad + country",
+      "label": 0,
+      "n": 158
+    },
+    {
+      "year": 2022,
+      "group": "broad + country",
+      "label": 1,
+      "n": 42
+    },
+    {
+      "year": 2022,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 459
+    },
+    {
+      "year": 2022,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 176
+    },
+    {
+      "year": 2022,
+      "group": "commodity",
+      "label": 0,
+      "n": 26
+    },
+    {
+      "year": 2022,
+      "group": "commodity",
+      "label": 1,
+      "n": 7
+    },
+    {
+      "year": 2022,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 57
+    },
+    {
+      "year": 2022,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 4
+    },
+    {
+      "year": 2022,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 102
+    },
+    {
+      "year": 2022,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 19
+    },
+    {
+      "year": 2022,
+      "group": "country",
+      "label": 0,
+      "n": 211
+    },
+    {
+      "year": 2022,
+      "group": "country",
+      "label": 1,
+      "n": 58
+    },
+    {
+      "year": 2022,
+      "group": "country + sector",
+      "label": 0,
+      "n": 317
+    },
+    {
+      "year": 2022,
+      "group": "country + sector",
+      "label": 1,
+      "n": 109
+    },
+    {
+      "year": 2022,
+      "group": "sector",
+      "label": 0,
+      "n": 102
+    },
+    {
+      "year": 2022,
+      "group": "sector",
+      "label": 1,
+      "n": 26
+    },
+    {
+      "year": 2023,
+      "group": "bond",
+      "label": 0,
+      "n": 111
+    },
+    {
+      "year": 2023,
+      "group": "bond",
+      "label": 1,
+      "n": 5
+    },
+    {
+      "year": 2023,
+      "group": "bond + broad",
+      "label": 0,
+      "n": 98
+    },
+    {
+      "year": 2023,
+      "group": "bond + broad",
+      "label": 1,
+      "n": 44
+    },
+    {
+      "year": 2023,
+      "group": "bond + commodity",
+      "label": 0,
+      "n": 14
+    },
+    {
+      "year": 2023,
+      "group": "bond + country",
+      "label": 0,
+      "n": 424
+    },
+    {
+      "year": 2023,
+      "group": "bond + country",
+      "label": 1,
+      "n": 141
+    },
+    {
+      "year": 2023,
+      "group": "bond + sector",
+      "label": 0,
+      "n": 275
+    },
+    {
+      "year": 2023,
+      "group": "bond + sector",
+      "label": 1,
+      "n": 49
+    },
+    {
+      "year": 2023,
+      "group": "broad",
+      "label": 0,
+      "n": 79
+    },
+    {
+      "year": 2023,
+      "group": "broad",
+      "label": 1,
+      "n": 33
+    },
+    {
+      "year": 2023,
+      "group": "broad + commodity",
+      "label": 0,
+      "n": 16
+    },
+    {
+      "year": 2023,
+      "group": "broad + commodity",
+      "label": 1,
+      "n": 17
+    },
+    {
+      "year": 2023,
+      "group": "broad + country",
+      "label": 0,
+      "n": 32
+    },
+    {
+      "year": 2023,
+      "group": "broad + country",
+      "label": 1,
+      "n": 10
+    },
+    {
+      "year": 2023,
+      "group": "broad + sector",
+      "label": 0,
+      "n": 109
+    },
+    {
+      "year": 2023,
+      "group": "broad + sector",
+      "label": 1,
+      "n": 15
+    },
+    {
+      "year": 2023,
+      "group": "commodity",
+      "label": 0,
+      "n": 47
+    },
+    {
+      "year": 2023,
+      "group": "commodity",
+      "label": 1,
+      "n": 3
+    },
+    {
+      "year": 2023,
+      "group": "commodity + country",
+      "label": 0,
+      "n": 71
+    },
+    {
+      "year": 2023,
+      "group": "commodity + country",
+      "label": 1,
+      "n": 17
+    },
+    {
+      "year": 2023,
+      "group": "commodity + sector",
+      "label": 0,
+      "n": 97
+    },
+    {
+      "year": 2023,
+      "group": "commodity + sector",
+      "label": 1,
+      "n": 26
+    },
+    {
+      "year": 2023,
+      "group": "country",
+      "label": 0,
+      "n": 123
+    },
+    {
+      "year": 2023,
+      "group": "country",
+      "label": 1,
+      "n": 28
+    },
+    {
+      "year": 2023,
+      "group": "country + sector",
+      "label": 0,
+      "n": 135
+    },
+    {
+      "year": 2023,
+      "group": "country + sector",
+      "label": 1,
+      "n": 42
+    },
+    {
+      "year": 2023,
+      "group": "sector",
+      "label": 0,
+      "n": 140
+    },
+    {
+      "year": 2023,
+      "group": "sector",
+      "label": 1,
+      "n": 27
+    }
+  ]
+}

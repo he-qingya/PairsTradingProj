@@ -1,0 +1,12 @@
+{
+  "repetitions": 200,
+  "first_seed": 20261212,
+  "eligible_signals_per_run": 30,
+  "model_validation_return": 0.006981488780300138,
+  "mean_executed_trades": 27.1,
+  "min_executed_trades": 23,
+  "max_executed_trades": 30,
+  "mean_return": 0.006560653543581314,
+  "mean_sharpe": 0.23190117630468454,
+  "share_beating_model_return": 0.48
+}
