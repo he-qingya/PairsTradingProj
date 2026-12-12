@@ -2,7 +2,7 @@
 
 NUS Fintech Society ML/AI capstone · **Lincoln You** (Tech Lead), **Muhammad Syahid** (Analyst 1), **He Qingya** (Analyst 2).
 
-**Live app:** _link added after deployment_ · **New to the repo?** Read [START_HERE.md](START_HERE.md) first.
+**Live app:** https://pairstradingproject-nus-ml.streamlit.app · **New to the repo?** Read [START_HERE.md](START_HERE.md) first.
 
 We find pairs of US ETFs whose prices normally move together, bet on the gap closing when it stretches unusually
 wide, and test whether a machine-learning **trade filter** can pick the bets worth taking. Everything runs through one

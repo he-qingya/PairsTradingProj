@@ -19,6 +19,8 @@ pull request is merged into `main`.
 6. When it opens, click through every page in the sidebar. Then send the link to Lincoln's Claude, which adds it
    to the README and checks every page.
 
+**Live link:** https://pairstradingproject-nus-ml.streamlit.app
+
 **Updating:** every merge into `main` redeploys automatically within a minute or two.
 **Sleeping:** a free app sleeps after a few days without visitors. The first visitor sees "wake up" and waits
 about 30 seconds. **Open the app 10 minutes before presenting.**
