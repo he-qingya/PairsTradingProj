@@ -19,14 +19,14 @@ from plotly.subplots import make_subplots
 from analyst1.clustering import formation_returns, load_settings, pca_fingerprints
 from common.spread import SpreadFit, pair_zscore
 
-NOISE_COLOUR = "#c8c8c8"
-# A qualitative palette with enough distinct colours for ~15 clusters.
+NOISE_COLOUR = "#4b5563"  # dim grey: ETFs in no group recede on the dark app background
+# A qualitative palette with enough distinct colours for ~15 clusters, bright enough for the dark app theme.
 CLUSTER_COLOURS = [
-    "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#17becf",
-    "#bcbd22", "#393b79", "#ad494a", "#637939", "#8c6d31", "#7b4173", "#3182bd", "#e6550d",
-    "#31a354", "#756bb1", "#636363", "#843c39",
+    "#4f8cff", "#ff9f5a", "#3ddc97", "#ff6b6b", "#b48cff", "#d4a373", "#f472b6", "#22d3ee",
+    "#e5e55a", "#818cf8", "#fb7185", "#a3e635", "#fbbf24", "#c084fc", "#60a5fa", "#fb923c",
+    "#34d399", "#a78bfa", "#cbd5e1", "#f87171",
 ]
-PRICE_COLOURS = ("#2a6fdb", "#e07b39")
+PRICE_COLOURS = ("#4f8cff", "#ff9f5a")
 EXIT_COLOURS = {"converge": "#2ca02c", "stop": "#d62728", "timeout": "#7f7f7f", "window_end": "#9467bd"}
 
 TRADE_COLUMNS = ["entry_date", "exit_date", "direction", "exit_reason", "net_pnl"]
@@ -75,7 +75,7 @@ def universe_map_figure(map_df) -> go.Figure:
             x=part.pc1, y=part.pc2, mode="markers+text", name=name,
             text=part.ticker, textposition="top center", textfont=dict(size=9),
             marker=dict(size=11 if cid >= 0 else 8, color=cluster_colour(cid),
-                        line=dict(width=0.5, color="white")),
+                        line=dict(width=0.5, color="#000000")),
             customdata=np.stack([part.group, np.full(len(part), name)], axis=-1),
             hovertemplate="<b>%{text}</b><br>Group: %{customdata[0]}<br>%{customdata[1]}<extra></extra>",
         ))
@@ -196,7 +196,7 @@ def pair_explorer_figure(series, trades, cfg) -> go.Figure:
     fig.add_trace(go.Scatter(x=series.date, y=series.price2_norm, name=etf2,
                              line=dict(color=PRICE_COLOURS[1], width=1.5)), row=1, col=1)
     fig.add_trace(go.Scatter(x=series.date, y=series.z, name="z-score",
-                             line=dict(color="#333333", width=1.2)), row=2, col=1)
+                             line=dict(color="#e6e8ee", width=1.2)), row=2, col=1)
 
     t = trades if trades is not None and len(trades) else pd.DataFrame(columns=TRADE_COLUMNS)
     ex, ey, xx, xy = marker_points(series, t)
@@ -204,7 +204,7 @@ def pair_explorer_figure(series, trades, cfg) -> go.Figure:
     fills = [f"{d:%d %b %Y}" for d in pd.to_datetime(t.entry_date)]
     fig.add_trace(go.Scatter(
         x=ex, y=ey, mode="markers", name="Bet triggered",
-        marker=dict(symbol="triangle-right", size=12, color="#2a6fdb", line=dict(width=1, color="white")),
+        marker=dict(symbol="triangle-right", size=12, color="#4f8cff", line=dict(width=1, color="white")),
         customdata=np.stack([dirs, fills], axis=-1) if len(t) else None,
         hovertemplate="Signal %{x|%d %b %Y} (z %{y:.2f})<br>%{customdata[0]}<br>"
                       "Filled at the next open, %{customdata[1]}<extra></extra>"), row=2, col=1)
@@ -217,7 +217,7 @@ def pair_explorer_figure(series, trades, cfg) -> go.Figure:
                       "Net P&L after costs: $%{customdata[1]}<extra></extra>"),
         row=2, col=1)
 
-    levels = [(sig["entry_z"], "#2a6fdb", "dash", "entry"),
+    levels = [(sig["entry_z"], "#4f8cff", "dash", "entry"),
               (sig["exit_z"], "#2ca02c", "dot", "exit"),
               (sig["stop_z"], "#d62728", "dash", "stop")]
     for level, colour, dash, label in levels:
@@ -230,7 +230,7 @@ def pair_explorer_figure(series, trades, cfg) -> go.Figure:
         for row in (1, 2):
             note = dict(annotation_text="formation window: alpha, beta, mean and std fitted here",
                         annotation_position="top left", annotation_font_size=10) if row == 1 else {}
-            fig.add_vrect(x0=fs, x1=fe, fillcolor="#999999", opacity=0.12, line_width=0, row=row, col=1, **note)
+            fig.add_vrect(x0=fs, x1=fe, fillcolor="#ffffff", opacity=0.05, line_width=0, row=row, col=1, **note)
     fig.update_layout(height=640, hovermode="closest", legend=dict(orientation="h", y=-0.06, x=0),
                       margin=dict(t=40, l=10, r=70, b=40))
     return fig
@@ -278,7 +278,7 @@ def heatmap_figure(corr) -> go.Figure:
         hover = [[f"{cl[i]} / {cl[j]}" for j in range(len(cl))] for i in range(len(cl))]
     fig = go.Figure(go.Heatmap(
         z=corr.to_numpy(), x=list(corr.columns), y=list(corr.index), zmin=-1, zmax=1,
-        colorscale="RdBu_r", colorbar=dict(title="corr"), customdata=hover,
+        colorscale=[[0, "#2b6cff"], [0.5, "#0b0e14"], [1, "#ff5a5a"]], colorbar=dict(title="corr"), customdata=hover,
         hovertemplate="%{y} vs %{x}<br>corr %{z:.2f}" + ("<br>%{customdata}" if hover else "") + "<extra></extra>",
     ))
     fig.update_layout(height=760, yaxis=dict(autorange="reversed"), xaxis=dict(tickfont=dict(size=8)),

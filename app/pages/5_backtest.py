@@ -146,9 +146,9 @@ if go_btn:
         fig3 = go.Figure()
         if base is not None:
             fig3.add_trace(go.Scatter(x=base.index, y=base["equity"], name="Frozen rules, normal costs",
-                                      line=dict(color="#7f8c8d", dash="dot")))
+                                      line=dict(color="#8b95a7", dash="dot")))
         fig3.add_trace(go.Scatter(x=eq_new.index, y=eq_new.values, name="Your rules",
-                                  line=dict(color="#2a6fdb", width=2.5)))
+                                  line=dict(color="#4f8cff", width=2.5)))
         fig3.update_layout(height=360, yaxis_title="Account value (USD)", hovermode="x unified",
                            legend=dict(orientation="h", y=-0.2), margin=dict(t=20))
         st.plotly_chart(fig3, width="stretch")

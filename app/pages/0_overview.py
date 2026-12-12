@@ -2,18 +2,19 @@
 import streamlit as st
 
 from app.lib import data
+from app.lib.theme import hero
 from app.lib.ui import FROZEN_NOTE, pct
 
-st.title("ML-Assisted Statistical ETF Pairs Arbitrage")
-st.caption(f"NUS Fintech Society ML/AI capstone · Lincoln You (Tech Lead), Muhammad Syahid, He Qingya. {FROZEN_NOTE}")
-
-st.markdown(
-    """
-**The idea in one breath.** Some ETFs usually move together (two oil funds, two bond funds). When the price gap
-between such a pair stretches unusually wide, we bet it will close: buy the cheap one, short the expensive one.
-A machine-learning **trade filter** then tries to pick which of those bets are worth taking.
-"""
+hero(
+    "NUS Fintech Society · ML/AI capstone",
+    "ML-Assisted Statistical ETF Pairs Arbitrage",
+    "Some ETFs usually move together, like two oil funds or two bond funds. When the price gap between such a pair "
+    "stretches unusually wide, we bet it will close: buy the cheap one, short the expensive one. A machine-learning "
+    "<b>trade filter</b> then tries to pick which of those bets are worth taking.",
+    ["<b>100</b> US ETFs", "<b>15</b> years of daily prices", "<b>30</b> rolling windows",
+     "<b>5</b> strategies, one backtester", "<b>1</b> untouched final test"],
 )
+st.caption(f"Lincoln You (Tech Lead), Muhammad Syahid, He Qingya. {FROZEN_NOTE}")
 
 board = data.scoreboard()
 test1x = board[(board.split == "test") & (board.cost_mult == 1.0)].set_index("strategy")

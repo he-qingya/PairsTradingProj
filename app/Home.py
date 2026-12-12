@@ -18,6 +18,10 @@ import streamlit as st  # noqa: E402
 
 st.set_page_config(page_title="ETF Pairs Arbitrage (ML-assisted)", page_icon="📈", layout="wide")
 
+from app.lib import theme  # noqa: E402
+
+theme.apply()  # black theme, chart template and animations for every page
+
 PAGES_DIR = Path(__file__).resolve().parent / "pages"
 
 # section -> list of (file, title, icon). Owners: L = Lincoln, S = Syahid, Q = Qingya.
