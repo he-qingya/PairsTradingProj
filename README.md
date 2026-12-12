@@ -1,6 +1,6 @@
 # ML-Assisted Statistical ETF Pairs Arbitrage
 
-NUS Fintech Society ML/AI capstone. The team plan (Part A rules, phases, hand-off files) is the source of truth.
+NUS Fintech Society ML/AI capstone. **New to the repo? Read [START_HERE.md](START_HERE.md) first.** The team plan (Part A rules, phases, hand-off files) is the source of truth.
 The full README comes in Phase VII; this section covers setup and the frozen data.
 
 ## Setup (Python 3.11 to 3.13)
