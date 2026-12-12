@@ -42,8 +42,8 @@ Also skim `docs/DIARY.md`: it explains every decision so far and why.
    and the app all agree to the cent.
 3. **Every number comes from `common/config.yaml`.** Never type 2.0, 0.5, 3.5, 20 or a cost rate into your own code.
    Read it with `load_config()`. Only Lincoln changes that file.
-4. **Never edit another person's folder.** `common/`, `data/`, `scripts/`, `requirements.txt`, `app/Home.py` and `app/lib/`
-   and `app/pages/` 0, 4 to 8 are Lincoln's. `analyst1/` and `app/pages/1_universe_map.py`, `2_heatmap.py`, `3_pair_explorer.py` are Syahid's.
+4. **Never edit another person's folder.** `common/`, `data/`, `scripts/`, `requirements.txt`, `app/Home.py`, `app/lib/`
+   and pages 0 and 4 to 8 in `app/pages/` are Lincoln's. `analyst1/` and `app/pages/1_universe_map.py`, `2_heatmap.py`, `3_pair_explorer.py` are Syahid's.
    `analyst2/` and `models/` are Qingya's. Need a change elsewhere? Ask the owner.
 5. **Never touch the test years until the final run.** Test windows (trading starting 2024 to 4 Dec 2026) are
    locked. The backtester refuses them unless called with `include_test=True`, and that call happens **once**,
