@@ -284,3 +284,40 @@ page headlessly, so his pages are checked the moment they land.
 way. If the pages don't arrive by the cutoff, Lincoln's Claude builds them from the same spec.
 **Rejected:** building the pages twice (wasted effort), and letting each page load data its own way (slow, and
 easy to break the "read saved files only" rule).
+
+## 12 Dec 2026 · Phase VI · Syahid: draw trade markers where the rule fired, not where the trade filled
+
+**Tried:** placed the pair explorer's entry and exit markers on the fill days (entry_date, exit_date), using that day's
+closing z.
+**Chose:** place them on the signal days instead (signal_date with signal_z, exit_signal_date with exit_z), with the fill
+date in the hover text.
+**Why:** on the fill day, z has already moved overnight, so some entry triangles sat at z ≈ 1.4, inside the ±2 entry
+line. That looks like the backtester broke its own rule when it didn't. On the signal day, every triangle sits on or past
+±2 and every converge cross sits inside ±0.5, which matches Rules 3 and 4 at a glance.
+**Rejected:** drawing both points with a line between them (too busy for a demo).
+
+## 12 Dec 2026 · Phase VI · Syahid: show the pair that broke, not just pairs that worked
+
+**Tried:** looking for a "nice" default pair for the explorer.
+**Chose:** sort each window's pairs by how many trades they had, and point the demo at EEM/IEMG in W19. It passes every
+screen (beta 0.97, half-life 2 days, p < 0.001), then the gap runs to z ≈ −6 in spring 2021 and the stop-loss fires.
+The slide example (EWH/MCHI, W14, training years) has three converges, a timeout and a stop that wipes out all the gains.
+**Why:** the final test was an honest negative, so the pages should explain why: a pair can be statistically perfect
+in the formation year and still break apart once trading starts.
+**Rejected:** cherry-picking a profitable pair for the slides.
+
+## 12 Dec 2026 · Phase VI · Syahid: the page smoke test misses syntax errors
+
+**Surprise:** a typo (an f-string split across two lines) broke the pair explorer, and `python -m pytest` still passed.
+Streamlit's `AppTest` swallows compile errors: `at.exception` stays empty. I only caught it by opening the page in a
+browser.
+**Chose:** add a test in `analyst1/tests/` that compiles each of my three pages and checks that it draws its title. I
+proved it fails on the broken file. I flagged it in `handoff/PHASE_6.md` so Lincoln can add the same check to
+`app/tests/test_app_smoke.py` for every page.
+**Rejected:** editing `app/tests/` myself (not my folder).
+
+## 12 Dec 2026 · Phase VI · Syahid: slide figures in matplotlib, not Plotly
+
+**Chose:** the app uses Plotly (interactive), and `analyst1/make_figures.py` uses matplotlib for the PNGs.
+**Why:** saving Plotly charts as images needs the `kaleido` package, which isn't in `requirements.txt`. Matplotlib is
+already pinned, so no new package was needed.
