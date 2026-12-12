@@ -29,14 +29,15 @@ OUT = REPO_ROOT / "docs" / "figures" / "guide"
 RES = REPO_ROOT / "results"
 RESEARCH = REPO_ROOT / "research" / "out"
 
-# One colour per strategy, used in every chart so a reader learns them once.
+# One colour per strategy, used in every chart: our strategy in the accent blue, our unfiltered pairs
+# in a light tint of it, every baseline in grey.
 COL = {
-    "ml_filtered": "#1f5fbf",  # our final strategy: strong blue
-    "ml_nofilter": "#8fb3e8",  # same pairs, no filter: light blue
-    "coint": "#e08a1e",  # cointegration-only: orange
-    "distance": "#8c6bb1",  # distance: purple
-    "cash": "#333333",  # cash: dark grey
-    "random": "#9e9e9e",  # random filters: grey
+    "ml_filtered": "#1d4e89",  # our final strategy: the accent
+    "ml_nofilter": "#9db4cf",  # same pairs, no filter: light blue
+    "coint": "#7a7a7a",  # cointegration-only: dark grey
+    "distance": "#c4c4c4",  # distance: light grey
+    "cash": "#333333",  # cash: near black
+    "random": "#a8a8a8",  # random filters: mid grey
 }
 NAME = {
     "ml_filtered": "ML filter (PCA+OPTICS pairs)",
@@ -45,9 +46,9 @@ NAME = {
     "distance": "Distance (textbook)",
     "cash": "Cash",
 }
-SPLIT_COL = {"train": "#4d4d4d", "val": "#1f5fbf", "test": "#c0392b"}
+SPLIT_COL = {"train": "#c4c4c4", "val": "#7f7f7f", "test": "#1d4e89"}
 SPLIT_NAME = {"train": "Train 2012-20", "val": "Validation 2021-23", "test": "Test 2024-26"}
-GOOD, BAD = "#2e8b57", "#c0392b"
+GOOD, BAD = "#2e7d5b", "#b03a2e"
 
 plt.rcParams.update(
     {
@@ -96,7 +97,7 @@ def pipeline() -> None:
     w, gap = 1.0, 0.28
     for i, (title, body) in enumerate(steps):
         x = i * (w + gap)
-        colour = "#c0392b" if title.startswith("V.") else ("#7f7f7f" if title == "Research" else "#1f5fbf")
+        colour = "#b03a2e" if title.startswith("V.") else ("#7f7f7f" if title == "Research" else "#1d4e89")
         ax.add_patch(FancyBboxPatch((x, 0), w, 1, boxstyle="round,pad=0.02,rounding_size=0.06", fc="white", ec=colour, lw=2))
         ax.text(x + w / 2, 0.8, title, ha="center", va="center", fontsize=11, fontweight="bold", color=colour)
         ax.text(x + w / 2, 0.38, body, ha="center", va="center", fontsize=8.5, color="#333333")
@@ -146,7 +147,7 @@ def universe_and_windows() -> None:
     cov = pd.read_csv(RES / "data_quality" / "window_coverage.csv")
     fig, (a, b) = plt.subplots(1, 2, figsize=(12, 3.8), gridspec_kw={"width_ratios": [1, 1.6]})
     counts = uni.group.value_counts()
-    bars = a.bar(counts.index, counts.values, color="#1f5fbf")
+    bars = a.bar(counts.index, counts.values, color="#1d4e89")
     a.bar_label(bars, padding=2)
     a.set_title("100 ETFs in five groups")
     a.set_ylabel("Number of ETFs")
@@ -184,11 +185,11 @@ def price_vs_returns() -> None:
     close = load_close()
     p = close[["XLE", "XOP"]].loc["2011-01-03":"2012-06-29"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(12, 3.8))
-    (p / p.iloc[0] * 100).plot(ax=a, color=["#1f5fbf", "#e08a1e"])
+    (p / p.iloc[0] * 100).plot(ax=a, color=["#1d4e89", "#8c8c8c"])
     a.set_title("Prices wander (XLE vs XOP, rebased to 100)")
     a.set_xlabel("")
     r = p.pct_change().dropna()
-    b.scatter(r.XLE, r.XOP, s=8, alpha=0.6, color="#1f5fbf")
+    b.scatter(r.XLE, r.XOP, s=8, alpha=0.6, color="#1d4e89")
     b.set_title(f"Daily returns move together (correlation {r.corr().iloc[0, 1]:.2f})")
     b.set_xlabel("XLE daily return")
     b.set_ylabel("XOP daily return")
@@ -212,7 +213,7 @@ def pca_variance() -> None:
 
     ev = PCA(n_components=10).fit(StandardScaler().fit_transform(ret.to_numpy())).explained_variance_ratio_
     fig, (a, b) = plt.subplots(1, 2, figsize=(12, 3.8))
-    a.bar(range(1, 11), ev, color=["#1f5fbf"] * 5 + ["#c6d4ea"] * 5)
+    a.bar(range(1, 11), ev, color=["#1d4e89"] * 5 + ["#c9d6e6"] * 5)
     a.plot(range(1, 11), np.cumsum(ev), color="#333333", marker="o", ms=3, label="cumulative")
     a.set_xticks(range(1, 11))
     a.set_xlabel("Principal component")
@@ -279,7 +280,7 @@ def clusterer_comparison() -> None:
     m = cc.groupby("clusterer")[["n_candidate_pairs", "silhouette", "n_pairs_passing_screen", "pass_rate"]].mean()
     m = m.loc[["optics", "dbscan", "kmeans"]]
     names = ["OPTICS (main)", "DBSCAN", "k-means (k=10)"]
-    cols = ["#1f5fbf", "#9e9e9e", "#c6c6c6"]
+    cols = ["#1d4e89", "#9e9e9e", "#c6c6c6"]
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
     for ax, col, title, fmt in zip(
         axes,
@@ -319,7 +320,7 @@ def selection_funnel() -> None:
     fig, ax = plt.subplots(figsize=(10, 4))
     y = np.arange(len(stages))[::-1]
     vals = [v for _, v in stages]
-    ax.barh(y, vals, color=["#c6c6c6"] + ["#1f5fbf"] * 5, height=0.65)
+    ax.barh(y, vals, color=["#c6c6c6"] + ["#1d4e89"] * 5, height=0.65)
     ax.set_xscale("log")
     for yi, v in zip(y, vals):
         ax.text(v * 1.08, yi, f"{v:,.0f}", va="center", fontsize=9)
@@ -361,7 +362,7 @@ def example_pair() -> None:
     tr = pd.read_parquet(RES / "baselines" / "ml_nofilter_train_1x" / "trades.parquet")
     tr = tr[(tr.window_id == "W01") & (tr.etf1 == "XLE") & (tr.etf2 == "XOP")]
     fig, (a, b) = plt.subplots(2, 1, figsize=(12, 6.5), sharex=True, gridspec_kw={"height_ratios": [1, 1.2]})
-    (p / p.iloc[0] * 100).plot(ax=a, color=["#1f5fbf", "#e08a1e"])
+    (p / p.iloc[0] * 100).plot(ax=a, color=["#1d4e89", "#8c8c8c"])
     a.set_title(f"XLE / XOP, window W01: beta {row.beta:.2f}, half-life {row.half_life:.1f} days, p = {row.coint_pvalue:.3f}, {row.n_crossings} crossings")
     a.set_ylabel("Price, rebased to 100")
     for ax in (a, b):
@@ -369,12 +370,12 @@ def example_pair() -> None:
     a.text(w.formation_start, a.get_ylim()[1] * 0.98, " formation: fit alpha, beta, mean, std", va="top", fontsize=8, color="#555555")
     a.text(w.trading_start, a.get_ylim()[1] * 0.98, " trading: rules fixed, no refit", va="top", fontsize=8, color="#555555")
     b.plot(z.index, z, color="#333333", lw=1)
-    for lvl, col, lab in [(sig["entry_z"], "#1f5fbf", "entry"), (sig["exit_z"], GOOD, "exit"), (sig["stop_z"], BAD, "stop")]:
+    for lvl, col, lab in [(sig["entry_z"], "#1d4e89", "entry"), (sig["exit_z"], GOOD, "exit"), (sig["stop_z"], BAD, "stop")]:
         for s in (1, -1):
             b.axhline(s * lvl, color=col, ls="--", lw=1)
         b.text(z.index[-1], lvl, f" {lab} {lvl:g}", color=col, va="center", fontsize=8)
     for _, t in tr.iterrows():
-        b.scatter(t.entry_date, z.get(t.signal_date, np.nan), marker="^", color="#1f5fbf", s=50, zorder=3)
+        b.scatter(t.entry_date, z.get(t.signal_date, np.nan), marker="^", color="#1d4e89", s=50, zorder=3)
         b.scatter(t.exit_date, t.exit_z, marker="o", color={"converge": GOOD, "stop": BAD}.get(t.exit_reason, "#999999"), s=40, zorder=3)
     b.set_ylabel("z-score of the spread")
     b.set_ylim(-5, 5)
@@ -401,7 +402,7 @@ def annotated_trade() -> None:
     z = pair_zscore(p[t.etf1], p[t.etf2], fit)
     fig, ax = plt.subplots(figsize=(11, 4.5))
     ax.plot(z.index, z, color="#333333", lw=1.4)
-    for lvl, col, lab in [(sig["entry_z"], "#1f5fbf", "entry |z| > 2"), (sig["exit_z"], GOOD, "converge |z| <= 0.5"), (sig["stop_z"], BAD, "stop |z| >= 3.5")]:
+    for lvl, col, lab in [(sig["entry_z"], "#1d4e89", "entry |z| > 2"), (sig["exit_z"], GOOD, "converge |z| <= 0.5"), (sig["stop_z"], BAD, "stop |z| >= 3.5")]:
         for s in (1, -1):
             ax.axhline(s * lvl, color=col, ls="--", lw=1)
         ax.text(z.index[0], lvl + 0.1, lab, color=col, fontsize=8)
@@ -412,7 +413,7 @@ def annotated_trade() -> None:
                 (t.entry_date, z.loc[t.entry_date]), xytext=(15, 30), textcoords="offset points", arrowprops=dict(arrowstyle="->"), fontsize=8)
     ax.annotate(f"Gap closed: exit next open\nheld {t.holding_days} days\ngross \\${t.gross_pnl:.2f}, fees \\${t.transaction_costs + t.borrow_costs:.2f}\nnet \\${t.net_pnl:.2f}",
                 (t.exit_date, t.exit_z), xytext=(20, -55), textcoords="offset points", arrowprops=dict(arrowstyle="->"), fontsize=8)
-    ax.axvspan(t.entry_date, t.exit_date, color="#1f5fbf", alpha=0.07)
+    ax.axvspan(t.entry_date, t.exit_date, color="#1d4e89", alpha=0.07)
     ax.set_ylim(-4.2, 4.2)
     ax.set_ylabel("z-score")
     ax.set_title(f"One real trade, step by step: {t.etf1} / {t.etf2}, window {t.window_id}")
@@ -511,12 +512,12 @@ def label_balance() -> None:
 def threshold_sweep() -> None:
     t = pd.read_csv(RES / "phase4" / "threshold_sweep.csv")
     fig, (a, b) = plt.subplots(1, 2, figsize=(13, 4))
-    cmap = {"logistic_C0.1": "#c6dbef", "logistic_C1.0": "#9ecae1", "logistic_C10.0": "#6baed6", "xgboost_depth2": "#fdae6b", "xgboost_depth3": "#e6550d"}
+    cmap = {"logistic_C0.1": "#d9d9d9", "logistic_C1.0": "#bdbdbd", "logistic_C10.0": "#9e9e9e", "xgboost_depth2": "#9db4cf", "xgboost_depth3": "#1d4e89"}
     for m, g in t.groupby("model"):
         a.plot(g.threshold, g.sharpe, marker="o", color=cmap.get(m, "#999999"), label=m)
         b.plot(g.threshold, g.trade_count, marker="o", color=cmap.get(m, "#999999"), label=m)
     chosen = t[(t.model == "xgboost_depth3") & (t.threshold.round(2) == 0.30)].iloc[0]
-    a.scatter([0.30], [chosen.sharpe], s=180, facecolor="none", edgecolor="#1f5fbf", lw=2, zorder=5)
+    a.scatter([0.30], [chosen.sharpe], s=180, facecolor="none", edgecolor="#1d4e89", lw=2, zorder=5)
     a.annotate(f"chosen: XGBoost depth 3, threshold 0.30\nSharpe {chosen.sharpe:.2f}, {int(chosen.trade_count)} trades", (0.30, chosen.sharpe),
                xytext=(30, -40), textcoords="offset points", arrowprops=dict(arrowstyle="->"), fontsize=8)
     four = t[(t.model == "xgboost_depth2") & (t.threshold.round(2) == 0.40)]
@@ -557,7 +558,7 @@ def shap_bars() -> None:
         s = pd.read_csv(path)
         col = [c for c in s.columns if c != "feature"][0]
         s = s.sort_values(col)
-        ax.barh(s.feature, s[col], color="#1f5fbf")
+        ax.barh(s.feature, s[col], color="#1d4e89")
         ax.set_title(f"SHAP feature influence, {title}")
         ax.set_xlabel("Mean |SHAP| (how much the feature moves the prediction)")
         ax.grid(axis="y", visible=False)
@@ -690,14 +691,14 @@ def gross_vs_net() -> None:
     n = [d.loc[k, "net_usd"] for k in order]
     x = np.arange(len(order))
     fig, ax = plt.subplots(figsize=(11, 4))
-    ax.bar(x - 0.27, g, 0.27, color="#9ecae1", label="gross profit before costs")
+    ax.bar(x - 0.27, g, 0.27, color="#9db4cf", label="gross profit before costs")
     ax.bar(x, c, 0.27, color="#bdbdbd", label="fees + borrow")
     b = ax.bar(x + 0.27, n, 0.27, color=[GOOD if v > 0 else BAD for v in n], label="net profit")
     ax.bar_label(b, labels=[f"{v:+.2f}" for v in n], fontsize=8, padding=2)
     ax.set_xticks(x, labels, fontsize=8)
     ax.axhline(0, color="#333333", lw=1)
     ax.set_ylabel("USD per trade ($1,000 legs)")
-    ax.legend(handles=[Patch(color="#9ecae1", label="gross profit before costs"), Patch(color="#bdbdbd", label="fees + borrow"),
+    ax.legend(handles=[Patch(color="#9db4cf", label="gross profit before costs"), Patch(color="#bdbdbd", label="fees + borrow"),
                        Patch(color=GOOD, label="net profit"), Patch(color=BAD, label="net loss")], fontsize=8)
     ax.grid(axis="x", visible=False)
     ax.set_title("Where the edge dies: our pairs earn \\$2-5 a trade before costs, and costs take about \\$2.50")

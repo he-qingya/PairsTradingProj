@@ -2,39 +2,40 @@
 
 12 Dec 2026 · Lincoln You (Tech Lead), with Lincoln's Claude
 
-The talk runs about 19 minutes plus 5 minutes of Q&A: Lincoln opens, builds and closes (about 11 minutes), Syahid covers pair selection and the live demo (about 5 minutes), and Qingya covers the ML filter and the final test (about 4.5 minutes). Every slide's full speaking notes are in the deck's speaker notes; this page is the running order, the demo walkthrough and the backup plan.
+The talk runs about 19.5 minutes plus 5 minutes of Q&A: Lincoln opens, builds and closes (about 11 minutes), Syahid covers pair selection and the live demo (about 5 minutes), and Qingya covers the ML filter and the final test (about 4.5 minutes). Every slide's full speaking notes are in the deck's speaker notes; this page is the running order, the demo walkthrough and the backup plan.
 
 ## Running order
 
 | Slide | Title (short) | Presenter | Time | Hand-off line |
 | --- | --- | --- | --- | --- |
 | 1 | Title | Lincoln | 0:30 |  |
-| 2 | The answer up front | Lincoln | 1:00 |  |
-| 3 | The bet (XLE / XOP) | Lincoln | 0:45 |  |
-| 4 | One pipeline, one rulebook | Lincoln | 0:45 |  |
-| 5 | Section: Build | Lincoln | 0:05 |  |
+| 2 | Short answer: no | Lincoln | 1:00 |  |
+| 3 | The trade (XLE / XOP) and its rules | Lincoln | 0:45 |  |
+| 4 | Pipeline and safeguards | Lincoln | 0:45 |  |
+| 5 | Section 01: Build | Lincoln | 0:05 |  |
 | 6 | Universe and 30 windows | Lincoln | 0:45 | "Syahid will show how we picked pairs from these 100." |
-| 7 | Clustering first cuts the tests | Syahid | 1:15 |  |
+| 7 | Clustering cuts the tests 30-fold | Syahid | 1:15 |  |
 | 8 | The clusters make sense | Syahid | 0:45 (skip if long) | "Lincoln, over to the backtester." |
 | 9 | One shared backtester | Lincoln | 0:45 |  |
-| 10 | Better pairs, still no beating cash | Lincoln | 0:45 | "So Qingya built a filter to skip the bad signals." |
+| 10 | Our pairs beat the baselines, not cash | Lincoln | 0:45 | "So Qingya built a filter to skip the bad signals." |
 | 11 | The ML filter and the 20-trade rule | Qingya | 1:15 |  |
-| 12 | Section: Weak alpha | Qingya | 0:05 |  |
-| 13 | Final test and cost stress | Qingya | 1:15 |  |
-| 14 | Is it skill? Random filters, ROC | Qingya | 1:15 |  |
-| 15 | Is it luck? t-stats | Qingya | 0:30 | "Lincoln will show where the money went." |
-| 16 | Section: Diagnose and optimise | Lincoln | 0:10 |  |
-| 17 | Where the edge dies | Lincoln | 1:15 |  |
-| 18 | Small gaps lose, big gaps win | Lincoln | 0:30 (skip if long) |  |
-| 19 | 87 configurations, picked on train | Lincoln | 1:15 |  |
-| 20 | Second look | Lincoln | 0:45 | "Syahid will show you all of this live." |
-| 21 | Live demo | Syahid | 3:00 | "Back to Lincoln to close." |
-| 22 | What we learned, limitations | Lincoln | 1:00 |  |
-| 23 | What we would do next | Lincoln | 0:45 |  |
-| 24 | Close and questions | Lincoln | 0:20 |  |
-| 25-45 | Appendix (Q&A backup only) | whoever is asked |  |  |
+| 12 | Section 02: The final test | Qingya | 0:05 |  |
+| 13 | Final test returns | Qingya | 0:45 |  |
+| 14 | Cost stress table | Qingya | 1:00 |  |
+| 15 | Random filters and ROC | Qingya | 1:15 |  |
+| 16 | t-stats | Qingya | 0:30 | "Lincoln will show where the money went." |
+| 17 | Section 03: Diagnose, then optimise | Lincoln | 0:10 |  |
+| 18 | $2-5 edge vs $2.50 costs | Lincoln | 1:15 |  |
+| 19 | Small gaps lose, big gaps win | Lincoln | 0:30 (skip if long) |  |
+| 20 | 87 configurations, picked on train | Lincoln | 1:15 |  |
+| 21 | Second look | Lincoln | 0:45 | "Syahid will show you all of this live." |
+| 22 | Section 04: Live demo | Syahid | 3:00 | "Back to Lincoln to close." |
+| 23 | Findings and limitations | Lincoln | 1:00 |  |
+| 24 | What we would do next | Lincoln | 0:45 |  |
+| 25 | Close and questions | Lincoln | 0:20 |  |
+| 26-55 | Appendix (Q&A backup only) | whoever is asked |  |  |
 
-Total: about 19 minutes. If running long, skip slides 8 and 18 (saves 1:15). If very short on time, shorten the demo to the pair explorer and the backtest page.
+Total: about 19.5 minutes. If running long, skip slides 8 and 19 (saves 1:15). If very short on time, shorten the demo to the pair explorer and the backtest page.
 
 ## Live demo walkthrough (Syahid, 3 minutes, pairstradingproject-nus-ml.streamlit.app)
 
@@ -48,7 +49,7 @@ Total: about 19 minutes. If running long, skip slides 8 and 18 (saves 1:15). If 
 
 - **Before the talk:** open the app 10 minutes early, because a free Streamlit app sleeps and takes about 30 seconds to wake. Keep it in one browser tab and the backup video in a second tab.
 - **If the app has not loaded within 30 seconds:** switch to the backup video (`demo_backup.mp4`, 3 to 4 minutes, recorded 14 Dec; see `docs/DEPLOY_AND_DEMO.md`) and narrate over it.
-- **If the video also fails:** stay on slide 21 and talk through slides 3 and 9 (the pair and the annotated trade), which show the same things as the pair explorer. Then go straight to slide 22.
+- **If the video also fails:** stay on slide 22 and talk through slides 3 and 9 (the pair and the annotated trade), which show the same things as the pair explorer. Then go straight to slide 23.
 - **Laptop:** run the app locally as a third fallback with `streamlit run streamlit_app.py`.
 
 ## Q&A: who answers what
