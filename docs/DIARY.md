@@ -284,3 +284,75 @@ page headlessly, so his pages are checked the moment they land.
 way. If the pages don't arrive by the cutoff, Lincoln's Claude builds them from the same spec.
 **Rejected:** building the pages twice (wasted effort), and letting each page load data its own way (slow, and
 easy to break the "read saved files only" rule).
+
+## 12 Dec 2026 · Research (post-hoc) · Lincoln's Claude: the edge is real but smaller than the fees
+
+**Challenge:** the final test lost money and the trade filter showed no skill. Before trying to "fix" anything,
+we needed to know *where* the money goes. Lincoln asked for a full diagnosis, on train and validation years only.
+**Tried:** replayed every 2012-2023 signal on its own with the frozen rules and costs, and split each trade into
+gross profit (before costs), trading fees and borrow fees (`research/01_diagnose.py`). It reproduces the official
+baseline trades to the cent.
+**Found:** our PCA+OPTICS pairs make about **USD 2 to 5 per trade before costs**, on USD 1,000 legs. Fees and borrow
+take about **USD 2.50**. The cointegration-only and distance pairs make about **zero** before costs. A third of
+signals hit the stop (about USD 14 lost each), only a quarter converge (USD 15 to 26 gained each). Trades whose
+expected gap is under 5 times the USD 2 fee lose in both periods; trades over 10 times the fee make money in both.
+**Why it matters:** the problem is not mainly the ML filter. It is that most gaps are too small to pay for the
+trade. That is also why the 2x and 4x cost stress tests hurt so much.
+**Surprise:** on average only 2.4 to 2.7 of our 10 slots are in use, so most of the account sits idle.
+Charts: `research/figures/01_gross_vs_net.png`, `01_net_by_gap.png`, `01_exits.png`.
+
+## 12 Dec 2026 · Research (post-hoc) · Lincoln's Claude: 87 tries, picked on train, checked on validation
+
+**Tried:** 28 one-at-a-time ideas (thresholds, cost-aware entry, dropping near-twins, half-life and cointegration
+filters, mid-window re-checks, beta-weighted and volatility-scaled legs, rolling and Kalman hedge ratios, VIX and
+trend filters, two combos) plus 55 cells of entry/stop and exit/timeout grids, each on train and validation, at 1x
+and 2x costs, and on the cointegration-only pairs as a second check. Every run is logged in
+`research/out/variant_log.csv`: 87 distinct configurations in all.
+**Chose:** a selection rule that looks at train only (best train Sharpe, at least 150 trades, still profitable at
+2x costs). It picked **cost-aware entry: only trade if the expected gap is at least 10 times the round-trip fee**.
+On validation it cut the loss from -1.0% to -0.3%, and at 2x costs from -5.0% to -0.6%.
+**Why:** choosing on the same years you report is how backtests fool people. We also computed a **deflated
+Sharpe**, which corrects for having tried 87 things: **0.19**, far from the 0.95 that would be convincing.
+**Rejected:** the grid's train-best cell (stop at 3.0 instead of 3.5): +6.1% on train but -3.1% on validation,
+worse than the frozen rule. A textbook case of overfitting, shown in `research/figures/02_grid_A.png`.
+**Surprise:** of the 22 ideas that beat the frozen rules on train, only 41% had a positive Sharpe on validation.
+Chart: `research/figures/05_train_vs_val.png`.
+
+## 12 Dec 2026 · Research (post-hoc) · Lincoln's Claude: beta-weighted legs and Kalman hedging made it worse
+
+**Tried:** the two "textbook" upgrades we had listed as future work: legs sized by the hedge ratio (beta) instead
+of equal dollars, and a hedge ratio that updates daily (rolling regression and a Kalman filter).
+**Found:** beta-weighted legs were worse in every check (train -2.8%, validation -2.1%, against +3.4% and -1.0%).
+The Kalman filter was much worse (-8% to -25% on train): it adapts so fast that it trades day-to-day noise, about
+twice as often, with gaps too small to pay the fees. A slower 120-day rolling hedge was mixed (good on our pairs,
+bad on the cointegration pairs).
+**Why:** a beta fitted on one year of prices is noisy, so sizing by it adds a bet on that noise. For similar ETFs,
+equal dollars (a beta of 1) is the sturdier hedge. This supports our 11 Dec equal-dollar decision with evidence,
+and answers the obvious Q&A question.
+
+## 12 Dec 2026 · Research (post-hoc) · Lincoln's Claude: predicting "profitable" beats predicting "converges"
+
+**Tried:** retrained the trade filter on 2012-2020 with the target "net profit after costs > 0" (meta-labelling)
+instead of "converges before stop or timeout", with 5 extra features (including the expected gap in dollars).
+The frozen Phase IV model was only read, never refit (`research/04_meta_label.py`).
+**Found:** on 2021-2023, a simple logistic regression with the new target ranked profitable trades much better
+(AUC 0.63 against 0.52 for the frozen model) and returned +2.6% against +0.7%. But 34% of random filters with the
+same trade count still beat it, so it is a promising direction, not proof.
+**Why it matters:** the original label rewarded convergence even when the gap was too small to pay the fees. The
+model was answering the wrong question.
+
+## 12 Dec 2026 · Research (post-hoc) · Lincoln's Claude: one labelled second look, and a recommendation to change nothing
+
+**Challenge:** should we switch the official strategy to cost-aware entry before the 14 Dec submission?
+**Tried:** one **second look** at 2024 to 4 Dec 2026 for the variant picked on train, after committing the pick to
+git so it could not depend on these years. It is labelled a second look, not a test, because we had already seen
+the Phase V results. The frozen rules reproduced the official -7.43% exactly.
+**Found:** cost-aware entry lost **-6.1%** against **-7.4%**, and **-5.3%** against **-11.6%** at 2x costs. It loses
+less, mostly by skipping hopeless trades, but 58 of its 113 trades still hit the stop.
+**Recommended (for Lincoln to confirm):** keep the official build, config and model exactly as frozen. Present the research as the "diagnose and
+optimise" chapter, with cost-aware entry and a "profitable after costs" ML target as the lead future work, to be
+tested on new unseen data.
+**Why:** any rule change now could only be checked on years we have already seen. That is the data snooping we
+have avoided all along, and graders will value the honest process more than a prettier number.
+**Rejected:** re-running the official final test with new rules; tuning further on the second-look years.
+Full report: `research/REPORT.md`. Chart: `research/figures/07_summary.png`.

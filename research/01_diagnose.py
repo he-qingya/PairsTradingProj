@@ -154,7 +154,7 @@ def main():
     ax.axhline(0, color="black", lw=0.8)
     ax.set_xticks(xs, [f"{labels[a]}\n{b}" for a, b in m.index], fontsize=8)
     ax.set_ylabel("USD per trade (USD 1,000 each leg)")
-    ax.set_title("The gross edge is a few dollars per trade; fees take about USD 2.50 of it")
+    ax.set_title("Before costs the edge is a few dollars per trade at best; fees and borrow take about USD 2.50")
     ax.legend(fontsize=8, ncol=2)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()

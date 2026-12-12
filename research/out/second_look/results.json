@@ -1,0 +1,80 @@
+{
+  "label": "SECOND LOOK (post-hoc), not a clean test. Official result: results/phase5/.",
+  "selected_on_train": "gap >= 10x costs",
+  "gap >= 10x costs": {
+    "1x": {
+      "total_return": -0.06130831291164707,
+      "sharpe": -0.6802693722474681,
+      "max_drawdown": -0.08863100685258796,
+      "n_trades": 113,
+      "exit_reasons": {
+        "stop": 58,
+        "timeout": 31,
+        "converge": 19,
+        "window_end": 5
+      }
+    },
+    "2x": {
+      "total_return": -0.05279306446507237,
+      "sharpe": -0.6852894327069359,
+      "max_drawdown": -0.07136896601024145,
+      "n_trades": 52,
+      "exit_reasons": {
+        "timeout": 22,
+        "stop": 20,
+        "converge": 7,
+        "window_end": 3
+      }
+    },
+    "4x": {
+      "total_return": -0.005706790298501407,
+      "sharpe": -0.09583025244340439,
+      "max_drawdown": -0.021038204016156192,
+      "n_trades": 13,
+      "exit_reasons": {
+        "timeout": 9,
+        "stop": 2,
+        "window_end": 2
+      }
+    }
+  },
+  "frozen rules (reference)": {
+    "1x": {
+      "total_return": -0.0743283118599174,
+      "sharpe": -0.8043563523463811,
+      "max_drawdown": -0.1020945838940518,
+      "n_trades": 167,
+      "exit_reasons": {
+        "stop": 75,
+        "timeout": 47,
+        "converge": 38,
+        "window_end": 7
+      }
+    },
+    "2x": {
+      "total_return": -0.11583332013697056,
+      "sharpe": -1.2628112482654945,
+      "max_drawdown": -0.13367203170412234,
+      "n_trades": 167,
+      "exit_reasons": {
+        "stop": 75,
+        "timeout": 47,
+        "converge": 38,
+        "window_end": 7
+      }
+    },
+    "4x": {
+      "total_return": -0.19884333669107623,
+      "sharpe": -2.1647656255057406,
+      "max_drawdown": -0.2039112647480491,
+      "n_trades": 167,
+      "exit_reasons": {
+        "stop": 75,
+        "timeout": 47,
+        "converge": 38,
+        "window_end": 7
+      }
+    }
+  },
+  "check_frozen_matches_official_phase5": true
+}
