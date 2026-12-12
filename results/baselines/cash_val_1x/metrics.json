@@ -1,0 +1,27 @@
+{
+  "start_value": 10000.0,
+  "end_value": 10000.0,
+  "total_return": 0.0,
+  "annual_return": 0.0,
+  "annual_volatility": 0.0,
+  "sharpe": 0.0,
+  "went_bust": false,
+  "first_bust_date": null,
+  "max_drawdown": 0.0,
+  "n_days": 753,
+  "n_trades": 0,
+  "win_rate": null,
+  "avg_holding_days": null,
+  "avg_net_pnl_per_trade": null,
+  "total_net_pnl": 0.0,
+  "total_transaction_costs": 0.0,
+  "total_borrow_costs": 0.0,
+  "exit_reasons": {},
+  "corr_with_spy": null,
+  "cost_mult": 1.0,
+  "splits": [
+    "val"
+  ],
+  "threshold": null,
+  "n_windows": 6
+}
