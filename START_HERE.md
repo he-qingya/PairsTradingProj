@@ -86,6 +86,7 @@ Also skim `docs/DIARY.md`: it explains every decision so far and why.
 | **Final test result** (12 Dec, 2024 to 4 Dec 2026, 1x costs) | Cash 0%, cointegration-only +1.55% (but -14.4% at 2x costs), ML filter -1.68% (31 trades), random filters with the same trade count -0.80% on average (71.5% beat the model), ML pairs unfiltered -7.43%, distance -5.42%. The filter shows no model edge (test ROC-AUC 0.51), and nothing beats cash robustly after costs. Present this honestly. The test is spent: never rerun or retune. |
 | **Leakage review passed** (12 Dec, Phase VII) | 7 checks (formation-only fits, next-open fills on all 5,244 saved trades, point-in-time features, purging, frozen model) are now tests in `common/tests/test_leakage.py`. See `docs/LEAKAGE_REVIEW.md`. |
 | **t-stats** (12 Dec, Phase VII) | `results/stats/t_stats.csv` (from `python -m scripts.t_stats`, read-only over saved equity curves). No strategy's mean daily return is significantly above zero in any period (largest t = 0.62); distance is significantly negative. |
+| **Post-hoc research** (12 Dec, `research/`) | After the final test, Lincoln's Claude diagnosed why the strategy loses and tested 87 configurations on train and validation only (`research/REPORT.md`). Main finding: the gaps are too small to pay the fees; "cost-aware entry" helps in every period but does not create a profit. It is **research only**: the config, model and official results are unchanged. Don't copy its rules into your phase. |
 
 ## 6. Key files and their exact columns
 

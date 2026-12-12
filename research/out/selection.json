@@ -1,0 +1,46 @@
+{
+  "selection_rule": "max train Sharpe (1x), >= 150 train trades, train return > 0 at 2x",
+  "n_tries": 87,
+  "selected": "gap >= 10x costs",
+  "family": "cost-aware entry",
+  "expected_best_daily_sharpe_by_luck": 0.05626135897097392,
+  "gap >= 10x costs": {
+    "train_return_1x": 0.1042905817279442,
+    "train_return_2x": 0.0591297231568199,
+    "train_sharpe": 0.6050926421658082,
+    "train_trades": 204,
+    "val_return_1x": -0.0033503782114548,
+    "val_return_2x": -0.0061634629881988,
+    "val_sharpe": -0.0351618949280664,
+    "val_trades": 97,
+    "train_deflated_sharpe": 0.18915973035904377,
+    "train_prob_sharpe_above_0": 0.9679011305602854,
+    "val_prob_sharpe_above_0": 0.47578641161415575
+  },
+  "frozen rules (reference)": {
+    "train_return_1x": 0.0342433804323352,
+    "train_return_2x": -0.0689683028104763,
+    "train_sharpe": 0.1961488150054018,
+    "train_trades": 409,
+    "val_return_1x": -0.0099509190259133,
+    "val_return_2x": -0.0496053121173798,
+    "val_sharpe": -0.120417091779423,
+    "val_trades": 157,
+    "train_deflated_sharpe": 0.017783156304919223,
+    "train_prob_sharpe_above_0": 0.7229151273134552,
+    "val_prob_sharpe_above_0": 0.41768046927760094
+  },
+  "train_best_without_safeguards": {
+    "variant": "gap >= 10x costs",
+    "train_sharpe": 0.6050926421658082,
+    "train_return": 0.1042905817279442,
+    "val_sharpe": -0.0351618949280664,
+    "val_return": -0.0033503782114548
+  },
+  "corr_train_vs_val_sharpe": 0.604016541167574,
+  "share_variants_beating_frozen_on_val": 0.475,
+  "n_variants_beating_frozen_on_train": 22,
+  "of_those_share_beating_frozen_on_val": 0.7727272727272727,
+  "of_those_share_with_positive_val_sharpe": 0.4090909090909091,
+  "of_those_median_val_sharpe": -0.01440377358758415
+}
