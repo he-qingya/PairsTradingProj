@@ -198,17 +198,17 @@ def pair_explorer_figure(series, trades, cfg) -> go.Figure:
               (sig["stop_z"], "#d62728", "dash", "stop")]
     for level, colour, dash, label in levels:
         for sign in (1, -1):
-            fig.add_hline(y=sign * level, line=dict(color=colour, dash=dash, width=1), row=2, col=1,
-                          annotation_text=f"{label} {sign * level:+g}" if sign > 0 else None,
-                          annotation_position="right", annotation_font_size=10)
+            note = dict(annotation_text=f"{label} ±{level:g}", annotation_position="right",
+                        annotation_font_size=10) if sign > 0 else {}
+            fig.add_hline(y=sign * level, line=dict(color=colour, dash=dash, width=1), row=2, col=1, **note)
     fs, fe = series.attrs.get("formation_start"), series.attrs.get("formation_end")
     if fs is not None and fe is not None:
         for row in (1, 2):
-            fig.add_vrect(x0=fs, x1=fe, fillcolor="#999999", opacity=0.12, line_width=0, row=row, col=1,
-                          annotation_text="formation (fit here)" if row == 1 else None,
-                          annotation_position="top left", annotation_font_size=10)
-    fig.update_layout(height=640, hovermode="closest", legend=dict(orientation="h", y=1.08),
-                      margin=dict(t=60, l=10, r=60, b=10))
+            note = dict(annotation_text="formation window: alpha, beta, mean and std fitted here",
+                        annotation_position="top left", annotation_font_size=10) if row == 1 else {}
+            fig.add_vrect(x0=fs, x1=fe, fillcolor="#999999", opacity=0.12, line_width=0, row=row, col=1, **note)
+    fig.update_layout(height=640, hovermode="closest", legend=dict(orientation="h", y=-0.06, x=0),
+                      margin=dict(t=40, l=10, r=70, b=40))
     return fig
 
 
