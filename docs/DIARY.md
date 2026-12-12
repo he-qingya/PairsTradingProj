@@ -271,3 +271,16 @@ random seed. These 200 runs are a diagnostic, not a formal significance test.
 
 **Surprise:** the test-period random-filter average exceeded the frozen model by 0.88 percentage points, unlike
 the near tie on validation. The final presentation should say the evidence does not support model ranking skill.
+
+## 12 Dec 2026 · Phase VII · Lincoln: write a contract for the Phase VI pages instead of building them
+
+**Challenge:** the app needs Syahid's pages (universe map, pair explorer, heatmap) by the 14 Dec submission, and
+Phase VI had not started. Building them ourselves "just in case" would cost time and could clash with his work.
+**Chose:** build the app shell now, with tidy "Coming soon" placeholders in the exact files Syahid owns, and write
+`handoff/PHASE_6_SPEC.md`: file names, the functions each page needs, which saved files they may read, the rules,
+the tests, and a cutoff of **13 Dec, 2 PM Singapore time**. A smoke test (`app/tests/test_app_smoke.py`) runs every
+page headlessly, so his pages are checked the moment they land.
+**Why:** a clear contract lets Syahid work alone without breaking anything else, and keeps the app shippable either
+way. If the pages don't arrive by the cutoff, Lincoln's Claude builds them from the same spec.
+**Rejected:** building the pages twice (wasted effort), and letting each page load data its own way (slow, and
+easy to break the "read saved files only" rule).

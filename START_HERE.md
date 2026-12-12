@@ -3,7 +3,7 @@
 This file is for every teammate and for whichever AI assistant they use (Claude, ChatGPT or any other).
 **Paste this whole file into your assistant first**, then the hand-off for your phase (table below).
 If anything in your assistant's own ideas conflicts with this file, `common/config.yaml` or the team plan, they win.
-Last updated: 12 Dec 2026, after Phase IV was merged into `main` and Lincoln **froze the config**.
+Last updated: 12 Dec 2026, after Phase V was merged and the app shell and Phase VI spec were added (Phase VII).
 
 ## 1. The project in one paragraph
 
@@ -22,9 +22,9 @@ through one shared backtester with realistic costs. Team: **Lincoln** (Tech Lead
 | II. Pair selection | Lincoln's Claude (for Syahid) | Data-quality report, PCA, clustering, pair screen, baselines | **Done, on main** | `handoff/PHASE_2.md` |
 | III. Backtester | Lincoln | Backtester, scoreboard, baseline results | **Done, on main** | `handoff/PHASE_3.md` |
 | IV. Trade filter | Qingya | Opportunities, labels, features, dataset audit, models, threshold | **Done, on main** | `handoff/PHASE_4.md` |
-| **V. Final test** | **Qingya** | The one final test run, comparisons, cost stress tests, SHAP, real screener | **Next: config frozen, go** | Part B3 Steps 5 to 7, plus `handoff/PHASE_4.md` |
-| VI. App pages | Syahid | Universe map, pair explorer, heatmap if time allows, figures | Can start now | `handoff/PHASE_2.md`, Part B2 Step 7 |
-| VII. Integrate and ship | Lincoln | Leakage review, app, deployment, README, submission | After V and VI | All hand-offs |
+| V. Final test | Qingya | The one final test run, comparisons, cost stress tests, SHAP, real screener | **Done, on main. Never rerun it.** | `handoff/PHASE_5.md`, `results/phase5/FINAL_TEST_REPORT.md` |
+| **VI. App pages** | **Syahid** | Universe map, pair explorer, heatmap if time allows, method figures | **Next: PR due 13 Dec, 2 PM SGT** | **`handoff/PHASE_6_SPEC.md`** (the contract), `handoff/PHASE_2.md` |
+| **VII. Integrate and ship** | **Lincoln** | Leakage review, app, deployment, README, submission | **In progress (app shell on main; due 14 Dec)** | All hand-offs, `app/` |
 | VIII. Learn and present | Everyone | Learning-guide sections and slides | After your own phases | Part A8 of the team plan, `docs/DIARY.md` |
 
 Also skim `docs/DIARY.md`: it explains every decision so far and why.
@@ -42,8 +42,9 @@ Also skim `docs/DIARY.md`: it explains every decision so far and why.
    and the app all agree to the cent.
 3. **Every number comes from `common/config.yaml`.** Never type 2.0, 0.5, 3.5, 20 or a cost rate into your own code.
    Read it with `load_config()`. Only Lincoln changes that file.
-4. **Never edit another person's folder.** `common/`, `data/`, `scripts/` and `requirements.txt` are Lincoln's.
-   `analyst1/` is Syahid's. `analyst2/` and `models/` are Qingya's. Need a change elsewhere? Ask the owner.
+4. **Never edit another person's folder.** `common/`, `data/`, `scripts/`, `requirements.txt`, `app/Home.py` and `app/lib/`
+   are Lincoln's. `analyst1/` and `app/pages/1_universe_map.py`, `2_heatmap.py`, `3_pair_explorer.py` are Syahid's.
+   `analyst2/` and `models/` are Qingya's. Need a change elsewhere? Ask the owner.
 5. **Never touch the test years until the final run.** Test windows (trading starting 2024 to 4 Dec 2026) are
    locked. The backtester refuses them unless called with `include_test=True`, and that call happens **once**,
    by Qingya in Phase V, after Lincoln freezes the config. Train and tune on train (2012 to 2020) and
@@ -82,6 +83,7 @@ Also skim `docs/DIARY.md`: it explains every decision so far and why.
 | **Config frozen** (12 Dec, after CP4) | `common/config.yaml` and the Phase IV model (`models/trade_filter.joblib`, `threshold.json`, `features.json`) are locked. `common/tests/test_config_frozen.py` fails if any of them changes. Phase V uses them as they are: no retraining, no new threshold. |
 | **Phase IV result** (validation, 1x costs) | XGBoost filter at threshold 0.30: +0.70%, Sharpe 0.215, 27 trades. But 200 random filters with the same trade count averaged +0.66%, and 48% beat the model. So the gain came from trading less, not model skill. Phase V repeats this random-filter check on the test years. Present it honestly. |
 | **20-trade validation minimum kept** (12 Dec) | A model/threshold needed at least 20 validation trades to be chosen. It was set before results were seen; dropping it would have picked a 4-trade model. |
+| **Final test result** (12 Dec, 2024 to 4 Dec 2026, 1x costs) | Cash 0%, cointegration-only +1.55% (but -14.4% at 2x costs), ML filter -1.68% (31 trades), random filters with the same trade count -0.80% on average (71.5% beat the model), ML pairs unfiltered -7.43%, distance -5.42%. The filter shows no model edge (test ROC-AUC 0.51), and nothing beats cash robustly after costs. Present this honestly. The test is spent: never rerun or retune. |
 
 ## 6. Key files and their exact columns
 
@@ -127,10 +129,11 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m pytest                   # run from the repo root; everything should pass before you start
+streamlit run app/Home.py          # the web app (reads saved files only)
 ```
 
 1. **Work on your own branch**, never on `main`. Qingya: `analyst2-data-audit` (merge `main` into it first to get
-   Phases I to III). Syahid: `analyst1-data`.
+   Phases I to III). Syahid: `analyst1-app-pages` (new, from the latest `main`).
 2. **Write tests** for your own code and keep `python -m pytest` passing.
 3. **Write `handoff/PHASE_N.md`** in plain English, using the same headings as `handoff/PHASE_3.md`: what was built,
    results, how to check it worked, how the next person uses it, choices made and open questions.
