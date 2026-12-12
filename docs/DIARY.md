@@ -466,3 +466,11 @@ walkthrough and the backup plan.
 saved files, so a grader can check that each picture matches the results. Nothing is refitted or rerun.
 **Rejected:** putting plain-English explanations on the slides (judges know the terms; it costs time), and
 re-plotting the research charts that `research/` already makes (they are copied instead).
+
+## 12 Dec 2026 · Phase VIII · Lincoln's Claude: restyle the deck so it reads like ours, not a template
+
+**Challenge.** The first deck looked machine-made: the same title-bullets-chart layout on every slide, colon titles, cards and circles, and a different colour for every strategy.
+
+**What we did.** Lincoln asked for a clean finance style. Every slide is now white with one accent colour. Our strategy is drawn in that accent and every baseline in grey, in the native charts and in every matplotlib chart. Titles state the finding. Comparisons, rules and results moved from bullet lists into tables, and some slides are now just big numbers or one full-width chart. The text and speaker notes got a plain-language pass that strips stock phrases. The main deck has 25 slides, because the headline chart got its own slide. No number changed: everything still comes from `deck_data.json` and the saved results.
+
+**Why.** Judges read the design before the content. One accent colour lets them spot our line on any chart without a legend, and tables are faster to scan than bullets when we compare strategies.
