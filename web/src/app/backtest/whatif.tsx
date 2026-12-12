@@ -77,10 +77,8 @@ export default function WhatIf() {
               <Label>Pairs</Label>
               <Segmented size="sm" value={method} onChange={setMethod} options={[{ value: "ml", label: "ML pairs" }, { value: "coint", label: "Cointegration" }, { value: "distance", label: "Distance" }]} />
             </div>
-            <div className="flex gap-6">
-              <div><Label>Years</Label><Segmented size="sm" value={split} onChange={setSplit} options={[{ value: "val", label: "2021–23" }, { value: "train", label: "2012–20" }]} /></div>
-              <div><Label>Costs</Label><Segmented size="sm" value={cost} onChange={setCost} options={[0, 0.5, 1, 2, 4].map((c) => ({ value: c, label: `${c}x` }))} /></div>
-            </div>
+            <div><Label>Years</Label><Segmented size="sm" value={split} onChange={setSplit} options={[{ value: "val", label: "Validation 2021–23" }, { value: "train", label: "Train 2012–20" }]} /></div>
+            <div><Label>Costs</Label><Segmented size="sm" value={cost} onChange={setCost} options={[0, 0.5, 1, 2, 4].map((c) => ({ value: c, label: c === 1 ? "Normal" : `${c}x` }))} /></div>
             <Slider label="Enter when |z| passes" value={entry} set={setEntry} min={1} max={3} step={0.25} fmt={(v) => v.toFixed(2)} />
             <Slider label="Take profit when |z| is back under" value={exit} set={setExit} min={0} max={1.5} step={0.25} fmt={(v) => v.toFixed(2)} />
             <Slider label="Stop loss when |z| reaches" value={stop} set={setStop} min={2.5} max={6} step={0.25} fmt={(v) => v.toFixed(2)} />

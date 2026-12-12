@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeroChart from "@/components/HeroChart";
 import Sparkline from "@/components/Sparkline";
 import { CountUp, Eyebrow, Reveal } from "@/components/ui";
-import { STRATEGY_COLORS, STRATEGY_NAMES, STRATEGY_ORDER, type ScoreRow } from "@/lib/data";
+import { STRATEGY_COLORS, STRATEGY_NAMES, STRATEGY_ORDER, type ScoreRow } from "@/lib/constants";
 import { num, pct, tone } from "@/lib/format";
 import scoreboard from "../../public/data/scoreboard.json";
 import final from "../../public/data/final.json";

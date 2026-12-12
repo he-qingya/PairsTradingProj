@@ -184,7 +184,7 @@ export default function BacktestView() {
                   </td>
                   <td className={clsx("r num", tone(r.annual_return))}>{pct(r.annual_return)}</td>
                   <td className="r num">{num(r.sharpe)}</td>
-                  <td className="r num text-neg/90">{pct(r.max_drawdown)}</td>
+                  <td className={clsx("r num", r.max_drawdown < 0 ? "text-neg/90" : "text-muted")}>{pct(r.max_drawdown)}</td>
                   <td className="r num">{r.n_trades}</td>
                   <td className="r num">{r.win_rate === null ? "n/a" : pct(r.win_rate, 0, false)}</td>
                   <td className={clsx("r num", r.t_newey_west !== null && Math.abs(r.t_newey_west) >= 2 ? "font-semibold text-warn" : "")}>{num(r.t_newey_west)}</td>

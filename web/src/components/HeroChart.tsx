@@ -53,7 +53,7 @@ export default function HeroChart() {
         )}
         <line x1={PAD.l} x2={W - PAD.r} y1={y(0)} y2={y(0)} stroke="rgba(255,255,255,0.12)" />
         {months.map(([d, i]) => (
-          <text key={d} x={x(i)} y={H - 8} fontSize="10" fill="#5b6170">{new Date(d).toLocaleString("en-GB", { month: "short" })}</text>
+          <text key={d} x={x(i)} y={H - 8} fontSize="10" fill="#5b6170">{["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+d.slice(5, 7) - 1]}</text>
         ))}
         {hero.trades.map((t, k) => {
           const a = idx(t.signal), b = idx(t.exit_signal);
