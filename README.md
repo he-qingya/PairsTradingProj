@@ -47,6 +47,7 @@ Test windows (2024 to 2026) are only traded in the single final run after the co
 | `scripts/run_baselines.py` | Tech Lead | Phase III baseline backtests (train and validation only) |
 | `results/` | Phase owners | pairs/ and data_quality/ (Phase II), baselines/ (Phase III) |
 | `docs/DIARY.md` | Everyone | Dated decision diary: what we tried, chose and rejected, and why |
+| `notebooks/01_eda.ipynb` | Tech Lead | Standalone EDA for the slides (uses data to 2023 only) |
 | `analyst1/` | Syahid | Data checks, PCA, clustering, pair screening, baselines |
 | `analyst2/` | Qingya | Trade filter and evaluation (branch analyst2-data-audit) |
 | `handoff/` | Phase owners | One note per phase |
