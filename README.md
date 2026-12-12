@@ -136,7 +136,7 @@ data pipeline with a scheduler, and the news tracker with real, point-in-time ne
 
 | Problem | Fix |
 |---|---|
-| `ModuleNotFoundError: common` or `app` | Run commands from the repo root. Start the app with `streamlit run streamlit_app.py`. |
+| `ModuleNotFoundError: common` or `app` | Run commands from the repo root and start the app with `streamlit run streamlit_app.py`. Starting it with `streamlit run app/Home.py` makes a page opened by direct link on a fresh server fail until the home page has loaded once (a Streamlit quirk with folders named `pages/`). The live app uses `streamlit_app.py`, so it is not affected. |
 | `pip install` fails on `xgboost` or `pyarrow` | Use Python 3.11 to 3.13 and upgrade pip: `python -m pip install --upgrade pip`. |
 | `ImportError: ... parquet` | `pyarrow` didn't install; rerun `python -m pip install -r requirements.txt`. |
 | A test in `test_config_frozen.py` fails | Someone changed `common/config.yaml` or `models/`. Revert it; both are frozen. |
