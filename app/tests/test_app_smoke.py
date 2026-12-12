@@ -19,10 +19,18 @@ def test_every_page_is_in_the_sidebar():
 
 
 @pytest.mark.parametrize("name", PAGE_FILES)
+def test_page_compiles(name):
+    """AppTest reports nothing when a page has a syntax error, so compile every page explicitly."""
+    path = APP / "pages" / name
+    compile(path.read_text(encoding="utf-8"), str(path), "exec")
+
+
+@pytest.mark.parametrize("name", PAGE_FILES)
 def test_page_runs_without_error(name):
     at = AppTest.from_file(str(APP / "pages" / name), default_timeout=120)
     at.run()
     assert not at.exception, f"{name} raised: {[e.message for e in at.exception]}"
+    assert len(at.title) >= 1, f"{name} drew no title, so it probably did not run"
 
 
 def test_home_router_runs():

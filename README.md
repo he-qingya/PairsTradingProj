@@ -2,7 +2,7 @@
 
 NUS Fintech Society ML/AI capstone · **Lincoln You** (Tech Lead), **Muhammad Syahid** (Analyst 1), **He Qingya** (Analyst 2).
 
-**Live app:** _link added after deployment_ · **New to the repo?** Read [START_HERE.md](START_HERE.md) first.
+**Live app:** https://pairstradingproject-nus-ml.streamlit.app · **New to the repo?** Read [START_HERE.md](START_HERE.md) first.
 
 We find pairs of US ETFs whose prices normally move together, bet on the gap closing when it stretches unusually
 wide, and test whether a machine-learning **trade filter** can pick the bets worth taking. Everything runs through one
@@ -91,6 +91,7 @@ python -m scripts.t_stats            # t-stats from saved equity curves -> resul
 | Page | Shows | Owner |
 |---|---|---|
 | Project overview | The idea, the honest headline, how the system works | Lincoln |
+| **Pair lab** | **A tool:** pick any two of our ETFs and a learning year; it runs our 4-rule screen, draws the z-score and trades the next months with our rules and costs. Or search a whole ETF group for pairs that pass | Lincoln |
 | ETF universe map | ETFs on a PCA map, coloured by cluster | Syahid (Phase VI) |
 | Correlation heatmap | Return correlations sorted by cluster | Syahid (Phase VI, optional) |
 | Pair explorer | One pair's prices, z-score with entry/exit/stop lines, and its trades | Syahid (Phase VI) |
@@ -100,7 +101,8 @@ python -m scripts.t_stats            # t-stats from saved equity curves -> resul
 | News tracker | Forward-only demo with fictional data; never affects trades | Qingya |
 
 The app never downloads data, trains a model, or writes files. The what-if explorer replays the backtester in memory
-on train or validation years only.
+on train or validation years only. The Pair lab runs the shared screen and backtester in memory on any dates up to
+4 Dec 2026; its results are exploration, not part of the tested strategy.
 
 ## Limitations
 
@@ -134,7 +136,7 @@ data pipeline with a scheduler, and the news tracker with real, point-in-time ne
 
 | Problem | Fix |
 |---|---|
-| `ModuleNotFoundError: common` or `app` | Run commands from the repo root. Start the app with `streamlit run streamlit_app.py`. |
+| `ModuleNotFoundError: common` or `app` | Run commands from the repo root and start the app with `streamlit run streamlit_app.py`. Starting it with `streamlit run app/Home.py` makes a page opened by direct link on a fresh server fail until the home page has loaded once (a Streamlit quirk with folders named `pages/`). The live app uses `streamlit_app.py`, so it is not affected. |
 | `pip install` fails on `xgboost` or `pyarrow` | Use Python 3.11 to 3.13 and upgrade pip: `python -m pip install --upgrade pip`. |
 | `ImportError: ... parquet` | `pyarrow` didn't install; rerun `python -m pip install -r requirements.txt`. |
 | A test in `test_config_frozen.py` fails | Someone changed `common/config.yaml` or `models/`. Revert it; both are frozen. |

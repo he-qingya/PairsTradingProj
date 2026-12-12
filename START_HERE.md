@@ -25,7 +25,7 @@ through one shared backtester with realistic costs. Team: **Lincoln** (Tech Lead
 | V. Final test | Qingya | The one final test run, comparisons, cost stress tests, SHAP, real screener | **Done, on main. Never rerun it.** | `handoff/PHASE_5.md`, `results/phase5/FINAL_TEST_REPORT.md` |
 | **VI. App pages** | **Syahid** | Universe map, pair explorer, heatmap if time allows, method figures | **Next: PR due 13 Dec, 2 PM SGT** | **`handoff/PHASE_6_SPEC.md`** (the contract), `handoff/PHASE_2.md` |
 | **VII. Integrate and ship** | **Lincoln** | Leakage review, app, deployment, README, submission | **In progress (app shell on main; due 14 Dec)** | All hand-offs, `app/` |
-| VIII. Learn and present | Everyone (built by Lincoln's Claude) | Learning guide, slide deck, presenter script, chart script | **Drafted (PR open, 12 Dec)** | `docs/LEARNING_GUIDE.md`, `docs/PRESENTER_SCRIPT.md`, `docs/slides/` |
+| VIII. Learn and present | Everyone (built by Lincoln's Claude) | Learning guide, slide deck, presenter script, chart script | **Done, on main (12 Dec). Rehearse with the presenter script.** | `docs/LEARNING_GUIDE.md`, `docs/PRESENTER_SCRIPT.md`, `docs/slides/` |
 
 Also skim `docs/DIARY.md`: it explains every decision so far and why.
 
@@ -42,8 +42,8 @@ Also skim `docs/DIARY.md`: it explains every decision so far and why.
    and the app all agree to the cent.
 3. **Every number comes from `common/config.yaml`.** Never type 2.0, 0.5, 3.5, 20 or a cost rate into your own code.
    Read it with `load_config()`. Only Lincoln changes that file.
-4. **Never edit another person's folder.** `common/`, `data/`, `scripts/`, `requirements.txt`, `app/Home.py` and `app/lib/`
-   are Lincoln's. `analyst1/` and `app/pages/1_universe_map.py`, `2_heatmap.py`, `3_pair_explorer.py` are Syahid's.
+4. **Never edit another person's folder.** `common/`, `data/`, `scripts/`, `requirements.txt`, `app/Home.py`, `app/lib/`
+   and pages 0 and 4 to 8 in `app/pages/` are Lincoln's. `analyst1/` and `app/pages/1_universe_map.py`, `2_heatmap.py`, `3_pair_explorer.py` are Syahid's.
    `analyst2/` and `models/` are Qingya's. Need a change elsewhere? Ask the owner.
 5. **Never touch the test years until the final run.** Test windows (trading starting 2024 to 4 Dec 2026) are
    locked. The backtester refuses them unless called with `include_test=True`, and that call happens **once**,

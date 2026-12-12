@@ -436,6 +436,23 @@ have avoided all along, and graders will value the honest process more than a pr
 **Rejected:** re-running the official final test with new rules; tuning further on the second-look years.
 Full report: `research/REPORT.md`. Chart: `research/figures/07_summary.png`.
 
+## 12 Dec 2026 · Phase VII · Lincoln: turn the app from a showcase into a tool (Pair lab)
+
+**Challenge:** the deployed app explained our research well, but apart from the what-if explorer, a visitor could
+only look. Lincoln wanted something people can actually use.
+**Chose:** a **Pair lab** page. Anyone picks two of our 100 ETFs and a 12-month learning period; the lab runs our
+exact 4-rule screen, draws the gap's z-score, and trades the following months with our rules and costs through the
+shared backtester. A second tab tests every pair in an ETF group, showing how many pass and how many would pass by
+luck. Tests check that it reproduces a saved Phase II pair and a saved validation trade to the cent.
+**Why this tool, not live signals:** our final test found no model edge, so a live "trade this now" screener would
+overclaim. Live prices would also break the no-download rule, and free cloud hosts are often blocked by Yahoo,
+which could break the live demo. A lab that teaches people to test pairs fits our honest result.
+**Surprise:** in the default example (EEM / FXI, 2022) a "gap closed" trade lost money and a "stop-loss" trade made
+money. With equal-dollar legs and a beta of 0.37, profit depends on the market move as well as the gap. The page
+now explains this, and it's a good demo of our equal-dollar limitation.
+**Rejected:** live daily prices (rule break, demo risk), and letting the lab score signals with the model (it would
+need the feature pipeline at runtime and the model showed no skill).
+
 ## 12 Dec 2026 · Phase VIII · Lincoln's Claude: one chart script, a learning guide and a deck built from the diary
 
 **Challenge:** the presentation has to show judges our thought process in order (build, weak alpha, diagnose,
