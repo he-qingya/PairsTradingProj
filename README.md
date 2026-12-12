@@ -91,6 +91,7 @@ python -m scripts.t_stats            # t-stats from saved equity curves -> resul
 | Page | Shows | Owner |
 |---|---|---|
 | Project overview | The idea, the honest headline, how the system works | Lincoln |
+| **Pair lab** | **A tool:** pick any two of our ETFs and a learning year; it runs our 4-rule screen, draws the z-score and trades the next months with our rules and costs. Or search a whole ETF group for pairs that pass | Lincoln |
 | ETF universe map | ETFs on a PCA map, coloured by cluster | Syahid (Phase VI) |
 | Correlation heatmap | Return correlations sorted by cluster | Syahid (Phase VI, optional) |
 | Pair explorer | One pair's prices, z-score with entry/exit/stop lines, and its trades | Syahid (Phase VI) |
@@ -100,7 +101,8 @@ python -m scripts.t_stats            # t-stats from saved equity curves -> resul
 | News tracker | Forward-only demo with fictional data; never affects trades | Qingya |
 
 The app never downloads data, trains a model, or writes files. The what-if explorer replays the backtester in memory
-on train or validation years only.
+on train or validation years only. The Pair lab runs the shared screen and backtester in memory on any dates up to
+4 Dec 2026; its results are exploration, not part of the tested strategy.
 
 ## Limitations
 

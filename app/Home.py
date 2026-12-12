@@ -25,6 +25,9 @@ PAGES = {
     "Overview": [
         ("0_overview.py", "Project overview", "🏠"),                     # L
     ],
+    "Try it yourself": [
+        ("8_pair_lab.py", "Pair lab", "🧰"),                             # L
+    ],
     "How we pick pairs": [
         ("1_universe_map.py", "ETF universe map", "🗺️"),                 # S (Phase VI)
         ("2_heatmap.py", "Correlation heatmap", "🟥"),                   # S (Phase VI, optional)
