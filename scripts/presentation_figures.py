@@ -785,6 +785,10 @@ COPIED = {
     "A4_baseline_equity_official.png": "results/baselines/equity_curves.png",  # scripts/run_baselines.py
     "A5_research_gross_vs_net_original.png": "research/figures/01_gross_vs_net.png",
     "A6_research_net_by_gap_original.png": "research/figures/01_net_by_gap.png",
+    # Syahid's Phase VI method figures (python -m analyst1.make_figures)
+    "A7_phase6_pca_variance.png": "docs/figures/phase6_pca_variance.png",
+    "A8_phase6_clusterer_comparison.png": "docs/figures/phase6_clusterer_comparison.png",
+    "A9_phase6_example_pair.png": "docs/figures/phase6_example_pair.png",
 }
 
 
@@ -792,6 +796,9 @@ def copy_existing() -> None:
     import shutil
 
     for dst, src in COPIED.items():
+        if not (REPO_ROOT / src).exists():
+            print(f"  skipped {dst}: {src} not found")
+            continue
         shutil.copyfile(REPO_ROOT / src, OUT / dst)
         print(f"  {dst} (copied from {src})")
 

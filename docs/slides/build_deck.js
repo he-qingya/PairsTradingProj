@@ -331,10 +331,11 @@ pres.addSection({ title: "4. Demo and close" });
 s = pres.addSlide({ masterName: "SECTION", sectionTitle: "4. Demo and close" });
 s.addText("Live demo", { placeholder: "title" });
 s.addText([
-  { text: "Overview → ETF universe map → Pair explorer → Backtest vs baselines → Final test and model", options: { breakLine: true } },
-  { text: "The app reads frozen results only, so every number matches this deck" },
+  { text: "pairstradingproject-nus-ml.streamlit.app", options: { breakLine: true, bold: true } },
+  { text: "Overview → ETF universe map → Pair explorer → Backtest vs baselines → Final test and model → Pair lab", options: { breakLine: true } },
+  { text: "Results pages read frozen files only, so every number matches this deck; the Pair lab lets anyone test their own pair with our rules" },
 ], { placeholder: "body" });
-s.addNotes("SYAHID (3 min). Open the app (wake it 10 minutes early). 1) Overview: point at the headline. 2) ETF universe map: window W01, OPTICS; grey dots fit no group. 3) Pair explorer: a validation window, an ML pair with trades; show the entry, exit and stop lines and the trade markers. 4) Backtest vs baselines: final test, normal costs then 2x; cointegration's +1.55% becomes -14%. 5) Final test and model: random-filter histogram and SHAP. If the app hasn't loaded in 30 seconds, switch to the backup video tab and keep talking. Full script: docs/PRESENTER_SCRIPT.md.");
+s.addNotes("SYAHID (3 min). Open the app (wake it 10 minutes early). 1) Overview: point at the headline. 2) ETF universe map: window W01, OPTICS; grey dots fit no group. 3) Pair explorer: validation window W19, EEM / IEMG; show the entry, exit and stop lines and the trade markers; it passed every test, then broke apart in spring 2021 and hit the stop. 4) Backtest vs baselines: final test, normal costs then 2x; cointegration's +1.55% becomes -14%. 5) Final test and model: random-filter histogram and SHAP. 6) If time allows, Pair lab with the default EEM / FXI 2022: a gap-closed trade lost money because a beta of 0.37 leaves market exposure with equal-dollar legs. If the app hasn't loaded in 30 seconds, switch to the backup video tab and keep talking. Full script: docs/PRESENTER_SCRIPT.md.");
 
 s = content("4. Demo and close", "What we learned, and the limitations we disclose",
   "LINCOLN (1 min). Three findings. Clustering picks better pairs than the textbook methods, and those are the only pairs with a real edge before costs. That edge is about the size of the fees, so after costs nothing beats cash robustly. And the ML filter showed no skill, because it was asked the wrong question. On the right, the limitations we'd want you to know: survivorship bias, equal-dollar legs, validation reused for two choices, near-twin ETFs, small samples and a simple cost model. None of these would turn the result positive; most would make it worse.");
@@ -382,6 +383,7 @@ presenterTag(s, "Lincoln");
 s = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "4. Demo and close" });
 s.addText("Built carefully, tested once, explained honestly", { placeholder: "title" });
 s.addText([
+  { text: "Live app: pairstradingproject-nus-ml.streamlit.app", options: { breakLine: true } },
   { text: "Repo: github.com/ETF-Pair-Arbitrage-ML/PairsTradingProj", options: { breakLine: true } },
   { text: "Every chart rebuilds with: python -m scripts.presentation_figures", options: { breakLine: true } },
   { text: " ", options: { breakLine: true } },
@@ -414,10 +416,13 @@ const appendix = [
   ["A2_variants_sharpe_train_vs_val", "A17. All variant and grid runs by Sharpe, train vs validation"],
   ["06_research_summary", "A18. Cost-aware entry vs frozen rules in all three periods"],
   ["00_headline_final_test", "A19. Final test returns, including the random-filter average"],
-];
+  ["A7_phase6_pca_variance", "A20. Syahid's method figure: PCA variance explained per window"],
+  ["A8_phase6_clusterer_comparison", "A21. Syahid's method figure: OPTICS vs DBSCAN vs k-means"],
+  ["A9_phase6_example_pair", "A22. Syahid's method figure: EWH / MCHI in W14, one stop wipes out three convergences"],
+].filter(([img]) => DATA.img[img]);
 appendix.forEach(([img, title]) => wideSlide("Appendix", title, img, null, null, "Backup slide for Q&A. Source and plain-English explanation: docs/LEARNING_GUIDE.md."));
 
-s = content("Appendix", "A20. Leakage review: seven automatic checks, all passing",
+s = content("Appendix", `A${appendix.length + 1}. Leakage review: seven automatic checks, all passing`,
   "Backup for Q&A on look-ahead bias. Each check is a test in common/tests/test_leakage.py.");
 const rows = [["#", "Could the future have leaked in?", "How we checked", "Result"],
   ["1", "Learn on the past, trade the future", "Formation ends before trading, windows never overlap", "Pass"],
