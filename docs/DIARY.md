@@ -215,3 +215,20 @@ filter checks whether the model's probability ranking adds value beyond taking f
 (48%)** returned more than the model's +0.70%. This reproducible result differs from Lincoln's quick estimate of
 about +1.0% and 60%, but points to the same conclusion: the validation gain over the unfiltered pairs does not
 demonstrate model-specific skill. We corrected the report and handoff rather than claiming an edge.
+
+## 12 Dec 2026 · Phase IV review · Lincoln: keep the 20-trade minimum, merge CP4 and freeze the config
+
+**Challenge:** Qingya's model choice depended on a rule from her earlier scaffold: a model and threshold only count if
+they made at least 20 trades in validation. Without it, the "best" choice was a model that made 4 trades. With a
+stricter 30-trade rule, the winner would switch to a losing logistic regression. So this one setting changes the
+answer, and we had to decide it openly.
+**Chose:** keep 20, merge Phase IV (CP4) and freeze `common/config.yaml` together with the saved model, threshold and
+feature list. A new test (`common/tests/test_config_frozen.py`) fails if any of them changes, and the default
+`pytest` run now includes Qingya's `analyst2/tests`.
+**Why:** judging a model on 4 trades is like judging a shooter on 4 shots: mostly luck. The 20-trade rule was written
+before anyone saw results, which is what makes it fair. Changing it after seeing results would be cherry-picking.
+**Also learned in review:** the filter's +0.70% beat the unfiltered pairs' -1.0%, but random filters with the same
+number of trades did about as well (+0.66% on average). Trading less helped; the model's ranking did not add a
+proven edge. We kept the result and say so plainly rather than retuning to make the model look better.
+**Rejected:** dropping the minimum (4-trade winner), raising it after the fact, and retraining with more thresholds
+on the same validation years (more searching on the same data would only make the validation number less honest).

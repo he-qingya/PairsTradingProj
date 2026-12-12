@@ -3,7 +3,7 @@
 This file is for every teammate and for whichever AI assistant they use (Claude, ChatGPT or any other).
 **Paste this whole file into your assistant first**, then the hand-off for your phase (table below).
 If anything in your assistant's own ideas conflicts with this file, `common/config.yaml` or the team plan, they win.
-Last updated: 12 Dec 2026, after Phases I to III were merged into `main`.
+Last updated: 12 Dec 2026, after Phase IV was merged into `main` and Lincoln **froze the config**.
 
 ## 1. The project in one paragraph
 
@@ -21,8 +21,8 @@ through one shared backtester with realistic costs. Team: **Lincoln** (Tech Lead
 | I. Foundations | Lincoln | ETF universe, frozen data, shared code | **Done, on main** | `handoff/PHASE_1.md` |
 | II. Pair selection | Lincoln's Claude (for Syahid) | Data-quality report, PCA, clustering, pair screen, baselines | **Done, on main** | `handoff/PHASE_2.md` |
 | III. Backtester | Lincoln | Backtester, scoreboard, baseline results | **Done, on main** | `handoff/PHASE_3.md` |
-| **IV. Trade filter** | **Qingya** | Opportunities, labels, features, dataset audit, models, threshold | **Next** | `handoff/PHASE_3.md` (section "How to use it"), `handoff/PHASE_2.md`, and Part B3 Steps 0 to 4 of the team plan |
-| V. Final test | Qingya | The one final test run, comparisons, cost stress tests, SHAP, real screener | After IV and the config freeze | Part B3 Steps 5 to 7, plus `handoff/PHASE_4.md` |
+| IV. Trade filter | Qingya | Opportunities, labels, features, dataset audit, models, threshold | **Done, on main** | `handoff/PHASE_4.md` |
+| **V. Final test** | **Qingya** | The one final test run, comparisons, cost stress tests, SHAP, real screener | **Next: config frozen, go** | Part B3 Steps 5 to 7, plus `handoff/PHASE_4.md` |
 | VI. App pages | Syahid | Universe map, pair explorer, heatmap if time allows, figures | Can start now | `handoff/PHASE_2.md`, Part B2 Step 7 |
 | VII. Integrate and ship | Lincoln | Leakage review, app, deployment, README, submission | After V and VI | All hand-offs |
 | VIII. Learn and present | Everyone | Learning-guide sections and slides | After your own phases | Part A8 of the team plan, `docs/DIARY.md` |
@@ -79,6 +79,9 @@ Also skim `docs/DIARY.md`: it explains every decision so far and why.
 | **Distance baseline stays textbook** (12 Dec) | The top 20 pairs by smallest price gap, no screen. It loses because it picks near-twins (SPY/IVV) whose gaps are smaller than fees. Don't "fix" it; it's a limitation to present. |
 | **Test years untouched** | See golden rule 5. |
 | **Baselines so far** (validation, 1x costs) | Cash 0.0%, distance -3.9%, cointegration-only -22.8%, PCA + OPTICS pairs with no filter -1.0%. **The trade filter has to beat cash and the no-filter ML pairs.** |
+| **Config frozen** (12 Dec, after CP4) | `common/config.yaml` and the Phase IV model (`models/trade_filter.joblib`, `threshold.json`, `features.json`) are locked. `common/tests/test_config_frozen.py` fails if any of them changes. Phase V uses them as they are: no retraining, no new threshold. |
+| **Phase IV result** (validation, 1x costs) | XGBoost filter at threshold 0.30: +0.70%, Sharpe 0.215, 27 trades. But 200 random filters with the same trade count averaged +0.66%, and 48% beat the model. So the gain came from trading less, not model skill. Phase V repeats this random-filter check on the test years. Present it honestly. |
+| **20-trade validation minimum kept** (12 Dec) | A model/threshold needed at least 20 validation trades to be chosen. It was set before results were seen; dropping it would have picked a 4-trade model. |
 
 ## 6. Key files and their exact columns
 
