@@ -1,0 +1,15 @@
+# Render Blueprint for the live engine (FastAPI). In Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: pairslab-engine
+    runtime: docker
+    plan: free
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"
