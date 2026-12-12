@@ -25,7 +25,7 @@ through one shared backtester with realistic costs. Team: **Lincoln** (Tech Lead
 | V. Final test | Qingya | The one final test run, comparisons, cost stress tests, SHAP, real screener | **Done, on main. Never rerun it.** | `handoff/PHASE_5.md`, `results/phase5/FINAL_TEST_REPORT.md` |
 | **VI. App pages** | **Syahid** | Universe map, pair explorer, heatmap if time allows, method figures | **Next: PR due 13 Dec, 2 PM SGT** | **`handoff/PHASE_6_SPEC.md`** (the contract), `handoff/PHASE_2.md` |
 | **VII. Integrate and ship** | **Lincoln** | Leakage review, app, deployment, README, submission | **In progress (app shell on main; due 14 Dec)** | All hand-offs, `app/` |
-| VIII. Learn and present | Everyone | Learning-guide sections and slides | After your own phases | Part A8 of the team plan, `docs/DIARY.md` |
+| VIII. Learn and present | Everyone (built by Lincoln's Claude) | Learning guide, slide deck, presenter script, chart script | **Done, on main (12 Dec). Rehearse with the presenter script.** | `docs/LEARNING_GUIDE.md`, `docs/PRESENTER_SCRIPT.md`, `docs/slides/` |
 
 Also skim `docs/DIARY.md`: it explains every decision so far and why.
 

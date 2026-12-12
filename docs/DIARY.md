@@ -452,3 +452,17 @@ money. With equal-dollar legs and a beta of 0.37, profit depends on the market m
 now explains this, and it's a good demo of our equal-dollar limitation.
 **Rejected:** live daily prices (rule break, demo risk), and letting the lab score signals with the model (it would
 need the feature pipeline at runtime and the model showed no skill).
+
+## 12 Dec 2026 · Phase VIII · Lincoln's Claude: one chart script, a learning guide and a deck built from the diary
+
+**Challenge:** the presentation has to show judges our thought process in order (build, weak alpha, diagnose,
+optimise, honest result), while the team needs every concept in plain English to present and answer questions.
+**Chose:** two audiences, two outputs. The learning guide (`docs/LEARNING_GUIDE.md`) explains every phase as what we
+did, concepts in plain English, our thought process and what came out, with 21 likely judge questions. The deck
+(`docs/slides/`) is written for judges who know the concepts: one message per slide, speaker notes for each
+presenter, and every other chart in a 21-slide appendix. `docs/PRESENTER_SCRIPT.md` has the running order, the demo
+walkthrough and the backup plan.
+**Why:** every chart comes from one rerunnable script (`python -m scripts.presentation_figures`) that only reads
+saved files, so a grader can check that each picture matches the results. Nothing is refitted or rerun.
+**Rejected:** putting plain-English explanations on the slides (judges know the terms; it costs time), and
+re-plotting the research charts that `research/` already makes (they are copied instead).

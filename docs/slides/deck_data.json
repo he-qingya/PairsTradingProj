@@ -1,0 +1,233 @@
+{
+ "test": {
+  "cash": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "coint": [
+   1.55,
+   -14.37,
+   -46.22
+  ],
+  "distance": [
+   -5.42,
+   -11.02,
+   -22.21
+  ],
+  "ml_filtered": [
+   -1.68,
+   -2.45,
+   -4.0
+  ],
+  "ml_nofilter": [
+   -7.43,
+   -11.58,
+   -19.88
+  ]
+ },
+ "random_test": -0.8,
+ "diag": {
+  "coint_train": [
+   0.17,
+   -2.48,
+   -2.31
+  ],
+  "coint_val": [
+   0.99,
+   -2.54,
+   -1.55
+  ],
+  "distance_train": [
+   -0.22,
+   -2.44,
+   -2.66
+  ],
+  "distance_val": [
+   0.33,
+   -2.44,
+   -2.11
+  ],
+  "ml_train": [
+   1.87,
+   -2.51,
+   -0.65
+  ],
+  "ml_val": [
+   5.18,
+   -2.52,
+   2.66
+  ]
+ },
+ "second": [
+  -6.1,
+  -5.3,
+  -0.6
+ ],
+ "img": {
+  "00_headline_final_test": [
+   1792,
+   806
+  ],
+  "00_pipeline": [
+   2584,
+   587
+  ],
+  "01_prices_vs_returns": [
+   2383,
+   766
+  ],
+  "01_universe": [
+   2386,
+   766
+  ],
+  "01_windows": [
+   2386,
+   1044
+  ],
+  "02_beta_distribution": [
+   1990,
+   766
+  ],
+  "02_cluster_map_W01": [
+   2782,
+   1303
+  ],
+  "02_clusterer_comparison": [
+   2386,
+   726
+  ],
+  "02_example_pair_XLE_XOP": [
+   2379,
+   1303
+  ],
+  "02_multiple_testing": [
+   1350,
+   600
+  ],
+  "02_pca_variance": [
+   2386,
+   766
+  ],
+  "02_selection_funnel": [
+   1989,
+   806
+  ],
+  "03_annotated_trade": [
+   2179,
+   905
+  ],
+  "03_cost_stress_train_val": [
+   2386,
+   766
+  ],
+  "03_equity_train_val": [
+   2584,
+   845
+  ],
+  "03_exit_reasons": [
+   2386,
+   726
+  ],
+  "04_label_balance": [
+   1990,
+   686
+  ],
+  "04_random_filters": [
+   2386,
+   766
+  ],
+  "04_roc_curves": [
+   1158,
+   1044
+  ],
+  "04_shap_importance": [
+   2386,
+   806
+  ],
+  "04_threshold_sweep": [
+   2584,
+   806
+  ],
+  "05_t_stats": [
+   1993,
+   806
+  ],
+  "05_test_by_year": [
+   1990,
+   766
+  ],
+  "05_test_cost_stress": [
+   2188,
+   806
+  ],
+  "05_test_equity_drawdown": [
+   2378,
+   1403
+  ],
+  "06_exits": [
+   1050,
+   510
+  ],
+  "06_grid_entry_stop": [
+   1311,
+   625
+  ],
+  "06_gross_vs_net": [
+   2188,
+   806
+  ],
+  "06_net_by_gap": [
+   1990,
+   766
+  ],
+  "06_research_summary": [
+   1650,
+   600
+  ],
+  "06_second_look": [
+   1792,
+   766
+  ],
+  "06_variants_train_vs_val": [
+   1773,
+   1204
+  ],
+  "A1_grid_exit_timeout": [
+   1311,
+   625
+  ],
+  "A2_variants_sharpe_train_vs_val": [
+   1275,
+   750
+  ],
+  "A3_shap_distribution_test": [
+   1600,
+   960
+  ],
+  "A4_baseline_equity_official": [
+   1950,
+   675
+  ],
+  "A5_research_gross_vs_net_original": [
+   1350,
+   600
+  ],
+  "A6_research_net_by_gap_original": [
+   1050,
+   540
+  ],
+  "A7_phase6_pca_variance": [
+   1760,
+   672
+  ],
+  "A8_phase6_clusterer_comparison": [
+   1920,
+   608
+  ],
+  "A9_phase6_example_pair": [
+   1840,
+   768
+  ]
+ }
+}
