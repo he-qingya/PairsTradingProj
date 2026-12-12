@@ -34,6 +34,14 @@ def test_linked_pair_passes_and_unlinked_pair_fails():
     assert "coint p" in reject_reasons(bad).iloc[0]
 
 
+def test_negative_beta_pair_is_rejected():
+    px = _prices()
+    good = pd.DataFrame([pair_stats("W", px, "A", "B")])
+    flipped = good.assign(beta=-good["beta"])
+    assert reject_reasons(good).iloc[0] == ""
+    assert "beta not positive" in reject_reasons(flipped).iloc[0]
+
+
 def test_eligible_needs_full_history():
     px = _prices()
     px.iloc[:10, 2] = np.nan

@@ -22,6 +22,9 @@
 4. **A guard on the final test.** The backtester refuses to trade test windows (2024 to 2026) unless it is called with
    `include_test=True`. That call is for Qingya's single final run after Lincoln freezes the config (Rule 7).
 
+**Updated 12 Dec 2026** after Lincoln's positive-beta rule. Only the cointegration-only and ML-pair validation rows
+changed; the old numbers are kept in `docs/DIARY.md`.
+
 ## Results (USD 10,000 start, train = 2012 to 2020, validation = 2021 to 2023)
 
 | Strategy | Split | Sharpe | Total return | Max drawdown | Trades | Win rate |
@@ -29,28 +32,28 @@
 | Cash | both | 0.00 | 0.0% | 0.0% | 0 | n/a |
 | Distance (top 20 SSD) | train | -4.32 | -19.6% | -19.7% | 709 | 13% |
 | Distance (top 20 SSD) | val | -2.05 | -3.9% | -3.9% | 217 | 19% |
-| Cointegration only | train | -0.07 | -8.3% | -23.6% | 2,016 | 44% |
-| Cointegration only | val | -0.63 | -19.1% | -31.9% | 629 | 45% |
+| Cointegration only | train | -0.12 | -10.7% | -30.1% | 2,027 | 44% |
+| Cointegration only | val | -0.87 | -22.8% | -29.1% | 617 | 44% |
 | PCA + OPTICS pairs, no filter | train | +0.20 | +3.4% | -6.3% | 409 | 45% |
-| PCA + OPTICS pairs, no filter | val | -0.05 | -0.5% | -5.2% | 161 | 45% |
+| PCA + OPTICS pairs, no filter | val | -0.12 | -1.0% | -5.2% | 157 | 45% |
 
 Chart: `results/baselines/equity_curves.png`. Full table with 2x and 4x costs: `results/baselines/summary.csv`.
 
 **What this says, plainly:**
 - **Clustering helps.** The PCA + OPTICS pairs beat both classic baselines on training and validation, with far smaller
   drawdowns. Cointegration-only trades lots of fluke pairs and swings wildly.
-- **Nothing beats cash yet on validation after costs.** The ML pairs roughly break even (-0.5%). This is the gap the
+- **Nothing beats cash yet on validation after costs.** The ML pairs roughly break even (-1.0%). This is the gap the
   trade filter (Phase IV) has to close by skipping signals unlikely to converge. About 1 in 4 ML-pair trades converge;
   31% hit the stop.
 - **Distance loses steadily** because its pairs are near-twins (SPY/IVV, AGG/BND) whose gaps are smaller than the fees.
 - **Costs matter a lot.** At 2x costs every strategy loses on both splits. At 4x, cointegration-only would wipe out the
   account in training (flagged as `went_bust`).
-- **Market-neutral:** correlation with SPY is near zero for the ML pairs (0.02 train, -0.01 val), as intended.
+- **Market-neutral:** correlation with SPY is near zero for the ML pairs (0.02 train, 0.00 val), as intended.
 
 ## How to check it worked
 
 ```bash
-python -m pytest                     # expect: 36 passed
+python -m pytest                     # expect: 37 passed
 python -m scripts.run_baselines      # about 30 seconds; rewrites results/baselines/
 ```
 

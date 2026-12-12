@@ -68,4 +68,5 @@ pair_screening:                    # B2 Step 4 (Syahid uses these)
   half_life_min_days: 1
   half_life_max_days: 60
   min_mean_crossings: 12
+  require_positive_beta: true     # Lincoln, 12 Dec: opposite-moving pairs are a doubled market bet, not a hedge
   distance_top_n: 20

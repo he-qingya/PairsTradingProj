@@ -16,7 +16,8 @@
    all the bond funds; the energy ETFs (XLE, XOP, OIH, VDE); gold and silver (GLD, IAU, SLV, GDX, GDXJ, PPLT);
    US banks (XLF, VFH, KBE, KIE); emerging markets. About a third of ETFs fit no group ("noise") and are not paired.
 4. **The screen** (B2 Step 4). Inside each cluster, a pair is kept only if Engle-Granger p < 0.05, half-life is
-   1 to 60 days, and the spread crossed its mean at least 12 times. All maths comes from `common/spread.py`.
+   1 to 60 days, the spread crossed its mean at least 12 times, and beta is positive (the two ETFs move the same
+   way; added on Lincoln's decision of 12 Dec 2026, see below). All maths comes from `common/spread.py`.
 5. **Two baselines.** *Distance*: the 20 pairs whose rescaled price lines stayed closest (smallest SSD).
    *Cointegration-only*: every possible pair, same screen, no clustering.
 
@@ -24,23 +25,24 @@
 
 | Method | Pairs tested per window | Pairs kept per window | Share of kept pairs in the same ETF group |
 |---|---|---|---|
-| ml (PCA + OPTICS + screen) | 158 | 15 | 82% |
-| coint (screen on all pairs) | 4,836 | 395 | 24% |
+| ml (PCA + OPTICS + screen) | 158 | 15 | 83% |
+| coint (screen on all pairs) | 4,836 | 318 | 27% |
 | distance (top 20 SSD) | 4,836 ranked, 0 tests | 20 | 99% |
 
-Across all 30 windows: 461 ml pairs, 11,857 coint pairs, 600 distance pairs.
+Across all 30 windows: 453 ml pairs, 9,544 coint pairs, 600 distance pairs (461 and 11,857 before the positive-beta rule).
 
 **Multiple testing (the key slide).** Cointegration-only runs about 4,800 tests a window. At a 5% bar, about 240
-pairs would pass by luck alone, so many of its pairs are flukes such as TLH (long bonds) against XOP (oil drillers).
-Clustering first cuts the tests to about 160 and keeps mostly sensible pairs (82% from the same ETF group).
+pairs would pass by luck alone, so many of its pairs are flukes such as TLH (long bonds) against XOP (oil drillers),
+which the positive-beta rule now removes.
+Clustering first cuts the tests to about 160 and keeps mostly sensible pairs (83% from the same ETF group).
 
 **Clustering comparison** (average over 30 windows):
 
 | Clusterer | Clusters | ETFs left unpaired | Candidate pairs | Pass the screen | Pass rate | Silhouette (higher = tighter groups) |
 |---|---|---|---|---|---|---|
-| OPTICS (main) | 13.7 | 32.9 | 158 | 15.4 | 9.4% | 0.58 |
-| DBSCAN | 8.8 | 27.6 | 542 | 51.9 | 9.9% | 0.56 |
-| k-means (k = 10) | 10.0 | 0 | 641 | 58.5 | 9.3% | 0.45 |
+| OPTICS (main) | 13.7 | 32.9 | 158 | 15.1 | 9.2% | 0.58 |
+| DBSCAN | 8.8 | 27.6 | 542 | 51.1 | 9.8% | 0.56 |
+| k-means (k = 10) | 10.0 | 0 | 641 | 56.5 | 9.0% | 0.45 |
 
 OPTICS gives the tightest groups and the fewest tests. Pass rates are similar for all three, which is an honest
 finding: clustering mainly removes nonsense candidates rather than raising the pass rate.
@@ -72,7 +74,7 @@ python -m pytest                           # expect all tests to pass
 ```
 
 The tests check: a made-up linked pair passes and an unlinked one fails; the file columns match A6; every ml and
-coint pair meets all three rules; distance has exactly 20 pairs a window; every ml pair is also a coint pair; and
+coint pair meets all four rules (including positive beta); distance has exactly 20 pairs a window; every ml pair is also a coint pair; and
 15 random pairs' beta and std match a fresh fit on their formation window only (no look-ahead).
 
 ## Choices made while Lincoln was away (please confirm or change)
@@ -82,18 +84,19 @@ coint pair meets all three rules; distance has exactly 20 pairs a window; every 
 3. **candidates_all is gzipped** (`.csv.gz`, 10.5 MB instead of about 40 MB). pandas opens it with `pd.read_csv` as normal.
    One extra column, `ssd`, sits at the end. The A6 columns are unchanged.
 4. **Distance baseline kept pure.** It always picks near-duplicates (SPY/IVV/VOO, GLD/IAU, AGG/BND), whose gaps are
-   too small to beat costs. That is the classic method, and it loses money for exactly that reason. A fairer variant
-   would drop same-index duplicates first. Say if you want that added.
+   too small to beat costs. That is the classic method, and it loses money for exactly that reason.
+   **Lincoln confirmed on 12 Dec 2026: keep it textbook**, and present the near-twin problem as a known limitation.
 5. **Pairs are selected for test windows too**, using formation data only. Nobody trades them until the final test.
 6. **No cap on pairs per window.** The backtester's 10 slots decide what actually trades.
 
-## Known issues and open questions
+## Known issues and decisions
 
-- **Negative betas.** 2,313 of the 11,857 cointegration-only pairs (20%) have a negative beta, meaning the two ETFs
-  tend to move in opposite directions (for example TLH bonds against XOP oil). With equal-dollar legs, a long/short
-  in such a pair doubles the market bet instead of hedging it. Only 8 of 461 ml pairs have a negative beta (median
-  beta 0.94). Part A has no rule against negative betas, so nothing was filtered. Lincoln may want to add
-  "beta must be positive" to the screen; it would mainly change the cointegration-only baseline.
+- **Negative betas: now rejected (Lincoln, 12 Dec 2026).** 2,313 of the 11,857 cointegration-only pairs (20%) had a
+  negative beta, meaning the two ETFs tend to move in opposite directions (for example TLH bonds against XOP oil).
+  With equal-dollar legs, a long/short in such a pair doubles the market bet instead of hedging it. The screen now
+  requires beta > 0 (`require_positive_beta: true` in `common/config.yaml`, reject reason "beta not positive").
+  It removed 8 of 461 ml pairs and 2,313 coint pairs. Distance is unchanged (it has no screen).
+- **Near-twin limitation (distance baseline).** Kept textbook on Lincoln's decision; see choice 4 above.
 - Low positive betas (for example SHY/VCIT at 0.22) also make equal-dollar legs a poor hedge. This is the agreed limitation (Rule 2).
 - The universe review found no changes needed. Funds that closed are not in the list (small survivorship bias).
 - Not touched: `common/` (except that Phase III adds files there), `analyst2/`, `data/processed/`.

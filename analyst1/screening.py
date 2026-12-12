@@ -1,4 +1,4 @@
-"""Pair statistics and the B2 Step 4 screen (cointegration, half-life, mean crossings).
+"""Pair statistics and the B2 Step 4 screen (cointegration, half-life, mean crossings, positive beta).
 
 Every number here comes from the FORMATION window only (Rule 1). All the maths is
 imported from common/spread.py, so these alpha, beta, mean and std are exactly the
@@ -78,16 +78,21 @@ def reject_reasons(stats: pd.DataFrame, cfg: dict | None = None) -> pd.Series:
     hl = stats["half_life"]
     hl_fail = ~((hl >= s["half_life_min_days"]) & (hl <= s["half_life_max_days"]))
     cross_fail = ~(stats["n_crossings"] >= s["min_mean_crossings"])
+    # Lincoln's decision (12 Dec 2026): with equal-dollar legs a negative-beta pair doubles
+    # the market bet instead of hedging it, so it is rejected (see docs/DIARY.md).
+    beta_fail = (~(stats["beta"] > 0) if s.get("require_positive_beta", False)
+                 else np.zeros(len(stats), dtype=bool))
 
     parts = [
         np.where(p_fail, f"coint p >= {s['coint_pvalue_max']}", ""),
         np.where(hl_fail, f"half-life outside {s['half_life_min_days']}-{s['half_life_max_days']} days", ""),
         np.where(cross_fail, f"fewer than {s['min_mean_crossings']} mean crossings", ""),
+        np.where(beta_fail, "beta not positive (ETFs move in opposite directions)", ""),
     ]
-    joined = ["; ".join(p for p in trio if p) for trio in zip(*parts)]
+    joined = ["; ".join(p for p in reasons if p) for reasons in zip(*parts)]
     return pd.Series(joined, index=stats.index, dtype="object")
 
 
 def passes_screen(stats: pd.DataFrame, cfg: dict | None = None) -> pd.Series:
-    """True where a pair passes all three tests."""
+    """True where a pair passes every test in the screen."""
     return reject_reasons(stats, cfg) == ""

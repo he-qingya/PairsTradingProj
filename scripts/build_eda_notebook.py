@@ -142,7 +142,8 @@ after it (colour). The dashed lines are the entry (±2), exit (±0.5) and stop (
 3. **A fluke:** TLH (long-term bonds) vs XOP (oil drillers) passed the cointegration test in 2019 by luck. Its beta is
    negative (-0.32): the two tend to move in opposite directions, so a long/short position in them is a doubled
    market bet, not a hedge. In March 2020 the gap blew out to z = -12, far past the stop. Clustering would never
-   have put these two together. About 1 in 5 cointegration-only pairs have a negative beta, against 8 of 461 ml pairs."""),
+   have put these two together. About 1 in 5 cointegration-only pairs had a negative beta, against 8 of 461 ml pairs,
+   so on 12 Dec 2026 the screen was changed to reject any pair with a negative beta."""),
 code("""def plot_pair(ax, wid, a, b, title):
     w = windows.set_index("window_id").loc[wid]
     f = close.loc[w.formation_start:w.formation_end]

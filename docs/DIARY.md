@@ -117,3 +117,41 @@ converge, and 31% hit the stop.
 would have been wiped out during training.
 
 ![Baseline equity curves](../results/baselines/equity_curves.png)
+
+## 12 Dec 2026 · Phase II review · Lincoln: reject pairs whose ETFs move in opposite directions
+
+**Challenge:** our pairs trade is meant to be a hedge. We buy one ETF and short the other with the same dollars, so if
+the whole market rises or falls, one leg gains roughly what the other loses, and all that's left is the bet on the gap
+closing. That only works when the two ETFs move the same way (a positive beta). One in five pairs found by the
+cointegration-only baseline had a negative beta: the two ETFs tend to move in opposite directions, such as long-term
+bonds (TLH) against oil drillers (XOP). In such a pair, buying one and shorting the other doesn't cancel the market. It
+doubles the market bet. These pairs passed the statistics test, but mostly by luck, because testing about 4,800 pairs
+at a 5% bar lets about 240 flukes through each window.
+**Chose:** a fourth rule in the pair screen: beta must be positive. It is the setting `require_positive_beta: true`
+in `common/config.yaml`, and rejected pairs show the reason "beta not positive".
+**Why:** a pairs trade that isn't hedged isn't a pairs trade. The rule is decided from the formation year only, so it
+uses no future data. It also fits our equal-dollar decision: with equal-dollar legs, a negative beta is the worst case.
+**Effect:** it removed 8 of 461 PCA + OPTICS pairs (clustering had already kept almost all of them out) and 2,313 of
+11,857 cointegration-only pairs. The distance baseline has no screen, so it didn't change.
+**Surprise (honest result):** returns got slightly worse, not better. On validation (2021 to 2023, 1x costs),
+cointegration-only went from -19.1% to -22.8% and the PCA + OPTICS pairs from -0.5% to -1.0% (4 fewer trades). Training
+results for the PCA + OPTICS pairs didn't change. The removed pairs happened to make a little money, but they did so by
+taking market risk, not by betting on a gap closing. We keep the rule because it makes the strategy what it claims to
+be, and the change in return is small next to the noise. Good slide point: we didn't pick rules by which one scored best.
+
+## 12 Dec 2026 · Phase II review · Lincoln: the distance baseline stays textbook, and its flaw is a limitation
+
+**Challenge:** the distance method (Gatev et al., 2006) picks the 20 pairs whose price lines stayed closest. In our
+universe that always means near-twins: two funds that track the same index, such as SPY and IVV (both the S&P 500),
+GLD and IAU (both gold) or AGG and BND (both US bonds). Their gaps are tiny, often smaller than our trading fees, so
+the method loses money steadily (-19.6% in training, -3.9% in validation). We could make it look better by first
+dropping same-index twins.
+**Chose:** keep it exactly as the textbook describes.
+**Why:** a baseline is a fixed yardstick. If we quietly improve the method we are trying to beat, the comparison
+stops being honest, and a judge could fairly ask whether we tuned the competition. Its weakness is itself a finding:
+"closest prices" is not the same as "a gap worth trading after costs", which is why our screen asks for a real
+mean-reversion speed (half-life) and enough crossings instead.
+**Rejected:** a "distance without twins" variant. It is listed as future work.
+**Limitation to present:** our 100-ETF universe includes several funds that track the same index. That makes the
+distance baseline weaker than it would be on a universe of individual stocks, so its result here understates the
+textbook method in general.
