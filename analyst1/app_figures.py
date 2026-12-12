@@ -162,6 +162,25 @@ def _z_on(series: pd.DataFrame, dates) -> np.ndarray:
     return z.reindex(pd.to_datetime(dates), method="ffill").to_numpy()
 
 
+def marker_points(series, trades):
+    """Where to draw each trade: on the day the rule fired (z crossed the line), not the fill day.
+
+    Entry: signal_date and signal_z (the trade fills at the next open). Exit: exit_signal_date and exit_z.
+    Falls back to the z on entry_date / exit_date if those columns are missing.
+    """
+    if trades is None or len(trades) == 0:
+        return [], [], [], []
+    if {"signal_date", "signal_z"} <= set(trades.columns):
+        ex, ey = list(trades.signal_date), list(trades.signal_z)
+    else:
+        ex, ey = list(trades.entry_date), list(_z_on(series, trades.entry_date))
+    if {"exit_signal_date", "exit_z"} <= set(trades.columns):
+        xx, xy = list(trades.exit_signal_date), list(trades.exit_z)
+    else:
+        xx, xy = list(trades.exit_date), list(_z_on(series, trades.exit_date))
+    return ex, ey, xx, xy
+
+
 def pair_explorer_figure(series, trades, cfg) -> go.Figure:
     """Top: both normalised prices. Bottom: z with ±entry, ±exit, ±stop lines from cfg, formation shaded,
     and entry / exit markers from the saved trades.
@@ -180,17 +199,22 @@ def pair_explorer_figure(series, trades, cfg) -> go.Figure:
                              line=dict(color="#333333", width=1.2)), row=2, col=1)
 
     t = trades if trades is not None and len(trades) else pd.DataFrame(columns=TRADE_COLUMNS)
+    ex, ey, xx, xy = marker_points(series, t)
     dirs = [direction_text(d, etf1, etf2) for d in t.direction]
+    fills = [f"{d:%d %b %Y}" for d in pd.to_datetime(t.entry_date)]
     fig.add_trace(go.Scatter(
-        x=t.entry_date, y=_z_on(series, t.entry_date) if len(t) else [], mode="markers", name="Entry",
+        x=ex, y=ey, mode="markers", name="Bet triggered",
         marker=dict(symbol="triangle-right", size=12, color="#2a6fdb", line=dict(width=1, color="white")),
-        text=dirs, hovertemplate="Entry %{x|%d %b %Y}<br>%{text}<extra></extra>"), row=2, col=1)
+        customdata=np.stack([dirs, fills], axis=-1) if len(t) else None,
+        hovertemplate="Signal %{x|%d %b %Y} (z %{y:.2f})<br>%{customdata[0]}<br>"
+                      "Filled at the next open, %{customdata[1]}<extra></extra>"), row=2, col=1)
     reasons = list(t.exit_reason) if len(t) else []
     fig.add_trace(go.Scatter(
-        x=t.exit_date, y=_z_on(series, t.exit_date) if len(t) else [], mode="markers", name="Exit",
+        x=xx, y=xy, mode="markers", name="Exit triggered",
         marker=dict(symbol="x", size=11, color=[EXIT_COLOURS.get(r, "#000") for r in reasons]),
         customdata=np.stack([reasons, t.net_pnl.astype(float).round(2)], axis=-1) if len(t) else None,
-        hovertemplate="Exit %{x|%d %b %Y}<br>Reason: %{customdata[0]}<br>Net P&L: $%{customdata[1]}<extra></extra>"),
+        hovertemplate="Exit signal %{x|%d %b %Y} (z %{y:.2f})<br>Reason: %{customdata[0]}<br>"
+                      "Net P&L after costs: $%{customdata[1]}<extra></extra>"),
         row=2, col=1)
 
     levels = [(sig["entry_z"], "#2a6fdb", "dash", "entry"),

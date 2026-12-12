@@ -93,7 +93,8 @@ st.plotly_chart(fig.pair_explorer_figure(series, pair_runs.get(marker_run), cfg)
 st.caption("z-scores use the mean and spread fixed from the 12-month formation window; no future prices are used.")
 st.markdown(
     f"**Reading the chart.** When z goes past ±{sig['entry_z']:g} the gap is unusually wide, so the strategy bets on "
-    f"it closing (triangle). It exits (cross) at the next open after the first of: |z| back to "
+    f"it closing (triangle, drawn on the signal day; the trade fills at the next morning's open). It exits "
+    f"(cross, also drawn on the signal day) at the next open after the first of: |z| back to "
     f"{sig['exit_z']:g} or less (converged, green), |z| reaching {sig['stop_z']:g} (stop-loss, red), or "
     f"{sig['max_hold_days']} trading days held (timeout, grey). Not every signal becomes a trade: there are only "
     f"{sizing['n_slots']} slots, and a pair must come back inside ±{sig['entry_z']:g} before it can be traded again."

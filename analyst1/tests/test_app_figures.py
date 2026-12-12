@@ -164,3 +164,24 @@ def test_correlation_matrix_and_heatmap(close, windows, clusters):
     real = [c for c in ids if c >= 0]
     assert real == sorted(real) and ids[len(real):] == [-1] * (len(ids) - len(real))
     assert len(f.heatmap_figure(corr).data) == 1
+
+
+# ---------------------------------------------------------------- my pages actually render
+# Streamlit's AppTest reports nothing when a page fails to compile (a syntax error leaves
+# at.exception empty), so app/tests/test_app_smoke.py can pass on a broken page. These checks close
+# that gap for Syahid's pages: each file must compile, and running it must draw its title.
+
+MY_PAGES = {"1_universe_map.py": "ETF universe map", "2_heatmap.py": "Correlation heatmap",
+            "3_pair_explorer.py": "Pair explorer"}
+
+
+@pytest.mark.parametrize("name,title", MY_PAGES.items())
+def test_my_page_compiles_and_draws_its_title(name, title):
+    from streamlit.testing.v1 import AppTest
+
+    path = REPO_ROOT / "app" / "pages" / name
+    compile(path.read_text(encoding="utf-8"), str(path), "exec")  # raises SyntaxError if broken
+    at = AppTest.from_file(str(path), default_timeout=120)
+    at.run()
+    assert not at.exception
+    assert [t.value for t in at.title] == [title]
