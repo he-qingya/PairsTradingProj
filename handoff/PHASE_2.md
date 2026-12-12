@@ -89,6 +89,11 @@ coint pair meets all three rules; distance has exactly 20 pairs a window; every 
 
 ## Known issues and open questions
 
-- Low betas (for example SHY/VCIT at 0.22) make equal-dollar legs a poor hedge. This is the agreed limitation (Rule 2).
+- **Negative betas.** 2,313 of the 11,857 cointegration-only pairs (20%) have a negative beta, meaning the two ETFs
+  tend to move in opposite directions (for example TLH bonds against XOP oil). With equal-dollar legs, a long/short
+  in such a pair doubles the market bet instead of hedging it. Only 8 of 461 ml pairs have a negative beta (median
+  beta 0.94). Part A has no rule against negative betas, so nothing was filtered. Lincoln may want to add
+  "beta must be positive" to the screen; it would mainly change the cointegration-only baseline.
+- Low positive betas (for example SHY/VCIT at 0.22) also make equal-dollar legs a poor hedge. This is the agreed limitation (Rule 2).
 - The universe review found no changes needed. Funds that closed are not in the list (small survivorship bias).
 - Not touched: `common/` (except that Phase III adds files there), `analyst2/`, `data/processed/`.

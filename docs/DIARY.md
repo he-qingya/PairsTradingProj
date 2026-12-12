@@ -83,6 +83,9 @@ bonds (TLH) against oil drillers (XOP). Clustering first cuts the tests about 30
 from the same ETF group, against 24% without clustering.
 **Surprise:** the pass rate inside clusters (9.4%) is only a little higher than across all pairs (8.2%). Clustering's
 value is in removing nonsense candidates, not in making the test easier to pass.
+**Surprise 2:** 1 in 5 cointegration-only pairs has a negative beta (the two ETFs move in opposite directions), against
+8 of 461 clustered pairs. With equal-dollar legs, such a "pair" is a doubled market bet, not a hedge. Raised with
+Lincoln as an open question: should the screen require a positive beta?
 
 ![Multiple testing](figures/multiple_testing.png)
 
