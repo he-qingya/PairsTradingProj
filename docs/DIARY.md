@@ -484,3 +484,11 @@ re-plotting the research charts that `research/` already makes (they are copied 
 **Why.** The brief grades the method as much as the result, and a judge who sees the safeguards and the random-filter test before the final number trusts the final number more. Short titles plus a key-finding box keep each slide to one point.
 
 **Rejected.** Keeping an appendix (Lincoln: everything in the body), and reusing charts that duplicate another one (Syahid's PCA and clusterer copies, the baseline equity curve, the research originals that the native charts redraw).
+
+## 13 Dec 2026 · Phase VIII · Lincoln's Claude: merge slides that make the same point
+
+**Challenge.** At 44 slides, some ideas were split over two slides that a presenter would explain in one go, for example the two tuning heatmaps.
+
+**What we did.** Lincoln asked to put two slides on one page only where the content truly overlaps, and pointed to a case-competition deck that groups content into titled blocks. Five pairs were merged, each into two side-by-side panels with a header bar and a one-line takeaway in a dashed box: the two example trades, final test results with cost stress, equity with year-by-year returns, profit per trade with profit by exit type, and the two tuning heatmaps. The deck went from 44 to 39 slides and the talk from about 20:20 to about 20:00 (about 18:15 with the skip list). Every chart is still used.
+
+**Why.** One setting, one slide: the presenter makes the point once and the judge sees all the evidence together. Other slides stayed separate because each makes a different point.

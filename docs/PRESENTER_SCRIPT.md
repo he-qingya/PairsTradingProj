@@ -2,7 +2,7 @@
 
 13 Dec 2026 · Lincoln You (Tech Lead), with Lincoln's Claude
 
-The talk runs about 20 minutes plus 5 minutes of Q&A (about 18 with the skip list): Lincoln opens, covers data, the backtester, the research and the close (about 10.75 minutes), Syahid covers grouping, pair selection and the live demo (about 5 minutes), and Qingya covers the ML filter and the final test (about 4.75 minutes). Every slide's full speaking notes are in the deck's speaker notes; this page is the running order, the demo walkthrough and the backup plan.
+The talk runs about 20 minutes plus 5 minutes of Q&A (about 18 with the skip list): Lincoln opens, covers data, the backtester, the research and the close (about 10.5 minutes), Syahid covers grouping, pair selection and the live demo (about 5 minutes), and Qingya covers the ML filter and the final test (about 4.5 minutes). Every slide's full speaking notes are in the deck's speaker notes; this page is the running order, the demo walkthrough and the backup plan.
 
 ## Running order
 
@@ -25,37 +25,32 @@ The deck walks through the method in 11 steps: what we did, how, and why, then t
 | 13 | 4 | The four-rule screen | Syahid | 0:30 |  |
 | 14 | 4 | Rejecting opposite-moving pairs | Syahid | 0:20 (skip if long) | "Lincoln, over to the backtester." |
 | 15 | 5 | Trading rules and costs | Lincoln | 0:35 |  |
-| 16 | 5 | One real trade | Lincoln | 0:25 |  |
-| 17 | 5 | When a pair breaks | Lincoln | 0:20 (skip if long) |  |
-| 18 | 6 | Before any ML | Lincoln | 0:35 |  |
-| 19 | 6 | How trades end | Lincoln | 0:20 |  |
-| 20 | 6 | Sensitivity to costs | Lincoln | 0:15 (skip if long) | "So Qingya built a filter to skip the bad signals." |
-| 21 | 7 | Models we tried | Qingya | 0:40 |  |
-| 22 | 7 | Picking the threshold | Qingya | 0:30 |  |
-| 23 | 7 | With and without the filter | Qingya | 0:35 |  |
-| 24 | 7 | Is it skill or luck? | Qingya | 0:35 |  |
-| 25 | 7 | What the model used | Qingya | 0:20 |  |
-| 26 | 8 | Final test results | Qingya | 0:35 |  |
-| 27 | 8 | Equity and drawdown | Qingya | 0:15 (skip if long) |  |
-| 28 | 8 | Cost stress on the test | Qingya | 0:30 |  |
-| 29 | 8 | Year by year | Qingya | 0:15 (skip if long) |  |
-| 30 | 8 | Is any of it more than luck? | Qingya | 0:25 | "Lincoln will show where the money went." |
-| 31 | 9 | Where the edge dies | Lincoln | 0:40 |  |
-| 32 | 9 | Stops against convergences | Lincoln | 0:20 |  |
-| 33 | 9 | Gap size against fees | Lincoln | 0:25 |  |
-| 34 | 9 | Tuning entry and stop | Lincoln | 0:10 (skip if long) |  |
-| 35 | 9 | Tuning exit and timeout | Lincoln | 0:10 (skip if long) |  |
-| 36 | 9 | 87 configurations, picked on train | Lincoln | 0:25 |  |
-| 37 | 9 | What helped and what hurt | Lincoln | 0:30 |  |
-| 38 | 9 | Cost-aware entry across all periods | Lincoln | 0:30 | "Syahid will show you all of this live." |
-| 39 | 10 | Live demo | Syahid | 2:00 | "Back to Lincoln to close." |
-| 40 | 11 | What we learned | Lincoln | 0:30 |  |
-| 41 | 11 | Obstacles we hit | Lincoln | 0:20 |  |
-| 42 | 11 | Limitations | Lincoln | 0:20 |  |
-| 43 | 11 | Business use and next steps | Lincoln | 0:30 |  |
-| 44 |  | Close and questions | Lincoln | 0:15 |  |
+| 16 | 5 | Two real trades | Lincoln | 0:40 |  |
+| 17 | 6 | Before any ML | Lincoln | 0:35 |  |
+| 18 | 6 | How trades end | Lincoln | 0:20 |  |
+| 19 | 6 | Sensitivity to costs | Lincoln | 0:15 (skip if long) | "So Qingya built a filter to skip the bad signals." |
+| 20 | 7 | Models we tried | Qingya | 0:40 |  |
+| 21 | 7 | Picking the threshold | Qingya | 0:30 |  |
+| 22 | 7 | With and without the filter | Qingya | 0:35 |  |
+| 23 | 7 | Is it skill or luck? | Qingya | 0:35 |  |
+| 24 | 7 | What the model used | Qingya | 0:20 |  |
+| 25 | 8 | Final test results | Qingya | 0:55 |  |
+| 26 | 8 | The test over time | Qingya | 0:25 (skip if long) |  |
+| 27 | 8 | Is any of it more than luck? | Qingya | 0:25 | "Lincoln will show where the money went." |
+| 28 | 9 | Where the edge dies | Lincoln | 0:55 |  |
+| 29 | 9 | Gap size against fees | Lincoln | 0:25 |  |
+| 30 | 9 | Tuning the trading rules | Lincoln | 0:20 (skip if long) |  |
+| 31 | 9 | 87 configurations, picked on train | Lincoln | 0:25 |  |
+| 32 | 9 | What helped and what hurt | Lincoln | 0:30 |  |
+| 33 | 9 | Cost-aware entry across all periods | Lincoln | 0:30 | "Syahid will show you all of this live." |
+| 34 | 10 | Live demo | Syahid | 2:00 | "Back to Lincoln to close." |
+| 35 | 11 | What we learned | Lincoln | 0:30 |  |
+| 36 | 11 | Obstacles we hit | Lincoln | 0:20 |  |
+| 37 | 11 | Limitations | Lincoln | 0:20 |  |
+| 38 | 11 | Business use and next steps | Lincoln | 0:30 |  |
+| 39 |  | Close and questions | Lincoln | 0:15 |  |
 
-Total: about 20 minutes 20 seconds (Lincoln 10:45, Syahid 4:55, Qingya 4:40). If running long, skip the eight slides marked "skip if long" (11, 14, 17, 20, 27, 29, 34, 35), which saves about 2 minutes and brings the talk to about 18 minutes. If very short on time, also shorten the demo to the pair explorer and the backtest page.
+Total: about 20 minutes (Lincoln 10:35, Syahid 4:55, Qingya 4:25). If running long, skip the five slides marked "skip if long" (11, 14, 19, 26, 30), which saves about 1:40 and brings the talk to about 18 minutes. If very short on time, also shorten the demo to the pair explorer and the backtest page.
 
 ## Live demo walkthrough (Syahid, 2 minutes, pairstradingproject-nus-ml.streamlit.app)
 
@@ -69,17 +64,17 @@ Total: about 20 minutes 20 seconds (Lincoln 10:45, Syahid 4:55, Qingya 4:40). If
 
 - **Before the talk:** open the app 10 minutes early, because a free Streamlit app sleeps and takes about 30 seconds to wake. Keep it in one browser tab and the backup video in a second tab.
 - **If the app has not loaded within 30 seconds:** switch to the backup video (`demo_backup.mp4`, 3 to 4 minutes, recorded 14 Dec; see `docs/DEPLOY_AND_DEMO.md`) and narrate over it.
-- **If the video also fails:** stay on slide 39 and talk through slides 3, 16 and 17 (the pair, one real trade and a pair that broke), which show the same things as the pair explorer. Then go straight to slide 40.
+- **If the video also fails:** stay on slide 34 and talk through slides 3 and 16 (the pair, and the two real trades), which show the same things as the pair explorer. Then go straight to slide 35.
 - **Laptop:** run the app locally as a third fallback with `streamlit run streamlit_app.py`.
 
 ## Q&A: who answers what
 
 | Topic | Answers | Slides to flip back to |
 | --- | --- | --- |
-| Data, windows, rules, costs, leakage, overall result | Lincoln | 4 to 7, 15 to 20, 40 to 43 |
-| Pair selection, PCA, OPTICS, cointegration, the app | Syahid | 8 to 14, 39 |
-| ML filter, threshold, SHAP, random filters, final test | Qingya | 21 to 30 |
-| Research, cost-aware entry, beta-weighting, overfitting | Lincoln | 31 to 38 |
+| Data, windows, rules, costs, leakage, overall result | Lincoln | 4 to 7, 15 to 19, 35 to 38 |
+| Pair selection, PCA, OPTICS, cointegration, the app | Syahid | 8 to 14, 34 |
+| ML filter, threshold, SHAP, random filters, final test | Qingya | 20 to 27 |
+| Research, cost-aware entry, beta-weighting, overfitting | Lincoln | 28 to 33 |
 
 The 21 likely questions with prepared answers are in the Learning Guide, under "Likely judge questions, with answers".
 

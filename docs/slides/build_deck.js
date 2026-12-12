@@ -88,11 +88,11 @@ function step(n, title, { kf, how, why, who, notes } = {}) {
   return { s, box: { x: M, y: top, w: W - 2 * M, h: bottom - top } };
 }
 // an image fitted and centred inside a box
-function img(s, name, b) {
+function img(s, name, b, top = false) {
   const [pw, ph] = DATA.img[name];
   const r = Math.min(b.w / pw, b.h / ph);
   const iw = pw * r, ih = ph * r;
-  s.addImage({ path: path.join(FIG, name + ".png"), x: b.x + (b.w - iw) / 2, y: b.y + (b.h - ih) / 2, w: iw, h: ih, altText: name.replace(/_/g, " ") });
+  s.addImage({ path: path.join(FIG, name + ".png"), x: b.x + (b.w - iw) / 2, y: top ? b.y : b.y + (b.h - ih) / 2, w: iw, h: ih, altText: name.replace(/_/g, " ") });
 }
 function stack(b, frac = 0.5, gap = 0.15) {
   const h1 = (b.h - gap) * frac;
@@ -101,6 +101,39 @@ function stack(b, frac = 0.5, gap = 0.15) {
 function split(b, frac = 0.5, gap = 0.35) {
   const w1 = (b.w - gap) * frac;
   return [{ x: b.x, y: b.y, w: w1, h: b.h }, { x: b.x + w1 + gap, y: b.y, w: b.w - w1 - gap, h: b.h }];
+}
+// A block panel: a header bar, the content box, and an optional takeaway line in a dashed box underneath.
+function panel(s, b, title, note) {
+  s.addShape(pres.shapes.RECTANGLE, { x: b.x, y: b.y, w: b.w, h: 0.38, fill: { color: HEX.accent }, line: { color: HEX.accent }, objectName: "panel header" });
+  s.addText(title, { x: b.x, y: b.y, w: b.w, h: 0.38, fontSize: 14, bold: true, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0, objectName: "panel title" });
+  let h = b.h - 0.5;
+  if (note) {
+    s.addText(note, { x: b.x, y: b.y + b.h - 0.6, w: b.w, h: 0.6, fontSize: 13, color: HEX.ink, align: "center", valign: "middle", isTextBox: true, margin: 4,
+      line: { color: HEX.accent, width: 1, dashType: "dash" }, objectName: "panel takeaway" });
+    h -= 0.72;
+  }
+  return { x: b.x, y: b.y + 0.5, w: b.w, h };
+}
+// A panel holding one chart image, with the takeaway placed right under the image.
+function imgPanel(s, b, title, name, note, noteY) {
+  const inner = panel(s, b, title);
+  const [pw, ph] = DATA.img[name];
+  const r = Math.min(inner.w / pw, (inner.h - (note ? 0.75 : 0)) / ph);
+  const iw = pw * r, ih = ph * r;
+  s.addImage({ path: path.join(FIG, name + ".png"), x: inner.x + (inner.w - iw) / 2, y: inner.y, w: iw, h: ih, altText: name.replace(/_/g, " ") });
+  if (note) s.addText(note, { x: b.x, y: noteY || inner.y + ih + 0.15, w: b.w, h: 0.6, fontSize: 13, color: HEX.ink, align: "center", valign: "middle", isTextBox: true, margin: 4,
+    line: { color: HEX.accent, width: 1, dashType: "dash" }, objectName: "panel takeaway" });
+}
+// Two image panels side by side, with both takeaways on one line under the taller image.
+function imgPair(s, box, left, right) {
+  const halves = split(box, 0.5, 0.35);
+  const bottoms = [left, right].map(([, name], i) => {
+    const b = halves[i], [pw, ph] = DATA.img[name];
+    const r = Math.min(b.w / pw, (b.h - 0.5 - 0.75) / ph);
+    return b.y + 0.5 + ph * r;
+  });
+  const y = Math.max(...bottoms) + 0.15;
+  [left, right].forEach(([title, name, note], i) => imgPanel(s, halves[i], title, name, note, y));
 }
 // A plain finance table: rule under the header, hairlines between rows, highlighted rows in a pale wash.
 function table(s, rows, { x, y, w, colW, hl = [], red = [], size = 14, rowH = 0.42, align, name = "table" }) {
@@ -278,15 +311,10 @@ r = step(5, "Trading rules and costs", { who: "Lincoln",
     { x: b.x, y: b.y + 0.1, w: b.w, colW: [2.7, b.w - 2.7], size: 15, rowH: 0.55, name: "cost table" });
 }
 
-r = step(5, "One real trade", { who: "Lincoln",
-  kf: "A converged trade earns about $19 before costs, and costs take about $2.30",
-  notes: "LINCOLN (0:25). Here's one real trade. The signal fires at the close when z crosses 2, we enter at the next open, the gap closes eight days later, and we exit at the next open. Gross 19 dollars, about 2.30 in fees and borrow, net 17. Every strategy runs through this one engine." });
-img(r.s, "03_annotated_trade", r.box);
-
-r = step(5, "When a pair breaks", { who: "Lincoln",
-  kf: "One stop can wipe out the gains of three convergences",
-  notes: "LINCOLN (0:20, skip if running long). The other side of the coin. EWH and MCHI in window 14 converged three times, then the gap kept widening and hit the stop, which wiped out all three gains. Stops are what make this strategy hard." });
-img(r.s, "A9_phase6_example_pair", r.box);
+r = step(5, "Two real trades", { who: "Lincoln",
+  kf: "A converged trade nets about $17, but one stop can wipe out three convergences",
+  notes: "LINCOLN (0:40). Two real trades through the same engine. On the left, IJR and MDY: the signal fires at the close when z crosses 2, we enter at the next open, the gap closes eight days later and we exit at the next open. Gross 19 dollars, about 2.30 in fees and borrow, net 17. On the right, the other side of the coin: EWH and MCHI in window 14 converged three times, then the gap kept widening and hit the stop, which wiped out all three gains. Stops are what make this strategy hard." });
+imgPair(r.s, r.box, ["A trade that converged: IJR / MDY, 2015", "03_annotated_trade", "Gross $19.43, fees and borrow $2.29, net $17.13"], ["A pair that broke: EWH / MCHI, window 14", "A9_phase6_example_pair", "Three small wins, then one stop at |z| 3.5 erased them"]);
 
 // ================================================================== 6. baseline backtest
 pres.addSection({ title: "6. Baseline backtest" });
@@ -376,51 +404,35 @@ r = step(7, "What the model used", { who: "Qingya",
 // ================================================================== 8. final test
 pres.addSection({ title: "8. Final test" });
 r = step(8, "Final test results", { who: "Qingya",
-  kf: "Run once on sealed 2024-26 data, the filter lost 1.68% while cash made 0%",
+  kf: "Run once on sealed 2024-26 data: the filter lost 1.68%, and the only winner fails at double costs",
   how: "Frozen config, model, threshold and features; one run on 2024 to 4 Dec 2026",
   why: "Validation was used to choose the model, so only an untouched test is fair",
-  notes: "QINGYA (0:35). This is the one final test, run once with the frozen model. At normal costs our filter lost 1.68% and cash made zero. Cointegration-only made plus 1.55%, the only positive number, and the next slides show why that doesn't hold up. We did not retrain or retune after seeing this." });
+  notes: "QINGYA (0:55). This is the one final test, run once with the frozen model. On the left, normal costs: our filter lost 1.68% and cash made zero. Cointegration-only made plus 1.55%, the only positive number. On the right, the same test at higher costs. Cointegration-only trades about 650 times on mostly fluke pairs, so doubling costs takes it to minus 14% and 4x to minus 46%. Our filter only trades 31 times, so it is the least sensitive, but it is negative at every cost level. We did not retrain or retune after seeing this." });
 {
+  const [a, b] = split(r.box, 0.5, 0.35);
+  const ia = panel(r.s, a, "At normal costs (1x)");
   const lab = ["Cointegration only", "Cash", "200 random filters (avg)", "ML filter (ours)", "Distance (textbook)", "Our pairs, no filter"];
   r.s.addChart(pres.charts.BAR, [{ name: "Final test return, 1x costs (%)", labels: lab,
     values: [T.coint[0], 0, DATA.random_test, T.ml_filtered[0], T.distance[0], T.ml_nofilter[0]] }], {
-    x: M + 0.6, y: r.box.y, w: r.box.w - 1.2, h: r.box.h, barDir: "bar", chartColors: [HEX.grey, HEX.grey, HEX.grey, HEX.accent, HEX.grey, HEX.tint], barGapWidthPct: 50,
+    ...ia, barDir: "bar", chartColors: [HEX.grey, HEX.grey, HEX.grey, HEX.accent, HEX.grey, HEX.tint], barGapWidthPct: 45,
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: PCT2, valAxisHidden: true, showLegend: false, catAxisOrientation: "maxMin", catAxisLabelPos: "low",
-    valAxisMinVal: -9, valAxisMaxVal: 3, ...chartText, catAxisLabelFontSize: 14, valGridLine: { style: "none" }, objectName: "final test chart" });
-}
-
-r = step(8, "Equity and drawdown", { who: "Qingya",
-  kf: "The filter lost slowly with a 3% worst drawdown; cointegration-only swung far more",
-  notes: "QINGYA (0:15, skip if running long). The paths over the test. The filter, in blue, barely trades, so it moves little: worst drawdown 3%. Cointegration-only swings by 10% or more." });
-img(r.s, "05_test_equity_drawdown", r.box);
-
-r = step(8, "Cost stress on the test", { who: "Qingya",
-  kf: "Double the costs and cointegration's +1.55% becomes -14%; ours loses least but still loses",
-  notes: "QINGYA (0:30). The same test at higher costs. Cointegration-only trades about 650 times on mostly fluke pairs, so doubling costs takes it to minus 14% and 4x to minus 46%. Our filter only trades 31 times, so it is the least sensitive, but it is negative at every cost level." });
-{
-  const [a, b] = split(r.box, 0.42, 0.35);
-  table(r.s, [["Final test", "1x", "2x", "4x"],
-    ["ML filter (ours)", pct(T.ml_filtered[0]), pct(T.ml_filtered[1]), pct(T.ml_filtered[2])],
-    ["Cointegration only", pct(T.coint[0]), pct(T.coint[1]), pct(T.coint[2])],
-    ["Our pairs, no filter", pct(T.ml_nofilter[0]), pct(T.ml_nofilter[1]), pct(T.ml_nofilter[2])],
-    ["Distance", pct(T.distance[0]), pct(T.distance[1]), pct(T.distance[2])],
-    ["Cash", "0.00%", "0.00%", "0.00%"]],
-    { x: a.x, y: a.y + 0.2, w: a.w, colW: [2.2, (a.w - 2.2) / 3, (a.w - 2.2) / 3, (a.w - 2.2) / 3], size: 14, rowH: 0.55, hl: [1], name: "cost stress table" });
+    valAxisMinVal: -10, valAxisMaxVal: 3, ...chartText, catAxisLabelFontSize: 12, dataLabelFontSize: 12, valGridLine: { style: "none" }, objectName: "final test chart" });
+  const ib = panel(r.s, b, "At 1x, 2x and 4x costs");
   const cats = ["1x costs", "2x costs", "4x costs"];
   r.s.addChart(pres.charts.BAR, [
     { name: "ML filter (ours)", labels: cats, values: T.ml_filtered },
     { name: "Cointegration only", labels: cats, values: T.coint },
     { name: "Our pairs, no filter", labels: cats, values: T.ml_nofilter },
     { name: "Distance", labels: cats, values: T.distance },
-  ], { ...b, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent, HEX.darkGrey, HEX.tint, HEX.light], showValue: false,
-    valAxisLabelFormatCode: "0\"%\"", valAxisMinVal: -50, valAxisMaxVal: 5, catAxisLabelPos: "low", showLegend: true, legendPos: "b", legendFontSize: 11,
-    ...chartText, objectName: "test cost stress chart" });
+  ], { ...ib, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent, HEX.darkGrey, HEX.tint, HEX.light], showValue: false,
+    valAxisLabelFormatCode: "0\"%\"", valAxisMinVal: -50, valAxisMaxVal: 5, catAxisLabelPos: "low", showLegend: true, legendPos: "r", legendFontSize: 11,
+    ...chartText, catAxisLabelFontSize: 12, objectName: "test cost stress chart" });
 }
 
-r = step(8, "Year by year", { who: "Qingya",
-  kf: "No strategy made money in all three test years",
-  notes: "QINGYA (0:15, skip if running long). Split by calendar year. Cointegration-only made money in 2024 and 2025, then gave it back in 2026. Nothing was positive every year." });
-img(r.s, "05_test_by_year", r.box);
+r = step(8, "The test over time", { who: "Qingya",
+  kf: "The filter lost slowly, with a 3% worst drawdown, and no strategy made money in all three years",
+  notes: "QINGYA (0:25, skip if running long). The same test over time. On the left, the paths: the filter, in blue, barely trades, so it moves little, with a worst drawdown of 3%. Cointegration-only swings by 10% or more. On the right, by calendar year: cointegration-only made money in 2024 and 2025, then gave it back in 2026. Nothing was positive every year." });
+imgPair(r.s, r.box, ["Equity and drawdown", "05_test_equity_drawdown", "Ours: small, slow losses. Cointegration only: large swings"], ["Return by calendar year", "05_test_by_year", "Cointegration only's 2024-25 gains reversed in 2026"]);
 
 r = step(8, "Is any of it more than luck?", { who: "Qingya",
   kf: "No strategy's return is significantly above zero in any period",
@@ -435,35 +447,30 @@ r = step(8, "Is any of it more than luck?", { who: "Qingya",
 // ================================================================== 9. diagnose and optimise
 pres.addSection({ title: "9. Diagnose and optimise" });
 r = step(9, "Where the edge dies", { who: "Lincoln",
-  kf: "Our pairs earn $2-5 a trade before costs, and costs take about $2.50",
+  kf: `A $2-5 edge per trade meets about $2.50 of costs, and ${X.stop[0]} stops outweigh ${X.converge[0]} convergences`,
   how: "Replay every 2012-23 signal on its own and split each trade into gross profit, fees and borrow",
   why: "Before fixing anything, find out where the money goes (train and validation only)",
-  notes: "LINCOLN (0:40). Before trying to fix anything, we asked where the money goes, using only train and validation years. Our cluster pairs do have an edge: about 2 dollars a trade in training and 5 in validation, before costs. The baselines have almost none. Costs take about 2.50 a trade, so the edge and the fees are the same size and the fees decide which way it goes." });
-img(r.s, "06_gross_vs_net", r.box);
-
-r = step(9, "Stops against convergences", { who: "Lincoln",
-  kf: `${X.stop[0]} stops lost more than ${X.converge[0]} convergences earned`,
-  notes: `LINCOLN (0:20). Every train and validation signal on our pairs, grouped by how it ended. Convergences earn about ${X.converge[2]} dollars each, stops lose about ${Math.abs(X.stop[2])}, and there are more stops. Timeouts roughly break even. So the strategy lives or dies on avoiding stops.` });
-r.s.addChart(pres.charts.BAR, [{ name: "Total net USD", labels: ["Converge", "Stop", "Timeout", "Window end"].map((l, i) => `${l} (${X[["converge", "stop", "timeout", "window_end"][i]][0]} trades)`),
-  values: ["converge", "stop", "timeout", "window_end"].map(k => X[k][1]) }], {
-  x: M + 1.0, y: r.box.y, w: r.box.w - 2.0, h: r.box.h, barDir: "col", chartColors: [HEX.accent, HEX.red, HEX.grey, HEX.light], showValue: true, dataLabelPosition: "outEnd",
-  dataLabelFormatCode: "\"$\"#,##0;-\"$\"#,##0", valAxisLabelFormatCode: "\"$\"#,##0;-\"$\"#,##0", showLegend: false, showTitle: true,
-  title: "Total net profit by exit, our pairs, 2012-23 signals replayed alone", ...chartText, catAxisLabelPos: "low", barGapWidthPct: 60, objectName: "exits chart" });
+  notes: `LINCOLN (0:55). Before trying to fix anything, we asked where the money goes, using only train and validation years. On the left: our cluster pairs do have an edge, about 2 dollars a trade in training and 5 in validation, before costs. The baselines have almost none. Costs take about 2.50 a trade, so the edge and the fees are the same size and the fees decide which way it goes. On the right, the same signals grouped by how they ended. Convergences earn about ${X.converge[2]} dollars each, stops lose about ${Math.abs(X.stop[2])}, and there are more stops. Timeouts roughly break even. So the strategy lives or dies on avoiding stops.` });
+{
+  const [a, b] = split(r.box, 0.5, 0.35);
+  imgPanel(r.s, a, "Profit per trade, before and after costs", "06_gross_vs_net");
+  const ib = panel(r.s, b, "Total net profit by how trades ended");
+  r.s.addChart(pres.charts.BAR, [{ name: "Total net USD", labels: ["Converge", "Stop", "Timeout", "Window end"].map((l, i) => `${l} (${X[["converge", "stop", "timeout", "window_end"][i]][0]})`),
+    values: ["converge", "stop", "timeout", "window_end"].map(k => X[k][1]) }], {
+    ...ib, barDir: "col", chartColors: [HEX.accent, HEX.red, HEX.grey, HEX.light], showValue: true, dataLabelPosition: "outEnd",
+    dataLabelFormatCode: "\"$\"#,##0;-\"$\"#,##0", valAxisLabelFormatCode: "\"$\"#,##0;-\"$\"#,##0", showLegend: false,
+    ...chartText, catAxisLabelFontSize: 12, dataLabelFontSize: 12, catAxisLabelPos: "low", barGapWidthPct: 60, objectName: "exits chart" });
+}
 
 r = step(9, "Gap size against fees", { who: "Lincoln",
   kf: "Small gaps lose money and gaps over 10x the fee make money, in both periods",
   notes: "LINCOLN (0:25). Most ways of slicing the data flip sign between train and validation, which means they're noise. This one doesn't. Trades whose expected gap is under five times the fee lose money in both periods. Trades over ten times the fee make money in both. That gave us one clear idea: only enter when the gap can pay for itself." });
 img(r.s, "06_net_by_gap", r.box);
 
-r = step(9, "Tuning entry and stop", { who: "Lincoln",
-  kf: "No entry and stop setting is good in both train and validation",
-  notes: "LINCOLN (0:10, skip if running long). We tried every combination of entry and stop. The black box is our frozen rule. Cells that look green on training years turn yellow or red on validation, so retuning would only overfit." });
-img(r.s, "06_grid_entry_stop", r.box);
-
-r = step(9, "Tuning exit and timeout", { who: "Lincoln",
-  kf: "Exit and timeout settings that help on train don't carry over to validation",
-  notes: "LINCOLN (0:10, skip if running long). Same story for exit level and timeout: the training winners don't survive validation." });
-img(r.s, "A1_grid_exit_timeout", r.box);
+r = step(9, "Tuning the trading rules", { who: "Lincoln",
+  kf: "No setting of entry, stop, exit or timeout is good in both train and validation",
+  notes: "LINCOLN (0:20, skip if running long). We tried every combination of entry and stop on the left, and exit and timeout on the right. The black box is our frozen rule. Cells that look green on training years turn yellow or red on validation, so retuning would only overfit. That is why we kept the frozen rules and looked for a structural fix instead." });
+imgPair(r.s, r.box, ["Entry and stop: train | validation", "06_grid_entry_stop", "Green on train turns yellow or red on validation"], ["Exit and timeout: train | validation", "A1_grid_exit_timeout", "The training winners don't survive validation"]);
 
 r = step(9, "87 configurations, picked on train", { who: "Lincoln",
   kf: "Ideas that shine on training years mostly land near zero on validation",
