@@ -1,8 +1,8 @@
-"""Entry point of the web app. Run from the repo root:
+"""The app's page list (the sidebar). Start the app from the repo root with
 
-    streamlit run app/Home.py
+    streamlit run streamlit_app.py
 
-This file only sets up the page list (the sidebar). Each page lives in its own file under
+(which runs this file). This file only sets up the page list. Each page lives in its own file under
 app/pages/, owned by one person (team plan A4). To add a page, add one line to PAGES below.
 """
 from __future__ import annotations

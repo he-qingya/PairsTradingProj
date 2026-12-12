@@ -160,6 +160,13 @@ def scoreboard() -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
+def t_stats() -> pd.DataFrame:
+    """t-stats of mean daily return per strategy x split x cost (results/stats/t_stats.csv,
+    made read-only from saved equity curves by `python -m scripts.t_stats`)."""
+    return pd.read_csv(RESULTS / "stats" / "t_stats.csv")
+
+
+@st.cache_data(show_spinner=False)
 def phase5_json(name: str) -> dict:
     """results/phase5/<name>.json, e.g. 'classification_metrics' or 'random_filter_summary'."""
     return json.loads((RESULTS / "phase5" / f"{name}.json").read_text())
