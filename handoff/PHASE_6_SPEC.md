@@ -32,8 +32,8 @@ You replace them. You do **not** touch the shell.
 
 ## 3. How your pages plug into the shell
 
-- The app starts from `app/Home.py`. It already lists your three files in the sidebar with their titles
-  ("ETF universe map", "Correlation heatmap", "Pair explorer"). **Keep the exact file names.** Do not edit `Home.py`.
+- The app starts from `streamlit_app.py` (repo root), which runs `app/Home.py`. `Home.py` already lists your three files in the sidebar with their titles
+  ("ETF universe map", "Correlation heatmap", "Pair explorer"). **Keep the exact file names.** Do not edit `Home.py` or `streamlit_app.py`.
 - A page file is a plain script that Streamlit runs top to bottom. Do **not** call `st.set_page_config` (the shell does).
 - Start each page with the shared header, load data through the shared cached loaders, and call your figure functions:
 
@@ -47,7 +47,7 @@ page_header("Pair explorer", "Syahid", "One sentence, in plain English, on what 
 windows = data.windows()
 window_id = st.selectbox("Window", windows.window_id)
 ...
-st.plotly_chart(fig.pair_explorer_figure(series, trades, data.config()), use_container_width=True)
+st.plotly_chart(fig.pair_explorer_figure(series, trades, data.config()), width="stretch")
 ```
 
 - Loaders you may use from `app/lib/data.py`: `config()`, `close()`, `open_()`, `universe()`, `windows()`,
@@ -151,7 +151,7 @@ z-score with its trades. Don't redo `docs/figures/multiple_testing.png`; it alre
 
 ```bash
 python -m pytest                 # everything passes, including app/tests
-streamlit run app/Home.py        # click through all pages; no red errors
+streamlit run streamlit_app.py   # click through all pages; no red errors (app/Home.py also works)
 python -m analyst1.make_figures  # writes docs/figures/phase6_*.png
 ```
 

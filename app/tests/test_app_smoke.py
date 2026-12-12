@@ -29,3 +29,10 @@ def test_home_router_runs():
     at = AppTest.from_file(str(APP / "Home.py"), default_timeout=120)
     at.run()
     assert not at.exception
+
+
+def test_deployment_entry_point_runs():
+    """streamlit_app.py (repo root) is what Streamlit Cloud and Docker start."""
+    at = AppTest.from_file(str(APP.parent / "streamlit_app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception
