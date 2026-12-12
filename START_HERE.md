@@ -84,6 +84,8 @@ Also skim `docs/DIARY.md`: it explains every decision so far and why.
 | **Phase IV result** (validation, 1x costs) | XGBoost filter at threshold 0.30: +0.70%, Sharpe 0.215, 27 trades. But 200 random filters with the same trade count averaged +0.66%, and 48% beat the model. So the gain came from trading less, not model skill. Phase V repeats this random-filter check on the test years. Present it honestly. |
 | **20-trade validation minimum kept** (12 Dec) | A model/threshold needed at least 20 validation trades to be chosen. It was set before results were seen; dropping it would have picked a 4-trade model. |
 | **Final test result** (12 Dec, 2024 to 4 Dec 2026, 1x costs) | Cash 0%, cointegration-only +1.55% (but -14.4% at 2x costs), ML filter -1.68% (31 trades), random filters with the same trade count -0.80% on average (71.5% beat the model), ML pairs unfiltered -7.43%, distance -5.42%. The filter shows no model edge (test ROC-AUC 0.51), and nothing beats cash robustly after costs. Present this honestly. The test is spent: never rerun or retune. |
+| **Leakage review passed** (12 Dec, Phase VII) | 7 checks (formation-only fits, next-open fills on all 5,244 saved trades, point-in-time features, purging, frozen model) are now tests in `common/tests/test_leakage.py`. See `docs/LEAKAGE_REVIEW.md`. |
+| **t-stats** (12 Dec, Phase VII) | `results/stats/t_stats.csv` (from `python -m scripts.t_stats`, read-only over saved equity curves). No strategy's mean daily return is significantly above zero in any period (largest t = 0.62); distance is significantly negative. |
 | **Post-hoc research** (12 Dec, `research/`) | After the final test, Lincoln's Claude diagnosed why the strategy loses and tested 87 configurations on train and validation only (`research/REPORT.md`). Main finding: the gaps are too small to pay the fees; "cost-aware entry" helps in every period but does not create a profit. It is **research only**: the config, model and official results are unchanged. Don't copy its rules into your phase. |
 
 ## 6. Key files and their exact columns
@@ -130,7 +132,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m pytest                   # run from the repo root; everything should pass before you start
-streamlit run app/Home.py          # the web app (reads saved files only)
+streamlit run streamlit_app.py     # the web app (reads saved files only)
 ```
 
 1. **Work on your own branch**, never on `main`. Qingya: `analyst2-data-audit` (merge `main` into it first to get

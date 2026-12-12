@@ -23,7 +23,7 @@ cols = st.columns(5)
 for col, (key, label) in zip(cols, data.STRATEGIES.items()):
     if key in test1x.index:
         r = test1x.loc[key]
-        col.metric(label, pct(r.total_return), f"{int(r.n_trades)} trades", delta_color="off")
+        col.metric(label, pct(r.total_return), f"{int(r.n_trades)} trades", delta_color="off", delta_arrow="off")
 
 st.warning(
     "**No strategy beat cash reliably after costs.** Our ML-filtered strategy lost 1.68% over the test years. "
