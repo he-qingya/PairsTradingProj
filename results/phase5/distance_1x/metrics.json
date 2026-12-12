@@ -1,0 +1,32 @@
+{
+  "start_value": 10000.0,
+  "end_value": 9458.235791152118,
+  "total_return": -0.054176420884788246,
+  "annual_return": -0.01891568490180373,
+  "annual_volatility": 0.004527691716207275,
+  "sharpe": -4.215373730202551,
+  "went_bust": false,
+  "first_bust_date": null,
+  "max_drawdown": -0.054176420884788246,
+  "n_days": 735,
+  "n_trades": 232,
+  "win_rate": 0.14655172413793102,
+  "avg_holding_days": 10.314655172413794,
+  "avg_net_pnl_per_trade": -2.3351905553788024,
+  "total_net_pnl": -541.7642088478822,
+  "total_transaction_costs": 464.84598274109857,
+  "total_borrow_costs": 95.05516159613381,
+  "exit_reasons": {
+    "converge": 96,
+    "timeout": 65,
+    "stop": 55,
+    "window_end": 16
+  },
+  "corr_with_spy": 0.0843632693884508,
+  "cost_mult": 1.0,
+  "splits": [
+    "test"
+  ],
+  "threshold": null,
+  "n_windows": 6
+}

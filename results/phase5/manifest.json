@@ -1,0 +1,14 @@
+{
+  "status": "final_test_completed",
+  "one_campaign": true,
+  "test_start": "2024-01-02",
+  "test_end": "2026-12-04",
+  "frozen_config_digest": "f2b6eeb705c6817e8611b0317d6a2766bf6381775c4762927c4a6553357da8ae",
+  "frozen_model_sha256": "d431481644978110888c1456f759609eab8affb3ef91a7e4b6ec1416d94f7740",
+  "threshold": 0.3,
+  "model": "xgboost_depth3",
+  "n_test_opportunities": 8374,
+  "n_ml_test_opportunities": 398,
+  "shap_sample_max": 200,
+  "source_data_version": "DATA_VERSION: 1\ndownloaded_utc: 2026-12-11 17:19:30\nyfinance_version: 1.8.0\npandas_version: 2.3.3\nprice_adjustment: auto_adjust=True (open and close)\nrequested_range: 2011-01-01 to 2026-12-04\nactual_range: 2011-01-03 to 2026-12-04\ntrading_days: 4005\ntickers: 100\nclose_rows: 4005  open_rows: 4005  vix_rows: 4008\nclose_nonblank_cells: 396430\nopen_nonblank_cells: 396430\nwindows: 30 (train=18, val=6, test=6)\n\nETFs whose data starts after the first day (blank before then):\n  MCHI: 2011-03-31\n  USMV: 2011-10-20\n  INDA: 2012-02-03\n  IEMG: 2012-10-24\n  XLRE: 2015-10-08\n  XLC: 2018-06-19\n\nBlank days after an ETF's first price (should be 0 or tiny):\n  none\n\nsha256 (first 16 hex chars):\n  close.parquet: 3732bb9b51839310\n  open.parquet: 4faaf21b72559aac\n  vix.parquet: e621238f825d77b3\n  universe.csv: 4ccf96c0773aa9db\n  windows.csv: f4c025ed9fefe563\n"
+}
