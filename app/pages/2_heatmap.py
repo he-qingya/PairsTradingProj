@@ -10,7 +10,7 @@ page_header(
     "Correlation heatmap",
     "Syahid",
     "Each square shows how closely two ETFs' daily returns moved together during a formation window: "
-    "dark red means they moved almost as one, blue means opposite ways. ETFs are sorted by their OPTICS "
+    "bright red means they moved almost as one, blue means opposite ways. ETFs are sorted by their OPTICS "
     "group, so the red blocks along the diagonal are the groups we search for pairs.",
 )
 

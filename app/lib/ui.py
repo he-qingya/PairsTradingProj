@@ -7,11 +7,11 @@ import streamlit as st
 
 # One colour per strategy, used on every chart so the audience learns them once.
 STRATEGY_COLOURS = {
-    "ml_filtered": "#2a6fdb",   # our strategy: the strong blue
-    "ml_nofilter": "#8fb3ee",   # same pairs, no filter: light blue
-    "coint": "#e07b39",         # cointegration only: orange
-    "distance": "#9b59b6",      # distance: purple
-    "cash": "#7f8c8d",          # cash: grey
+    "ml_filtered": "#4f8cff",   # our strategy: the strong blue
+    "ml_nofilter": "#9cc1ff",   # same pairs, no filter: light blue
+    "coint": "#ff9f5a",         # cointegration only: orange
+    "distance": "#b48cff",      # distance: purple
+    "cash": "#8b95a7",          # cash: grey
 }
 
 FROZEN_NOTE = ("All numbers come from saved files built on prices frozen at 4 Dec 2026. "

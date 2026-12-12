@@ -8,6 +8,26 @@ gatherUsageStats = false
 [client]
 toolbarMode = "viewer"     # hide developer menus (Deploy, rerun) from visitors
 
+# Dark, black-background theme. Extra polish (animations, cards) lives in app/lib/theme.py.
 [theme]
-base = "light"
-primaryColor = "#2a6fdb"
+base = "dark"
+primaryColor = "#4f8cff"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#0e1117"
+textColor = "#e6e8ee"
+linkColor = "#7fb0ff"
+borderColor = "#1e2330"
+dataframeBorderColor = "#1e2330"
+dataframeHeaderBackgroundColor = "#0b0e14"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap, sans-serif"
+headingFontWeights = [800, 700, 650, 600, 600, 600]
+metricValueFontSize = "1.9rem"
+baseRadius = "10px"
+buttonRadius = "10px"
+showWidgetBorder = true
+chartCategoricalColors = ["#4f8cff", "#9cc1ff", "#ff9f5a", "#b48cff", "#8b95a7", "#3ddc97", "#ff6b6b", "#ffd166"]
+
+[theme.sidebar]
+backgroundColor = "#07090d"
+secondaryBackgroundColor = "#0e1117"
+borderColor = "#1e2330"

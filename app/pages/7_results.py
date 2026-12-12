@@ -40,11 +40,11 @@ for tab, folder, model_ret in [
     (tab_val, "phase4", float(val.total_return)),
 ]:
     runs = pd.read_csv(data.RESULTS / folder / "random_filter_runs.csv")
-    fig = go.Figure(go.Histogram(x=runs.total_return * 100, nbinsx=30, marker_color="#bdc3c7",
+    fig = go.Figure(go.Histogram(x=runs.total_return * 100, nbinsx=30, marker_color="#3a4560",
                                  name="Random filters"))
-    fig.add_vline(x=model_ret * 100, line_color="#2a6fdb", line_width=3,
+    fig.add_vline(x=model_ret * 100, line_color="#4f8cff", line_width=3,
                   annotation_text=f"Our model: {pct(model_ret)}", annotation_position="top")
-    fig.add_vline(x=runs.total_return.mean() * 100, line_color="#7f8c8d", line_dash="dot",
+    fig.add_vline(x=runs.total_return.mean() * 100, line_color="#8b95a7", line_dash="dot",
                   annotation_text=f"Random average: {pct(runs.total_return.mean())}",
                   annotation_position="bottom right")
     fig.update_layout(height=320, xaxis_title="Total return of one run (%)", yaxis_title="Number of runs",
@@ -86,7 +86,7 @@ FEATURE_NAMES = {
 }
 shap5 = data.phase5_csv("shap_importance").sort_values("mean_absolute_shap")
 fig_s = go.Figure(go.Bar(x=shap5.mean_absolute_shap, y=shap5.feature.map(lambda f: FEATURE_NAMES.get(f, f)),
-                         orientation="h", marker_color="#2a6fdb"))
+                         orientation="h", marker_color="#4f8cff"))
 fig_s.update_layout(height=380, xaxis_title="Average size of effect on the model's score (mean |SHAP|)",
                     margin=dict(t=10, l=10))
 st.plotly_chart(fig_s, width="stretch")

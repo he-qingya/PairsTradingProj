@@ -466,3 +466,17 @@ walkthrough and the backup plan.
 saved files, so a grader can check that each picture matches the results. Nothing is refitted or rerun.
 **Rejected:** putting plain-English explanations on the slides (judges know the terms; it costs time), and
 re-plotting the research charts that `research/` already makes (they are copied instead).
+
+## 12 Dec 2026 · Phase VII · Lincoln: a black, professional look for the app
+
+**Asked for:** a more stylish app with a black background and cool animations, still professional.
+**Chose:** Streamlit's own dark theme set to pure black (`.streamlit/config.toml`, Inter font, one blue accent),
+plus a small CSS layer in `app/lib/theme.py`: content fades up as a page loads, KPI cards lift and glow on hover,
+page titles carry a slow gradient shimmer, a thin animated gradient bar runs under the header, and the overview opens
+with a hero block. Every chart uses one dark Plotly template, and Syahid's chart colours were brightened (colours
+only) so lines that were dark grey on white don't vanish on black.
+**Why:** judges see the app live. A consistent dark look with restrained motion reads as a finished product, while
+the numbers and wording stay exactly as before.
+**Rejected:** heavy effects (particles, parallax, auto-playing charts) that distract from the results or slow a free
+server; a custom front-end framework (not supported on Streamlit Community Cloud). Motion turns off for visitors
+whose system asks for reduced motion.

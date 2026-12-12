@@ -130,21 +130,21 @@ with tab_test:
     sig = cfg["signals"]
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.45, 0.55], vertical_spacing=0.06,
                         subplot_titles=("Prices (both start at 100)", "Gap z-score"))
-    fig.add_trace(go.Scatter(x=series.index, y=series.price1_norm, name=a, line=dict(color="#2a6fdb")), 1, 1)
-    fig.add_trace(go.Scatter(x=series.index, y=series.price2_norm, name=b, line=dict(color="#e07b39")), 1, 1)
-    fig.add_trace(go.Scatter(x=series.index, y=series.z, name="z-score", line=dict(color="#34495e")), 2, 1)
-    for level, label, colour in [(sig["entry_z"], "enter", "#27ae60"), (sig["exit_z"], "take profit", "#7f8c8d"),
-                                 (sig["stop_z"], "stop", "#c0392b")]:
+    fig.add_trace(go.Scatter(x=series.index, y=series.price1_norm, name=a, line=dict(color="#4f8cff")), 1, 1)
+    fig.add_trace(go.Scatter(x=series.index, y=series.price2_norm, name=b, line=dict(color="#ff9f5a")), 1, 1)
+    fig.add_trace(go.Scatter(x=series.index, y=series.z, name="z-score", line=dict(color="#e6e8ee", width=1.4)), 2, 1)
+    for level, label, colour in [(sig["entry_z"], "enter", "#3ddc97"), (sig["exit_z"], "take profit", "#8b95a7"),
+                                 (sig["stop_z"], "stop", "#ff6b6b")]:
         for s in (1, -1):
             fig.add_hline(y=s * level, line_dash="dot", line_color=colour, row=2, col=1,
                           annotation_text=label if s == 1 else None, annotation_position="right")
     for r in (1, 2):
-        fig.add_vrect(x0=f_start, x1=f_end, fillcolor="#ecf0f1", opacity=0.5, line_width=0, row=r, col=1)
+        fig.add_vrect(x0=f_start, x1=f_end, fillcolor="#ffffff", opacity=0.05, line_width=0, row=r, col=1)
     if len(trades):
         fig.add_trace(go.Scatter(x=trades.entry_date, y=series.z.reindex(trades.entry_date), mode="markers",
-                                 name="entry", marker=dict(symbol="triangle-up", size=11, color="#27ae60")), 2, 1)
+                                 name="entry", marker=dict(symbol="triangle-up", size=11, color="#3ddc97")), 2, 1)
         fig.add_trace(go.Scatter(x=trades.exit_date, y=series.z.reindex(trades.exit_date), mode="markers",
-                                 name="exit", marker=dict(symbol="x", size=10, color="#c0392b"),
+                                 name="exit", marker=dict(symbol="x", size=10, color="#ff6b6b"),
                                  text=trades.exit_reason + ", $" + trades.net_pnl.round(2).astype(str),
                                  hovertemplate="%{text}<extra></extra>"), 2, 1)
     fig.update_layout(height=560, hovermode="x unified", legend=dict(orientation="h", y=-0.08), margin=dict(t=40))
