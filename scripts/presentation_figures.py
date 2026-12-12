@@ -298,7 +298,8 @@ def clusterer_comparison() -> None:
     save(fig, "02_clusterer_comparison", "results/pairs/cluster_comparison.csv (average of 30 windows)")
 
 
-def selection_funnel() -> None:
+def funnel_stages() -> list[tuple[str, float]]:
+    """Average pairs per window left after each step of pair selection."""
     c = pd.read_csv(RES / "pairs" / "candidates_all.csv.gz")
     ts = pd.read_csv(RES / "pairs" / "tests_summary.csv")
     nwin = ts.window_id.nunique()
@@ -317,6 +318,12 @@ def selection_funnel() -> None:
         ("At least 12 mean crossings", cr_ok.sum() / nwin),
         ("Beta positive = kept", beta_ok.sum() / nwin),
     ]
+    return stages
+
+
+def selection_funnel() -> None:
+    stages = funnel_stages()
+    all_pairs = stages[0][1]
     fig, ax = plt.subplots(figsize=(10, 4))
     y = np.arange(len(stages))[::-1]
     vals = [v for _, v in stages]
@@ -804,6 +811,61 @@ def copy_existing() -> None:
         print(f"  {dst} (copied from {src})")
 
 
+def filter_effect() -> dict:
+    """Return and trade count with no filter, a random filter and the ML filter, on validation and test (1x costs)."""
+    b = pd.read_csv(RES / "baselines" / "summary.csv")
+    nf = b[(b.strategy == "ml_nofilter") & (b.split == "val") & (b.cost_mult == 1.0)].iloc[0]
+    s = pd.read_csv(RES / "phase5" / "strategy_summary.csv")
+    s1 = s[s.cost_mult == 1.0].set_index("strategy")
+    rv = json.loads((RES / "phase4" / "random_filter_summary.json").read_text())
+    rt = json.loads((RES / "phase5" / "random_filter_summary.json").read_text())
+    vs = json.loads((RES / "phase4" / "validation_summary.json").read_text())["winner"]
+    r = lambda x: round(float(x) * 100, 2)
+    return {
+        "val": {"nofilter": [r(nf.total_return), int(nf.n_trades)], "random": [r(rv["mean_return"]), round(rv["mean_executed_trades"])],
+                "ml": [r(vs["validation_total_return"]), int(vs["validation_trades"])]},
+        "test": {"nofilter": [r(s1.loc["ml_nofilter", "total_return"]), int(s1.loc["ml_nofilter", "n_trades"])],
+                 "random": [r(rt["mean_return"]), round(rt["mean_executed_trades"])],
+                 "ml": [r(rt["model_test_return"]), int(rt["model_test_trades"])]},
+    }
+
+
+def multiple_testing_numbers() -> dict:
+    """Per-window averages over train and validation: tests run, pairs passing, passes expected by luck at 5%."""
+    ts = pd.read_csv(RES / "pairs" / "tests_summary.csv")
+    ts = ts[ts.split.isin(["train", "val"])]
+    out = {}
+    for m in ["coint", "ml"]:
+        g = ts[ts.method == m]
+        out[m] = [round(g.n_coint_tests.mean()), round(g.n_selected.mean(), 1), round(g.expected_false_passes_at_5pct.mean(), 1)]
+    return out
+
+
+def exit_numbers() -> dict:
+    """PCA+OPTICS pairs, every train+validation signal replayed alone: trades and net USD by exit reason."""
+    e = pd.read_csv(RESEARCH / "diagnosis_by_exit.csv")
+    e = e[e.method == "ml"].copy()
+    e["total"] = e.n * e.net_usd
+    g = e.groupby("exit").agg(n=("n", "sum"), total=("total", "sum"))
+    return {k: [int(r.n), round(r.total), round(r.total / r.n, 1)] for k, r in g.iterrows()}
+
+
+def variant_numbers() -> dict:
+    """Frozen rules vs cost-aware entry (gap >= 10x costs), train and validation at 1x and 2x costs."""
+    v = pd.read_csv(RESEARCH / "variants_table.csv").set_index("variant")
+    cols = ["ML train 1x %", "ML train 2x %", "ML val 1x %", "ML val 2x %"]
+    return {k: [round(v.loc[name, c], 1) for c in cols] for k, name in
+            [("frozen", "frozen rules (reference)"), ("gap10", "gap >= 10x costs"), ("beta", "beta-weighted legs"),
+             ("kalman", "Kalman hedge ratio (delta 1e-5)"), ("vix25", "skip when VIX > 25"), ("diffgroup", "different-group pairs only")]}
+
+
+def model_numbers() -> dict:
+    """Best validation result per ML filter model with at least 20 trades (the pre-set minimum)."""
+    s = pd.read_csv(RES / "phase4" / "threshold_sweep.csv")
+    s = s[s.trade_count >= 20].sort_values("sharpe", ascending=False).groupby("model").head(1)
+    return {r.model: [round(r.sharpe, 2), round(r.total_return * 100, 2), int(r.trade_count), r.threshold] for r in s.itertuples()}
+
+
 def deck_data() -> None:
     """Numbers for the native PowerPoint charts in docs/slides/build_deck.js, read from saved results."""
     s = pd.read_csv(RES / "phase5" / "strategy_summary.csv").pivot(index="strategy", columns="cost_mult", values="total_return")
@@ -817,6 +879,12 @@ def deck_data() -> None:
         "diag": {f"{a}_{b}": [round(m.loc[(a, b), "gross_usd"], 2), round(-(m.loc[(a, b), "fees_usd"] + m.loc[(a, b), "borrow_usd"]), 2),
                               round(m.loc[(a, b), "net_usd"], 2)] for a, b in m.index},
         "second": [round(sl["gap >= 10x costs"][c]["total_return"] * 100, 1) for c in ["1x", "2x", "4x"]],
+        "funnel": [[name, round(v, 1)] for name, v in funnel_stages()],
+        "multiple_testing": multiple_testing_numbers(),
+        "exits": exit_numbers(),
+        "variants": variant_numbers(),
+        "models": model_numbers(),
+        "filter_effect": filter_effect(),
         "img": {p.stem: list(Image.open(p).size) for p in sorted(OUT.glob("*.png"))},
     }
     dst = REPO_ROOT / "docs" / "slides" / "deck_data.json"
