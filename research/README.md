@@ -29,7 +29,7 @@ and how anyone can rerun and check it.
 From the repo root, after `python -m pip install -r requirements.txt` (no new packages are needed):
 
 ```bash
-python -m pytest research/tests -q     # 5 checks: the research engine matches the official backtester exactly
+python -m pytest research/tests -q     # 5 checks (also part of the normal `python -m pytest` run): the research engine matches the official backtester exactly
 python research/check_engine.py        # same check for all 3 baselines (ML pairs, distance, cointegration)
 python research/01_diagnose.py         # ~10 s   gross vs net, exits, breakdowns, per-signal rule tests
 python research/02_grid.py             # ~1 min  entry x stop and exit x timeout heatmaps
@@ -37,6 +37,7 @@ python research/03_variants.py         # ~10 min 28 one-at-a-time ideas on 2 pai
 python research/04_meta_label.py       # ~1 min  better ML target (meta-labelling) + random controls
 python research/05_select.py           # instant pick on train, confirm on validation, deflated Sharpe
 # python research/06_second_look.py    # ALREADY RUN ONCE; it refuses to run again (see out/second_look/)
+python research/07_summary_figure.py   # instant  the summary chart (reads saved results only)
 ```
 
 Everything is deterministic (fixed seeds), so the outputs in `out/` should come back identical.
@@ -52,7 +53,8 @@ Everything is deterministic (fixed seeds), so the outputs in `out/` should come 
 | `03_variants.py` | One idea at a time, grouped by family (trade rules, cost-aware entry, pair selection, hedging and sizing, regime filters, and two combos chosen after the first pass). |
 | `04_meta_label.py` | Retrains the trade filter on train with a "profitable after costs" target instead of "converges", scores validation, and compares each model with 50 count-matched random filters. The frozen Phase IV model is only read, never refit. |
 | `05_select.py` | The selection rule, the deflated Sharpe, and the train-versus-validation scatter. |
-| `06_second_look.py` | The one labelled second look at 2024 to 4 Dec 2026. |
+| `06_second_look.py` | The one labelled second look at 2024 to 4 Dec 2026. The pick it uses was pushed in commit `62f93cc` before it ran. |
+| `07_summary_figure.py` | The summary chart for the slides (`figures/07_summary.png`). |
 | `out/` | Every table the report quotes (CSV and Markdown), `variant_log.csv`, `selection.json`, `second_look/`. |
 | `figures/` | Charts for the report and slides. |
 
