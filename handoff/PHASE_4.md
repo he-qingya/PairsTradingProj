@@ -31,8 +31,12 @@ validation ROC-AUC was **0.576**, Brier score **0.191**, and precision at that
 threshold **28.3%**. The filtered portfolio earned **+0.70%** after costs,
 Sharpe **+0.215**, and max drawdown **−1.38%** from **27 trades**. The same
 pairs without the filter lost **1.00%** from 157 trades; cash returned 0%.
-This is a small validation gain found during model selection, not proof of a
-future edge. The result has not been checked on the sealed test years.
+The count-matched random-filter check averaged **+0.66% return** and **+0.232
+Sharpe** over 200 fixed-seed validation runs, with **27.1 executed trades** on
+average. **48%** of random runs returned more than the model's +0.70%.
+The improvement over trading every signal is consistent with trading less;
+the validation data do not show a distinct model edge. The result has not
+been checked on the sealed test years.
 
 ## Files produced
 
@@ -46,13 +50,15 @@ future edge. The result has not been checked on the sealed test years.
 | `results/phase4/model_comparison.csv`, `threshold_sweep.csv` | Candidate metrics and every validation threshold backtest |
 | `results/phase4/validation_trades.parquet`, `validation_equity.parquet`, `validation_summary.json` | Shared backtester output |
 | `results/phase4/shap_importance.csv`, `shap_importance.png`, `VALIDATION_REPORT.md` | Explanation and readable report |
+| `analyst2/random_filter.py`, `results/phase4/random_filter_runs.csv`, `random_filter_summary.json` | Reproducible 200-seed count-matched validation comparison |
 
 ## How to check it worked
 
 ```bash
 python -m analyst2.phase4          # regenerate train/validation outputs only
+python -m analyst2.random_filter   # 200 fixed-seed validation-only random comparisons
 python -m pytest                   # 37 passed on 12 Dec
-python -m pytest analyst2/tests    # 22 passed on 12 Dec
+python -m pytest analyst2/tests    # 24 passed on 12 Dec
 ```
 
 The default root `pytest.ini` currently collects only `common/tests` and
@@ -71,8 +77,11 @@ Phase V:** wait for Lincoln's exact “config frozen, go.” Then load the saved
 retrain or retune. The opportunity builder has an explicit `include_test=True`
 opt-in for the single final run. Apply the model to test opportunities and run
 the shared backtester with `include_test=True` once for the filtered portfolio
-and baselines. Add 2× and 4× costs, year/group breakdowns, SHAP charts and the
-real saved-data screener, then write `handoff/PHASE_5.md` and diary entries.
+and baselines. Run the **same count-matched random-filter comparison on the test
+years** with fixed seeds, reporting its mean return, mean Sharpe and share
+beating the frozen model. Add 2× and 4× costs, year/group breakdowns, SHAP
+charts and the real saved-data screener, then write `handoff/PHASE_5.md` and
+diary entries.
 
 ## Choices made
 
@@ -84,19 +93,26 @@ real saved-data screener, then write `handoff/PHASE_5.md` and diary entries.
 - Same-day close features are available at the close signal; no future prices
   enter a feature. Missing features are audited rather than filled in the
   source table. No rows were missing in this frozen snapshot.
-- The existing threshold helper's 20-executed-trade minimum was retained.
+- The existing threshold helper's 20-executed-trade minimum was retained and
+  Lincoln confirmed it in his PR review.
   A validation-only check with no meaningful minimum selected a four-trade
   result, which was too fragile. Details are in `docs/DIARY.md`.
 - Window-end exits are negative labels. Every crossing is kept before
   portfolio limits; the backtester later applies capacity and stop blocking.
+- The random comparison keeps 30 randomly scored validation signals per run,
+  resulting in 23–30 executed trades (27.1 on average), matching the model's
+  27 closely. Seeds and every run are saved for reproduction. The count-only
+  pilot did not choose its setting from returns.
 
 ## Known issues and open questions
 
-- The 0.70% validation gain is small and was selected on those same years.
+- The 0.70% validation gain is small, was selected on those same years, and is
+  comparable to count-matched random filtering. It does not establish model
+  skill over simply trading less.
   The final test may fail to beat cash or the unfiltered pairs; report it
   honestly and do not change settings afterward.
 - The 20-trade minimum is a modeling guard from the earlier scaffold, not one
-  of the seven locked trading rules. Lincoln should review it before the freeze.
+  of the seven locked trading rules. Lincoln confirmed that it should stay.
 - Opportunities from one pair may overlap, so classification sample sizes
   overstate the number of independent market episodes.
 - The screener and news tracker are still fictional demos. Phase V must replace

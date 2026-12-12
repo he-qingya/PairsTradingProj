@@ -15,6 +15,10 @@ Run `python -m pytest` for the repository suite and
 `python -m pytest analyst2/tests` for the Analyst 2 suite. The current root
 `pytest.ini` lists only `common/tests` and `analyst1/tests`.
 
+Run `python -m analyst2.random_filter` for the 200 fixed-seed validation-only
+random-score comparisons. This reads the saved Phase IV model result but does
+not fit or alter the model or its threshold.
+
 The real outputs are listed in `handoff/PHASE_4.md`. The old independent
 starter below remains as a historical record of the scaffold; its mock
 dashboard and synthetic CSV runner do not represent the Phase IV results.

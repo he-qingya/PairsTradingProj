@@ -44,12 +44,37 @@ backtest are in `model_comparison.csv` and `threshold_sweep.csv`.
 | Same pairs, no filter | −0.120 | −1.00% | −5.25% | 157 |
 | Cash | 0 | 0.00% | 0.00% | 0 |
 
-The filtered validation portfolio beat both requested comparisons on total
-return, but +0.70% over three years is small. This is the period used to choose
-the model and threshold, so it is **not an unbiased final result**. With the
+The filtered validation portfolio returned more than the unfiltered strategy
+and cash, but that alone does not establish model skill: it took far fewer
+trades. This is the period used to choose the model and threshold, so it is
+**not an unbiased final result**. With the
 20-trade minimum removed, the best-Sharpe choice was driven by only four trades;
 we rejected that as too fragile. The final test must stay untouched until Lincoln
 freezes `common/config.yaml` and gives the Phase V go-ahead.
+
+## Count-matched random filter
+
+We replaced the model probability for **every one of the 394 validation
+signals** with a fixed-seed uniform random score, selected the top 30 scores,
+and used the same shared backtester at 1× costs. A count-only pilot chose 30
+eligible signals to yield roughly the model's 27 executed trades; it did not
+use returns to choose the count. We repeated this for 200 consecutive integer
+seeds starting at 20261212. The complete runs and code are in `random_filter_runs.csv`
+and `analyst2/random_filter.py`.
+
+| Validation filter | Mean return | Mean Sharpe | Mean executed trades | Random runs beating model's +0.70% |
+|---|---:|---:|---:|---:|
+| Model | +0.70% | +0.215 | 27 | — |
+| 200 random filters | **+0.66%** | **+0.232** | **27.1** (range 23–30) | **48%** (96/200) |
+
+The random filters performed almost as well as the model at the same trade
+count. The validation improvement over trading every signal is therefore
+consistent with **trading less**, and does not show a distinct model edge.
+This differs from Lincoln's quick estimate (+1.0%, about 60% beating the
+model); its exact sampling procedure was not specified. The fixed-seed,
+count-matched procedure above is the reproducible result for this PR. Phase V
+must repeat this comparison on the
+sealed test years without retuning the model or threshold.
 
 ## SHAP and limits
 

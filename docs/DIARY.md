@@ -196,3 +196,22 @@ the same pairs unfiltered and 0% for cash. Its ROC-AUC was only 0.576, Brier sco
 threshold 28.3%, so the classification edge is modest. The SHAP chart under `results/phase4/` ranks days since window
 start, half-life and spread standard deviation highest, but those are model associations, not causes of convergence.
 The validation gain was found during model selection and must not be presented as a final test result.
+
+## 12 Dec 2026 · Phase IV review · Qingya's Codex: random filters explain the validation gain
+
+**Tried:** following Lincoln's PR review, replace the model probability on each of the 394 validation signals with
+an independent uniform random score. Keep the top 30 scored signals per run, then replay the shared backtester with
+1× costs for 200 fixed seeds starting at 20261212. A count-only pilot chose 30 eligible signals to give roughly the
+model's 27 executed trades; no return was used to choose that count. The model, threshold and 2024+ test years were
+untouched.
+
+**Chose:** save every seed's executed trade count, return and Sharpe in `results/phase4/random_filter_runs.csv`, plus
+the summary and a small reproducibility test. Repeat the same comparison in Phase V after Lincoln freezes the config.
+
+**Why:** comparing +0.70% with the unfiltered −1.00% also compares 27 trades with 157 trades. A count-matched random
+filter checks whether the model's probability ranking adds value beyond taking fewer signals.
+
+**Surprise:** random filters averaged **27.1 executed trades**, **+0.66% return** and **+0.232 Sharpe**; **96 of 200
+(48%)** returned more than the model's +0.70%. This reproducible result differs from Lincoln's quick estimate of
+about +1.0% and 60%, but points to the same conclusion: the validation gain over the unfiltered pairs does not
+demonstrate model-specific skill. We corrected the report and handoff rather than claiming an edge.
