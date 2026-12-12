@@ -216,6 +216,18 @@
   "A6_research_net_by_gap_original": [
    1050,
    540
+  ],
+  "A7_phase6_pca_variance": [
+   1760,
+   672
+  ],
+  "A8_phase6_clusterer_comparison": [
+   1920,
+   608
+  ],
+  "A9_phase6_example_pair": [
+   1840,
+   768
   ]
  }
 }

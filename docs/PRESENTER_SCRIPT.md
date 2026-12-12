@@ -36,13 +36,13 @@ The talk runs about 19 minutes plus 5 minutes of Q&A: Lincoln opens, builds and 
 
 Total: about 19 minutes. If running long, skip slides 8 and 18 (saves 1:15). If very short on time, shorten the demo to the pair explorer and the backtest page.
 
-## Live demo walkthrough (Syahid, 3 minutes)
+## Live demo walkthrough (Syahid, 3 minutes, pairstradingproject-nus-ml.streamlit.app)
 
 1. **Project overview (0:00-0:20).** Scroll to the headline. Say: "Everything in this app reads the frozen results, so every number matches the slides."
 2. **ETF universe map (0:20-0:50).** Pick window W01 and OPTICS. Say: "Each dot is an ETF placed by its PCA fingerprint and coloured by cluster. Grey dots fit no group and are never paired." If asked, switch the clusterer to k-means to show it forces loners into groups.
-3. **Pair explorer (0:50-1:40).** Pick a validation window and an ML pair that has trades. Say: "Top: both prices. Bottom: the z-score with the entry line at 2, the exit at 0.5 and the stop at 3.5. Each marker is a real backtest trade, and the formation year is shaded: no future prices are used."
+3. **Pair explorer (0:50-1:40).** Pick validation window W19 and EEM / IEMG (or any ML pair with trades; the list puts traded pairs first). Say: "Top: both prices. Bottom: the z-score with the entry line at 2, the exit at 0.5 and the stop at 3.5. Each marker is a real backtest trade, and the formation year is shaded: no future prices are used. This pair passed every test, then broke apart in spring 2021 and hit the stop."
 4. **Backtest vs baselines (1:40-2:30).** Choose the final test at normal costs, then switch to 2x. Say: "Same engine for everyone. At 2x costs, cointegration's +1.55% becomes -14%. No t-stat is above 1."
-5. **Final test and model (2:30-3:00).** Show the random-filter histogram and SHAP. Say: "72% of random filters with the same trade count beat our model. SHAP shows what the model used, not a proven edge."
+5. **Final test and model (2:30-3:00).** Show the random-filter histogram and SHAP. Say: "72% of random filters with the same trade count beat our model. SHAP shows what the model used, not a proven edge." If time allows (+30 s), open the Pair lab, keep the default EEM / FXI 2022 and say: "Anyone can test their own pair with our exact rules. Here a 'gap closed' trade lost money, because with a beta of 0.37 equal-dollar legs leave market exposure: our main limitation, live."
 
 ## Backup plan if the app fails
 
@@ -67,7 +67,7 @@ The 21 likely questions with prepared answers are in the Learning Guide, under "
 - [ ] Each presenter reads the Learning Guide chapters for their slides
 - [ ] Full run-through with a timer; target under 19 minutes
 - [ ] Practise the three hand-off lines
-- [ ] Deploy the app, paste the live link on slide 24 and in the README
+- [ ] Open the live app (pairstradingproject-nus-ml.streamlit.app) on the presenting laptop and click every page
 - [ ] Record the backup demo video on 14 Dec and test it plays offline
 - [ ] Each person answers 5 questions from the Q&A list out loud
 
