@@ -285,6 +285,44 @@ way. If the pages don't arrive by the cutoff, Lincoln's Claude builds them from 
 **Rejected:** building the pages twice (wasted effort), and letting each page load data its own way (slow, and
 easy to break the "read saved files only" rule).
 
+## 12 Dec 2026 · Phase VII · Lincoln: leakage review passed, and made permanent as tests
+
+**Tried:** seven checks that the future never leaked into a past decision: windows never overlap; 120 random pairs
+refitted on formation prices only match the saved numbers exactly; all 5,244 saved trades enter at the next day's
+open after the signal; z at each signal comes from the frozen formation fit; a "scramble test" that randomises all
+prices after a date and confirms no earlier feature changes; the model's 1,013 training rows are exactly the purged
+set; and the final test used the frozen model file (hash match).
+**Chose:** keep all seven as automatic tests (`common/tests/test_leakage.py`) and write them up in plain English in
+`docs/LEAKAGE_REVIEW.md`.
+**Surprise:** the purge rule never had anything to remove. The last training window force-closes every trade on
+31 Dec 2020, so no training outcome could end after the cutoff. Safe by design.
+**Limitations noted (not leakage):** survivorship bias in the ETF list, and validation reused to pick both the model
+and the threshold.
+
+## 12 Dec 2026 · Phase VII · Lincoln: add t-stats to answer "is it more than luck?"
+
+**Tried:** a t-stat of the average daily return for every strategy, period and cost level, computed read-only from
+the saved equity curves (`python -m scripts.t_stats` → `results/stats/t_stats.csv`). Two versions: the simple one,
+and Newey-West, which allows for neighbouring days being linked because one trade lasts up to 20 days.
+**Chose:** show the Newey-West t-stat and p-value on the backtest page and in the README.
+**Why:** Sharpe tells you return per unit of risk; the t-stat tells you whether you can trust it. Rule of thumb:
+t ≈ Sharpe × √years, so even a decent Sharpe over 3 years is weak evidence.
+**Result:** no strategy is significantly above zero in any period (largest t = 0.62, ML pairs unfiltered on train).
+Our filter on the test: t = -0.90, p = 0.37. Distance is significantly negative everywhere (test t = -7.6): fees.
+**Rejected:** recomputing anything from scratch or touching the test run; this only re-reads saved curves.
+
+## 12 Dec 2026 · Phase VII · Lincoln: host on Streamlit Community Cloud, keep a Dockerfile for Cloud Run
+
+**Challenge:** the proposal said Docker on Google Cloud Run, which needs a billing account and more setup, with two
+days left.
+**Chose:** deploy on Streamlit Community Cloud (free, deploys straight from the GitHub repo), and ship a tested
+`Dockerfile` so the same app is "Cloud Run ready" (`gcloud run deploy --source .`).
+**Surprise:** opening a page by direct link (e.g. `/backtest`) on a fresh server crashed, because Streamlit's older
+automatic page mode kicks in when the start file sits next to a `pages/` folder. Fix: start the app from
+`streamlit_app.py` at the repo root, which runs `app/Home.py`. Tested by opening deep links first.
+**Rejected:** Cloud Run as the main host (billing and setup risk before the deadline), and a separate FastAPI layer
+(out of scope per the plan).
+
 ## 12 Dec 2026 · Phase VI · Syahid: draw trade markers where the rule fired, not where the trade filled
 
 **Tried:** placed the pair explorer's entry and exit markers on the fill days (entry_date, exit_date), using that day's

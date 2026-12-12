@@ -1,0 +1,13 @@
+# Streamlit settings for local runs, Docker and Streamlit Community Cloud.
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"     # hide developer menus (Deploy, rerun) from visitors
+
+[theme]
+base = "light"
+primaryColor = "#2a6fdb"

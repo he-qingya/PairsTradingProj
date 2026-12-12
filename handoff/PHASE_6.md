@@ -45,8 +45,8 @@ These pages explain the method. They don't produce new results. A few things the
 ## How to check it worked
 
 ```bash
-python -m pytest                 # 90 passed (16 new in analyst1/tests/test_app_figures.py)
-streamlit run app/Home.py        # open the three "How we pick pairs" pages
+python -m pytest                 # 120 passed after merging main (16 new in analyst1/tests/test_app_figures.py)
+streamlit run streamlit_app.py   # open the three "How we pick pairs" pages (app/Home.py also works)
 python -m analyst1.make_figures  # rewrites docs/figures/phase6_*.png
 ```
 
