@@ -1,7 +1,9 @@
 # Every strategy number from Part A of the team plan (A3, the 7 locked rules).
 # Only the Tech Lead changes this file. Everyone else reads it with
 #   from common.config import load_config
-# Status: NOT FROZEN yet. Lincoln freezes it after CP4 (Rule 7).
+# Status: FROZEN on 12 Dec 2026 by Lincoln, after CP4 (Phase IV merged). Rule 7.
+# Do not change any value now. common/tests/test_config_frozen.py fails if a value changes.
+# The one final test run (Phase V) uses exactly these numbers.
 
 data:
   start_date: "2011-01-01"        # A5: first day downloaded
