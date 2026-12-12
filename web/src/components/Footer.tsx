@@ -5,7 +5,7 @@ import { REPO } from "./Nav";
 const COLS = [
   { title: "Research", links: [["Universe map", "/universe"], ["Correlation heatmap", "/universe#heatmap"], ["Pair explorer", "/pairs"], ["Methodology", "/methodology"]] },
   { title: "Results", links: [["Backtest vs baselines", "/backtest"], ["Final test and model", "/model"], ["Pair screener", "/screener"]] },
-  { title: "Tools", links: [["Pair lab", "/lab"], ["What-if rules", "/backtest#what-if"], ["News tracker (demo)", "/news"]] },
+  { title: "Tools", links: [["Pair lab", "/lab"], ["What-if rules", "/backtest#what-if"], ["News tracker (demo)", "/news"], ["Engine API docs", `${(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "")}/docs`]] },
 ];
 
 export default function Footer() {
@@ -25,7 +25,7 @@ export default function Footer() {
             <div className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">{c.title}</div>
             <ul className="mt-4 space-y-2.5">
               {c.links.map(([l, h]) => (
-                <li key={h}><Link href={h} className="text-sm text-muted transition hover:text-fg">{l}</Link></li>
+                <li key={h}>{h.startsWith("http") ? <a href={h} target="_blank" rel="noreferrer" className="text-sm text-muted transition hover:text-fg">{l}</a> : <Link href={h} className="text-sm text-muted transition hover:text-fg">{l}</Link>}</li>
               ))}
             </ul>
           </div>

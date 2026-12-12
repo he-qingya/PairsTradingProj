@@ -70,7 +70,7 @@ export default function Methodology() {
   return (
     <>
       <PageHeader eyebrow="Methodology" title="How the system works, step by step."
-        intro="Seven steps from raw prices to one honest result. Every number below lives in one frozen config file, and every step has automated tests (149 in total) that rerun on each change." />
+        intro="Seven steps from raw prices to one honest result. Every number below lives in one frozen config file, and every step has automated tests (over 150 in total) that rerun on each change." />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-14 lg:grid-cols-[220px_1fr]">
         <nav className="sticky top-24 hidden h-fit space-y-1 lg:block">

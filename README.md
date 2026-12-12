@@ -42,7 +42,7 @@ Full numbers: [results/phase5/FINAL_TEST_REPORT.md](results/phase5/FINAL_TEST_RE
 | 5. Trading rules | Log-price spread fitted on formation only. Enter at \|z\| > 2, exit at \|z\| ≤ 0.5, stop at 3.5, timeout 20 days. Signal at close, fill at next open. 10 slots of USD 1,000 a side, equal dollars. Costs: 0.05% per leg per trade + 1%/yr borrow on shorts. | `common/spread.py`, `common/backtester.py`, `common/config.yaml` |
 | 6. Trade filter | Label = converges before stop or timeout. 10 point-in-time features. Logistic regression vs XGBoost; threshold chosen by validation Sharpe after costs (XGBoost depth 3, 0.30). | `analyst2/` |
 | 7. Final test | Config and model frozen (a test fails if they change), then one run on 2024-2026 with 1x/2x/4x costs, a 200-run random-filter check, and SHAP. | `analyst2/phase5.py`, `results/phase5/` |
-| 8. Web app | Streamlit app that reads saved files only. | `streamlit_app.py`, `app/` |
+| 8. Web app | Website (Next.js) showing every saved result interactively, plus a FastAPI engine that runs the real code for the Pair lab and what-if tools. The original Streamlit app still works. | `web/`, `api/`, `streamlit_app.py`, `app/` |
 
 All strategy numbers live in [common/config.yaml](common/config.yaml) (frozen 12 Dec 2026).
 
@@ -55,7 +55,14 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m pytest                   # 100+ tests, from the repo root
-streamlit run streamlit_app.py     # the web app at http://localhost:8501
+streamlit run streamlit_app.py     # the Streamlit app at http://localhost:8501
+```
+
+The new website and its engine (details and deployment in [web/README.md](web/README.md)):
+
+```bash
+uvicorn api.main:app --reload      # engine + API docs at http://localhost:8000/docs
+cd web && npm install && npm run dev   # website at http://localhost:3000
 ```
 
 ### With Docker (the same image runs on Google Cloud Run)

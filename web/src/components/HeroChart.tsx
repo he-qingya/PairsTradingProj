@@ -24,10 +24,10 @@ export default function HeroChart() {
       <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
         <div className="flex items-center gap-3">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pos opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-pos" /></span>
-          <span className="text-sm font-medium">{hero.etf1} / {hero.etf2}</span>
-          <span className="num text-xs text-faint">Gap z-score · H1 2022 · validation</span>
+          <span className="whitespace-nowrap text-sm font-medium">{hero.etf1} / {hero.etf2}</span>
+          <span className="hidden whitespace-nowrap text-xs text-faint sm:inline">Gap z-score · H1 2022</span>
         </div>
-        <span className="num text-xs text-muted">{hero.trades.length} trades · all closed by convergence</span>
+        <span className="whitespace-nowrap text-xs text-muted">{hero.trades.length} trades · all closed by convergence</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full">
         <defs>
